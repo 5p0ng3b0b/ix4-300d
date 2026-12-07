@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ix4-300d LCD Configuration</title>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="../base1/cockpit.js"></script>
+</head>
+<body>
+<h1>ix4-300d LCD Configuration</h1>
+<div class="sub">Configure the 128&times;64 front-panel ST7565 LCD and preview pages live.</div>
+
+<div class="tabs main-tabs" id="mainTabs">
+  <button class="tab active" data-mtab="live">Live View</button>
+  <button class="tab" data-mtab="settings">Settings</button>
+</div>
+
+<div id="paneLive">
+  <div class="sim-top">
+    <select id="simPageSel"></select>
+    <button class="btn" id="simPrev">Prev Page</button>
+    <button class="btn" id="simNext">Next Page</button>
+    <span id="simInfo"></span>
+  </div>
+  <div class="bezel-wrap"><div class="bezel" id="bezelBox"></div></div>
+  <div class="sim-note">&#9432; Live simulator updates automatically as you edit pages, rows, polarity, or backlight in Settings.</div>
+</div>
+
+<div id="paneSettings" class="hidden">
+  <div class="set-top" id="setTopBar"></div>
+  <div class="grid2" id="genGrid"></div>
+</div>
+
+<h2>Display Pages (1 to 16)</h2>
+<div class="tabs" id="pageTabs"></div>
+<div id="pageEditor"></div>
+
+<h2>Custom Tokens</h2>
+<div class="sub" style="margin-bottom:8px;">Reusable {name} tokens from a sysfs/proc file or shell command (up to 32).</div>
+<table>
+  <thead><tr><th>Name</th><th>File Path</th><th style="width:90px;">Divisor</th><th>Command</th><th style="width:80px;">TTL (s)</th><th style="width:48px;"></th></tr></thead>
+  <tbody id="tokBody"></tbody>
+</table>
+<div class="tok-foot">
+  <button class="btn pri" id="btnAddTok">Add</button>
+  <div class="tok-list" id="tokChips"></div>
+</div>
+
+<div class="bottom-bar">
+  <button class="btn pri" id="btnSaveApply">Save &amp; Apply</button>
+  <button class="btn grn" id="btnSaveOnly">Save</button>
+  <button class="btn neg" id="btnReset">Reset</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="pwrModal">
+  <div class="modal">
+    <h2 style="margin-top:0;">System Power</h2>
+    <p>Select an action for the Lenovo Iomega ix4-300d:</p>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn" id="mdlCancel">Cancel</button>
+      <button class="btn pri" id="mdlReboot">Reboot</button>
+      <button class="btn neg" id="mdlPoweroff">Power Off</button>
+    </div>
+  </div>
+</div>
+<script src="app.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+#!/bin/sh
+# a chroot for debian net installer without having to remember all the mount bits
+# Open a terminal from the installer you booted from tftp or usb by pressing
+# 'CTRL ALT F2' or select it from install menu at the bottom.
+# from the terminal prompt, type chroot, do your stuff then type 'exit' to continue.
+# If you entered terminal via 'CTRL ALT F2', press 'CTRL ALT F1'
+# Enter terminal from the intaller menu and type '. tmp_chroot'
+mount --bind /dev /target/dev
+mount --bind /dev/pts /target/dev/pts
+mount -t proc none /target/proc
+mount -t sysfs none /target/sys
+chroot /target /bin/bash -c 'pgrep -x sshd >/dev/null 2>&1 || /usr/sbin/sshd || true'
+chroot /target /bin/bash
+chroot /target pkill sshd 2>/dev/null || true
+umount /target/dev/pts
+umount /target/dev
+umount /target/proc
+umount /target/sys

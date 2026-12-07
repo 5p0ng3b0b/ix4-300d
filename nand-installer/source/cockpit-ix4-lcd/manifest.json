@@ -1,0 +1,10 @@
+{
+  "version": 0,
+  "tools": {
+    "ix4-lcd": {
+      "label": "Front-Panel LCD",
+      "path": "index.html",
+      "order": 65
+    }
+  }
+}
