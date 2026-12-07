@@ -1,0 +1,131 @@
+CASset=min
+MALLOC_len=5
+MPmode=SMP
+amp_enable=no
+autoload=yes
+baudrate=115200
+boot_hd=ide reset;ext2load $hd_dev 40000 uImage;ext2load $hd_dev 2000000 uInitrd;setenv bootargs $console mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6 root=$hd_root rw rootdelay=$hd_delay;bootm 0x40000 0x2000000
+boot_hd2=ide reset;ext2load $hd_dev 40000 $image;ext2load $hd_dev 2000000 $image;setenv bootargs $console mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6 root=$hd_root rw rootdelay=$hd_delay;bootm 0x40000 0x2000000
+boot_hd_old=ide reset;ext2load $hd_dev 40000 uImage.old;ext2load $hd_dev 2000000 uInitrd.old;setenv bootargs $console mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6 root=$hd_root rw rootdelay=$hd_delay;bootm 0x40000 0x2000000
+boot_nand=nand read 0x40000 $kernel_start $kernel_size;nand read 0x2000000 $initrd_start $initrd_size;setenv bootargs $console $mtdparts $bootargs_root mem=512M ramdisk_size=$ramdisk_size ramdisk_blocksize=1024 ip=$bootargs_end $mvNetConfig;bootm 0x40000 0x2000000
+boot_nand_old=setenv bootargs $console mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6 $bootargs_root mem=512M ramdisk_size=$ramdisk_size ramdisk_blocksize=1024 ip=$bootargs_end $mvNetConfig;bootm 0x40000 0x2000000;
+boot_net=ide reset;tftp 40000 uImage;tftp 2000000 uInitrd; setenv bootargs $console mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6 root=/dev/sda2 rw rootdelay=10;bootm 0x40000 0x2000000
+boot_usb=ext2load usb 0:1 40000 uImage;ext2load usb 0:1 2000000 uInitrd;setenv bootargs $console mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6 root=LABEL=rootusb;bootm 0x40000 0x2000000
+bootargs=console=ttyS0,115200 mtdparts=pxa3xx_nand-0:0x20000@0xe0000(env),0x20000@0x100000(env2),0x400000@0x120000(zImage),0x400000@0x520000(initrd),0x3F200000@0xE00000(boot),0x40000000@0x0(flash) root=LABEL=rootssd rw rootdelay=5
+bootargs_end=:::DB88FXX81:eth0:none
+bootargs_root=root=/dev/ram rw
+bootcmd=run boot_hd
+bootcmd_orig=nand read 0x40000 $kernel_start $kernel_size;nand read 0x2000000 $initrd_start $initrd_size;setenv bootargs $console $mtdparts $bootargs_root mem=512M ramdisk_size=$ramdisk_sizeramdisk_blocksize=1024 ip=$bootargs_end $mvNetConfig; bootm 0x40000 0x2000000;
+bootdelay=3
+bootfile=zImage
+cacheShare=no
+console=console=ttyS0,115200
+deb_install_usb=ext2load usb 0:1 0x0040000 uImage_ix4_300d_bookworm; ext2load usb 0:1 0x2000000 uInitrd_ix4_300d_bookworm;setenv bootargs $console $mtdparts root=/dev/sda2 rw rootdelay=10;bootm 0x40000 0x2000000
+deb_ver=trixie
+debver=trixie
+disL2Cache=yes
+disL2Prefetch=yes
+disaMvPnp=no
+dnsip=192.168.5.1
+eeeEnable=no
+enaAutoRecovery=yes
+enaClockGating=no
+enaCpuStream=no
+enaDCPref=yes
+enaFPU=yes
+enaICPref=yes
+enaMonExt=no
+enaWrAllo=no
+eth0addr=00:D0:B8:24:8F:3D
+eth0mtu=1500
+eth1addr=00:D0:B8:24:8F:3E
+eth1mtu=1500
+eth2addr=00:50:43:00:00:02
+eth2mtu=1500
+eth3addr=00:50:43:02:00:00
+eth3mtu=1500
+ethact=egiga0
+ethaddr=00:D0:B8:24:8F:3D
+ethmtu=1500
+ethprime=egiga0
+filesize=2DF7BE
+ftp_log_dir=/IX4-300D/log
+ftp_log_password=admin
+ftp_log_user=admin
+ftp_pass_dir=/IX4-300D/log
+ftp_pass_password=admin
+ftp_pass_user=admin
+ftp_qry_dir=/IX4-300D/log
+ftp_qry_password=admin
+ftp_qry_user=admin
+ftp_serverip=192.168.1.100
+gatewayip=192.168.5.1
+hd_delay=5
+hd_dev=ide 2:1
+hd_root=LABEL=rootssd
+image=initrd.img
+image_name=uImage
+initrd_size=0x400000
+initrd_start=0x520000
+ipaddr=192.168.5.12
+kernel_size=0x400000
+kernel_start=0x120000
+lcd0_enable=0
+lcd0_params=640x480-16@60
+lcd_panel=0
+loadaddr=0x02000000
+loads_echo=0
+mfgmodel=IX4-300D
+mfgtest_state=final_tested_ok
+modelname=32020700
+mtd0=0xe0000@0x0(uboot)
+mtd1=0x20000@0xe0000(env)
+mtd2=0x20000@0x100000(env2)
+mtd3=0x400000@0x120000(zImage)
+mtd4=0x400000@0x520000(initrd)
+mtd5=0x3F200000@0xE00000(boot)
+mtd6=0x40000000@0x0(flash)
+mtd_dev=pxa3xx_nand-0
+mtdids=nand0=armada-nand
+mtdparts=$mtd_dev:$mtd1,$mtd2,$mtd3,$mtd4,$mtd5,$mtd6
+mtdparts_new=[200~mtdparts=armada-nand:0xe0000@0x0(uboot),0x20000@0xe0000(env),0x20000@0x100000(env2),0x400000@0x120000(zImage),0x400000@0x520000(initrd),0x3F200000@0xE00000(boot),0x40000000@0x0(flash)[201~
+mtdparts_old=mtdparts=armada-nand:0xE0000@0x0(uboot),0x20000@0xE0000(env),0x20000@0x100000(env2),0x400000@0x120000(zImage),0x400000@0x520000(initrd),0x3F200000@0xE00000(boot),0x40000000@0x0(flash)
+mvNetConfig=mv_net_config=2,(00:50:43:11:11:11,0:1),mtu=1500
+mv_pon_addr=00:50:43:02:00:00
+nandEcc=1bit
+net_image=uImage_di_ix4_300d
+net_installer=tftpboot $net_image"_"$deb_ver; bootm $loadaddr
+netbsd_en=no
+netmask=255.255.255.0
+netretry=yes
+opid=Z11120114
+pcieTune=no
+pexMode=RC
+preinstall=t=/tmp/t;tftp $(fw_printenv serverip|tr -d serverip=) -c get preinstall.sh $t;sh $t;rm $t
+ramdisk_name=initrd.img
+ramdisk_size=4194304
+ramdisk_size_f=12582912
+rcvrip=169.254.100.100
+reflash=usb start;ext2load usb 0:1 0x0040000 zImage;ext2load usb 0:1 0x2000000 initrd; setenv bootargs $console $mtdparts root=LABEL=rootusb rw rootdelay=10;bootm 0x40000 0x2000000
+rootpath=/mnt/ARM_FS/
+runintime=600
+sata_delay_reset=0
+sata_dma_mode=yes
+serialNo=EUD020ECB1
+serial_number=5565U01001G248001BDJ0D1
+serialno=0,01ZX/de/Aeyztwx5fTLOkNWt3uGzXAerwTg2jjiCFCDQf/MMziftEdy8cOOV+g7U98,EUD020ECB1,
+serverip=192.168.5.100
+setL2CacheWT=no
+standalone=fsload 0x2000000 $image_name;setenv bootargs $console $mtdparts root=/dev/mtdblock0 rw ip=$ipaddr:$serverip$bootargs_end; bootm 0x2000000;
+stderr=serial
+stdin=serial
+stdout=serial
+test=ide reset;ext2load $hd_dev 40000 uImage;ext2load $hd_dev 2000000 uInitrd;setenv bootargs $console mtdparts=$mtdparts root=$hd_root rw rootdelay=$hd_delay;bootm 0x40000 0x2000000
+ubin=1106
+usb0Mode=host
+usb1Mode=host
+usb2Mode=device
+usbActive=0
+uver=v2.3.2.2
+vxworks_en=no
+yuk_ethaddr=00:00:00:EE:51:81

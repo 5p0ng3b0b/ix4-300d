@@ -1,17 +1,19 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Create a netboot installer for booting from a TFTP server
 set -euo pipefail
 
+BASE="$(cd "$(dirname "$0")" && pwd)"
+OUT="$BASE/out"
+FILES="$BASE/files"
 DIST="trixie"
 DTB="armada-xp-lenovo-ix4-300d.dtb"
 OPTS="-q --show-progress --progress=bar:force"
 DEB_MIRROR="https://deb.debian.org/debian"
 URL="$DEB_MIRROR/dists/$DIST/main/installer-armhf/current/images"
-NAND_DIR="$(cd ../nand-installer && pwd)"
+NAND_DIR="$(cd "$BASE/../nand-installer" NAND_DIR="$(cd ../nand-installer && pwd)"NAND_DIR="$(cd ../nand-installer && pwd)" pwd)"
 
 # Download kernel files from Debian to out folder
-rm -rf out; mkdir -p out
-cd out
+rm -rf "$OUT"; mkdir -p "$OUT"; cd "$OUT"
 echo "Downloading kernel files..."
 wget $OPTS "$URL/netboot/vmlinuz" 2>&1
 wget $OPTS "$URL/device-tree/$DTB" 2>&1
