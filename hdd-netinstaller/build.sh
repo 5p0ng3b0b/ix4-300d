@@ -9,9 +9,9 @@ DEB_MIRROR="https://deb.debian.org/debian"
 URL="$DEB_MIRROR/dists/$DIST/main/installer-armhf/current/images"
 NAND_DIR="$(cd ../nand-installer && pwd)"
 
-# Download kernel files from Debian to bin folder
-rm -rf bin; mkdir -p bin
-cd bin
+# Download kernel files from Debian to out folder
+rm -rf out; mkdir -p out
+cd out
 echo "Downloading kernel files..."
 wget $OPTS "$URL/netboot/vmlinuz" 2>&1
 wget $OPTS "$URL/device-tree/$DTB" 2>&1
@@ -50,8 +50,8 @@ exit 0
 EOFAN
   chmod +x lib/debian-installer-startup.d/S99fan
   echo "Injecting preseed files and ix4 hardware sources..."
-  cp ../../preseed.cfg ../../configure.sh ../../go_chroot ./
-  mkdir -p bin && cp ../../go_chroot bin/go_chroot
+  cp ../../files/preseed.cfg ../../files/configure.sh ../../files/go_chroot ./
+  mkdir -p bin && cp ../../files/go_chroot bin/go_chroot
   mkdir -p ix4-hw/source ix4-hw/scripts
   cp -r "$1/source/"* ix4-hw/source/
   cp "$1/scripts/build_ix4-"*.sh ix4-hw/scripts/
@@ -64,6 +64,6 @@ cat vmlinuz "$DTB" > vmlinuz+dtb
 mkimage -q -A arm -O linux -T multi -C none -a 0x04000000 -e 0x04000000 \
   -n "Debian $DIST armhf installer" -d vmlinuz+dtb:initrd-new.gz "uImage_di_ix4_300d_$DIST" 2>/dev/null
 
-echo "[OK] Created bin/uImage_di_ix4_300d_$DIST (with patched $DTB)"
-echo "Copy bin/uImage_di_ix4_300d_$DIST to your TFTP server and run in U-Boot:"
+echo "[OK] Created out/uImage_di_ix4_300d_$DIST (with patched $DTB)"
+echo "Copy out/uImage_di_ix4_300d_$DIST to your TFTP server and run in U-Boot:"
 echo "  tftpboot 0x02000000 uImage_di_ix4_300d_$DIST && ix4_patch_fdt 0x02000000 && bootm 0x02000000"

@@ -23,7 +23,7 @@ wget -q --show-progress --progress=bar:force -O "$SRC/$KNAME" "$KURL" 2>&1
 
 echo "[3/5] Downloading & patching Debian Trixie armada-xp-lenovo-ix4-300d.dtb ..."
 DTB_SRC="$SRC/armada-xp-lenovo-ix4-300d.dtb"
-curl -fsSL "https://deb.""debian.""org/debian/dists/trixie/main/installer-armhf/current/images/device-tree/armada-xp-lenovo-ix4-300d.dtb" -o "$DTB_SRC"
+curl -fsSL "https://deb.debian.org/debian/dists/trixie/main/installer-armhf/current/images/device-tree/armada-xp-lenovo-ix4-300d.dtb" -o "$DTB_SRC"
 dtc -q -I dtb -O dts "$DTB_SRC" -o "$WORK/armada-xp-lenovo-ix4-300d.dts"
 patch -s -d "$WORK" -p0 < "$BASE/source/ix4-300d-dtb.patch"
 dtc -q -I dts -O dtb "$WORK/armada-xp-lenovo-ix4-300d.dts" -o "$DTB_SRC"
