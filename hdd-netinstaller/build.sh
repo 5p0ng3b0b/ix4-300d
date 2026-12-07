@@ -10,7 +10,7 @@ DTB="armada-xp-lenovo-ix4-300d.dtb"
 OPTS="-q --show-progress --progress=bar:force"
 DEB_MIRROR="https://deb.debian.org/debian"
 URL="$DEB_MIRROR/dists/$DIST/main/installer-armhf/current/images"
-NAND_DIR="$(cd "$BASE/../nand-installer" NAND_DIR="$(cd ../nand-installer && pwd)"NAND_DIR="$(cd ../nand-installer && pwd)" pwd)"
+NAND_DIR="$(cd "$BASE/../nand-installer" NAND_DIR="$(cd "$BASE/../nand-installer" NAND_DIR="$(cd ../nand-installer && pwd)"NAND_DIR="$(cd ../nand-installer && pwd)" pwd)"NAND_DIR="$(cd ../nand-installer && pwd)" pwd)"
 
 # Download kernel files from Debian to out folder
 rm -rf "$OUT"; mkdir -p "$OUT"; cd "$OUT"
