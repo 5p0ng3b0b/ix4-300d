@@ -76,7 +76,7 @@ reset
 Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (`NEC / Renesas uPD720200`) cannot be used in U-Boot, regardless of U-Boot version.
 
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
-2. Copy the target `.kwb` (`u-boot-2026.10-with-spl.kwb` or `u-boot-2011.12.kwb`) to partition `1` of a USB stick. `FAT32` (`fatload`) works across both builds; `ext2load` is safer than `ext4load` on stock `2011.12`.
+2. Copy the target `.kwb` (`u-boot-2026.10-with-spl.kwb` or `u-boot-2011.12.kwb`) to partition `1` of a USB stick. Format partition `1` as `FAT32`.
 3. Plug into a rear USB 2.0 port and run in U-Boot:
 
 ```text
