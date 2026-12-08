@@ -92,6 +92,7 @@ nand write 0x02000000 0x0 $filesize
 reset
 ```
 
+* `usb reset` initializes USB if needed and rescans (unlike `usb start`, which is a no-op once USB is up), so it handles plugging in or swapping a stick.
 * If `usb 0:1` misses, check `usb storage` and `fatls usb 0:1` before erasing `mtd0`.
 * USB only replaces TFTP as the transport — Armada XP BootROM still boots U-Boot from NAND (`mtd0`), not off a USB stick.
 
