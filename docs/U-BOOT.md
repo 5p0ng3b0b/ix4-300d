@@ -10,6 +10,7 @@ Images in `u-boot/`:
 | `u-boot-2026.10.bin` | Custom `2026.10` | `641 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
 
 ## Which one to use
+* **Front USB 3.0:** Cannot be used in U-Boot, regardless of U-Boot version. Use the rear **USB 2.0** ports instead.
 * **HDD / SSD (`hdd-netinstaller/`):** Requires `u-boot-2011.12.kwb` for direct SATA boot.
 * **NAND (`nand-installer/`):** Requires `u-boot-2026.10-with-spl.kwb` with the `16 MiB` `kernel` (`mtd3`) and `ubi` (`mtd4`) layout.
 * **`u-boot-2026.10-with-spl.kwb` and SATA:** PCIe stays disabled in NAND to avoid intermittent `MV78230-A0` MBus stalls, so it does not probe the Marvell `88SX7042` SATA controller directly.
@@ -71,7 +72,7 @@ reset
 
 ## Upgrade / downgrade via USB
 
-Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front USB 3.0 port (`NEC / Renesas uPD720200`) is disabled in stock `2011.12` U-Boot as well as in `2026.10` (where PCIe stays disabled in NAND).
+Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (`NEC / Renesas uPD720200`) cannot be used in U-Boot, regardless of U-Boot version.
 
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
 2. Copy the target `.kwb` (`u-boot-2026.10-with-spl.kwb` or `u-boot-2011.12.kwb`) to partition `1` of a USB stick. `FAT32` (`fatload`) works across both builds; `ext2load` is safer than `ext4load` on stock `2011.12`.
