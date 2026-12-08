@@ -9,7 +9,7 @@ Install the required cross-build and image tools:
 * `squashfs-tools`, `mtd-utils`, `fakeroot`, `cpio`, `wget`, `curl`, `python3`
 
 ## Option A: HDD / SSD Installation (`hdd-netinstaller/`)
-**Bootloader requirement:** Booting directly from HDD/SSD requires **stock U-Boot** (`2011.12`). The new U-Boot (`2026.10`) leaves PCIe disabled in NAND to avoid intermittent `MV78230-A0` MBus stalls, so it does not probe the `88SX7042` SATA controller directly.
+**Bootloader requirement:** Booting directly from HDD/SSD requires **stock U-Boot** (`2009.08`). The new U-Boot (`2026.10`) leaves PCIe disabled in NAND to avoid intermittent `MV78230-A0` MBus stalls, so it does not probe the `88SX7042` SATA controller directly.
 
 1. **Build the TFTP netboot image:**
    * `cd hdd-netinstaller && ./build.sh`

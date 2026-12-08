@@ -4,13 +4,13 @@ Images in `u-boot/prebuilt/` (`u-boot/build.sh` writes fresh `2026.10` builds to
 
 | Image | Version | Size | Format | Use |
 | --- | --- | --- | --- | --- |
-| `u-boot-2011.12.kwb` | Stock `2011.12` | `814 KiB` | NAND `.kwb` | Booting Debian directly from HDD / SSD |
-| `u-boot-2011.12.bin` | Stock `2011.12` | `735 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
+| `u-boot-2009.08.kwb` | Stock `2009.08` | `814 KiB` | NAND `.kwb` | Booting Debian directly from HDD / SSD |
+| `u-boot-2009.08.bin` | Stock `2009.08` | `735 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
 | `u-boot-2026.10-with-spl.kwb` | Custom `2026.10` | `705 KiB` | NAND `.kwb` | Installing and booting Debian on NAND, or UART0 `kwboot` |
 | `u-boot-2026.10.bin` | Custom `2026.10` | `641 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
 
 ## Which one to use
-* **HDD / SSD (`hdd-netinstaller/`):** Requires `u-boot-2011.12.kwb` for direct SATA boot.
+* **HDD / SSD (`hdd-netinstaller/`):** Requires `u-boot-2009.08.kwb` for direct SATA boot.
 * **NAND (`nand-installer/`):** Requires `u-boot-2026.10-with-spl.kwb` with the `16 MiB` `kernel` (`mtd3`) and `ubi` (`mtd4`) layout.
 * **`u-boot-2026.10-with-spl.kwb` and SATA:** PCIe stays disabled in NAND to avoid intermittent `MV78230-A0` MBus stalls, so it does not probe the Marvell `88SX7042` SATA controller directly.
 
@@ -21,7 +21,7 @@ Images in `u-boot/prebuilt/` (`u-boot/build.sh` writes fresh `2026.10` builds to
 ## Upgrade / downgrade via TFTP
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`). Do not do this blind over SSH.
 2. Keep an untouched `mtd0` backup and a `printenv` dump (`ethaddr`, `eth1addr`, IP settings) off the NAS.
-3. Copy the target `.kwb` to your TFTP server root — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` or `u-boot-2011.12.kwb` to `u-boot.kwb` — and run in U-Boot:
+3. Copy the target `.kwb` to your TFTP server root — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` or `u-boot-2009.08.kwb` to `u-boot.kwb` — and run in U-Boot:
 
 ```text
 setenv ipaddr <nas-ip>
@@ -45,7 +45,7 @@ reset
 Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (`NEC / Renesas uPD720200`) cannot be used in U-Boot, regardless of U-Boot version.
 
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
-2. Copy the target `.kwb` to partition `1` of a `FAT32` USB stick — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` or `u-boot-2011.12.kwb` to `u-boot.kwb`.
+2. Copy the target `.kwb` to partition `1` of a `FAT32` USB stick — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` or `u-boot-2009.08.kwb` to `u-boot.kwb`.
 3. Plug into a rear USB 2.0 port and run in U-Boot:
 
 ```text
@@ -71,9 +71,9 @@ reset
 * USB only replaces TFTP as the transport — Armada XP BootROM still boots U-Boot from NAND (`mtd0`), not off a USB stick.
 
 ## Checks and caveats
-* Verify `Bytes transferred` (TFTP) or load output (USB) completed and `$filesize <= 0xe0000` (`833536` bytes / `0xcb800` for `u-boot-2011.12.kwb`; `~705 KiB` range for `u-boot-2026.10-with-spl.kwb`).
+* Verify `Bytes transferred` (TFTP) or load output (USB) completed and `$filesize <= 0xe0000` (`833536` bytes / `0xcb800` for `u-boot-2009.08.kwb`; `~705 KiB` range for `u-boot-2026.10-with-spl.kwb`).
 * Do not `reset` if `nand erase` or `nand write` reports an error — re-run while U-Boot is still running in RAM.
-* Switching between `2011.12` and `2026.10` commonly triggers a bad-CRC fallback to default env. Inspect `printenv`, restore `ethaddr` / `eth1addr` and network settings if needed, then run `saveenv`.
+* Switching between `2009.08` and `2026.10` commonly triggers a bad-CRC fallback to default env. Inspect `printenv`, restore `ethaddr` / `eth1addr` and network settings if needed, then run `saveenv`.
 * Because `mtd3` onward differs between the two tables, switching U-Boot alone does not make the other OS target boot.
 
 ## Building from source (`2026.10`)
@@ -90,7 +90,7 @@ reset
 
 Both layouts share `mtd0`–`mtd2` (`128 KiB` / `0x00020000` eraseblock), so switching U-Boot does not move the bootloader or environment slots.
 
-### Stock firmware layout (`2011.12` / Linux `3.2.40`)
+### Stock firmware layout (`2009.08` / Linux `3.2.40`)
 
 | Device | Offset | Size | Human size | Name |
 | --- | --- | --- | --- | --- |
