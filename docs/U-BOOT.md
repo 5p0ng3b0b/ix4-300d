@@ -107,5 +107,12 @@ reset
 * Switching between `2011.12` and `2026.10` commonly triggers a bad-CRC fallback to default env. Inspect `printenv`, restore `ethaddr` / `eth1addr` and network settings if needed, then run `saveenv`.
 * Because `mtd3` onward differs between the two tables, switching U-Boot alone does not make the other OS target boot.
 
+## Building from source (`2026.10`)
+`u-boot/build.sh` builds `2026.10` directly from the upstream tarball without OpenWrt:
+* Caches the tarball and unpacks `u-boot-v2026.10/` under `u-boot/work/` (gitignored).
+* Applies `u-boot/patches/110`–`113` in order (`113` holds the U-Boot DTS and `arch/arm/dts/Makefile` split out from `110`).
+* Compiles `lenovo_ix4_300d_defconfig` with `arm-linux-gnueabihf-` and writes `u-boot-2026.10-with-spl.kwb` and `u-boot-2026.10.bin` to `u-boot/out/` (gitignored).
+* Test fresh builds in RAM with `rubt` before copying into `u-boot/prebuilt/` or flashing `mtd0` (`rubt` skips BootROM and SPL).
+
 ## Recovery
 * If `mtd0` is bad, boot `u-boot-2026.10-with-spl.kwb` over UART0 with `kwboot` and re-flash `mtd0`.

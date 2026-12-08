@@ -1,55 +1,43 @@
 #!/usr/bin/env bash
+# Script to build u-boot 2026.10 for ix4-300d
+
 set -euo pipefail
-
 BASE="$(cd "$(dirname "$0")" && pwd)"
-VER="2026.10"
-TARBALL="u-boot-${VER}.tar.bz2"
-URL="https://denx.de{TARBALL}"
-WORK="$BASE/work"
-SRC="$WORK/u-boot-${VER}"
-OUT="$BASE/out"
-CROSS="${CROSS_COMPILE:-arm-linux-gnueabihf-}"
+VER="2026.10" TARBALL="u-boot-${VER}.tar.bz2"
+URL="https://ftp.osuosl.org/pub/u-boot/$TARBALL"
+WORK="$BASE/work" SRC="$WORK/u-boot-v${VER}" OUT="$BASE/out"
 
-missing_cmds=()
-for cmd in curl tar bzip2 patch make bison flex bc swig python3 "${CROSS}gcc"; do
-  command -v "$cmd" >/dev/null 2>&1 || missing_cmds+=("$cmd")
-done
-
-missing_pkgs=()
-if command -v dpkg-query >/dev/null 2>&1; then
-  for pkg in libssl-dev libgnutls28-dev python3-dev; do
-    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed" || missing_pkgs+=("$pkg")
-  done
+# Create build folders & download source archive if missing then extract
+rm -rf "$OUT"; mkdir -p "$WORK" "$OUT"
+if test ! -f "$WORK/$TARBALL"; then
+  echo "Downloading source code archive $URL"
+  wget -q --show-progress --progress=bar:force -O "$WORK/$TARBALL" "$URL"
+  else echo "Found existing file $TARBALL"
 fi
+echo "Decompressing $TARBALL"
+rm -rf "$SRC"; # tar -xjf "$WORK/$TARBALL" -C "$WORK"
+pv "$WORK/$TARBALL" | tar xjf - -C "$WORK"
 
-if [ "${#missing_cmds[@]}" -gt 0 ] || [ "${#missing_pkgs[@]}" -gt 0 ]; then
-  [ "${#missing_cmds[@]}" -gt 0 ] && echo "Missing commands: ${missing_cmds[*]}" >&2
-  [ "${#missing_pkgs[@]}" -gt 0 ] && echo "Missing dev packages: ${missing_pkgs[*]}" >&2
-  echo "Install on Debian/Ubuntu: sudo apt update && sudo apt install -y curl tar bzip2 patch make bison flex bc swig python3-dev libssl-dev libgnutls28-dev gcc-arm-linux-gnueabihf" >&2
-  exit 1
-fi
-
-mkdir -p "$WORK" "$OUT"
-if [ ! -f "$WORK/$TARBALL" ]; then
-  curl -fL --progress-bar "$URL" -o "$WORK/$TARBALL"
-fi
-
-rm -rf "$SRC"
-tar -xjf "$WORK/$TARBALL" -C "$WORK"
-
+# Apply custom patches for ix-300d config
 for p in "$BASE"/patches/*.patch; do
-  [ -e "$p" ] || continue
+  test -e "$p" || continue
   echo "Applying $(basename "$p")..."
   patch -d "$SRC" -p1 < "$p"
 done
 
+# Build u-boot binaries to out folder
 export ARCH=arm
+export CROSS="${CROSS_COMPILE:-arm-linux-gnueabihf-}"
 export CROSS_COMPILE="$CROSS"
-
+#LOG="$WORK/build.log"
+#: > "$LOG"
+#make -C "$SRC" lenovo_ix4_300d_defconfig >>"$LOG" 2>&1
+#echo "Building u-boot (log: $LOG)"
+#make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin 2>&1 \
+#  | tee -a "$LOG" \
+#  | pv -l -N make -s 861 >/dev/null
 make -C "$SRC" lenovo_ix4_300d_defconfig
 make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin
-
 cp -f "$SRC/u-boot-with-spl.kwb" "$OUT/u-boot-${VER}-with-spl.kwb"
 cp -f "$SRC/u-boot.bin" "$OUT/u-boot-${VER}.bin"
-
 ls -lh "$OUT/u-boot-${VER}-with-spl.kwb" "$OUT/u-boot-${VER}.bin"
