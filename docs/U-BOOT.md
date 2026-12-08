@@ -116,3 +116,15 @@ Both layouts share `mtd0`–`mtd2` (`128 KiB` / `0x00020000` eraseblock), so swi
 | `mtd4` | `0x01120000` | `0x3eee0000` | `~1006 MiB` | `ubi` |
 
 * Replaces stock `mtd3`–`mtd5` because modern kernels outgrow the `4 MiB` `zImage` partition.
+
+## `ix4_patch_fdt`
+
+Patches a Linux device tree before handoff from U-Boot `2026.10`:
+
+* **Why it exists:** Stock U-Boot `2009.08` leaves Armada XP internal registers at `0xd0000000`, and many prebuilt/appended DTBs expect that mapping. U-Boot `2026.10` leaves internal registers at `0xf1000000`. Without rewriting `/soc/ranges`, the kernel faults or misses on-chip peripherals (including serial) early in boot.
+* **What it patches:** Rewrites `/soc/ranges` from `0xd0000000` to `0xf1000000` and populates the Ethernet MACs from the SoC eFuse.
+* **Why `CONFIG_OF_BOARD_SETUP` is not enough:** `ft_board_setup()` only runs when a standalone `.dtb` is passed to `bootm`/`bootz`. Appended-DTB `zImage` payloads (`boot_nand`) and `IH_TYPE_MULTI` `uImage` bundles (`boot_tftp`, `uImage_di_ix4_300d_trixie`) bypass it.
+* **Usage:**
+  * Standalone `.dtb` or `IH_TYPE_MULTI` `uImage`: `ix4_patch_fdt <addr>`
+  * Appended-DTB `zImage`: `ix4_patch_fdt <addr> <size>` (pass `$filesize` so it can locate the appended FDT)
+* **When it is safe to skip:** Only if the kernel uses a standalone `.dtb` that already maps `/soc/ranges` to `0xf1000000` and you do not rely on it for eFuse MAC fixups.
