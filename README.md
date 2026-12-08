@@ -18,3 +18,4 @@ Builds a complete SquashFS + UBI NAND firmware image (`out/debian-trixie-ix4-300
 
 * **[Hardware Reference (`docs/HARDWARE.md`)](docs/HARDWARE.md)** — SoC, memory, NAND/SATA/USB storage, Ethernet, I2C sensors, RTC, front-panel LCD/LED GPIO mappings, and MTD partition layout.
 * **[Build & Installation Guide (`docs/BUILD.md`)](docs/BUILD.md)** — Host prerequisites, building the HDD/SSD netboot installer and NAND UBI image, and U-Boot flashing/booting instructions.
+* **[U-Boot Guide (`docs/U-BOOT.md`)](docs/U-BOOT.md)** — `2011.12` vs `2026.10` image selection, `mtd0`–`mtd2` offsets, TFTP upgrade/downgrade, and `kwboot` recovery.
