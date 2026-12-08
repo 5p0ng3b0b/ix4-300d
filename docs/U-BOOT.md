@@ -125,6 +125,6 @@ Patches a Linux device tree before handoff from U-Boot `2026.10`:
 * **What it patches:** Rewrites `/soc/ranges` from `0xd0000000` to `0xf1000000` and populates the Ethernet MACs from the SoC eFuse.
 * **Why `CONFIG_OF_BOARD_SETUP` is not enough:** `ft_board_setup()` only runs when a standalone `.dtb` is passed to `bootm`/`bootz`. Appended-DTB (`zImage`+`dtb`) files and multi-part `uImage` bundles bypass it.
 * **Standalone `.dtb`:** `ix4_patch_fdt 0x02800000 && bootz 0x01000000 - 0x02800000`
-* **`IH_TYPE_MULTI` `uImage`:** `ix4_patch_fdt 0x06000000 && bootm 0x06000000`
-* **Appended-DTB `zImage`:** `ix4_patch_fdt 0x04000000 $filesize && bootz 0x04000000`
+* **Multi-part `uImage` (`mkimage -T multi`, kernel+dtb+initrd):** `ix4_patch_fdt 0x06000000 && bootm 0x06000000`
+* **Appended-DTB (`zImage`+`dtb`):** `ix4_patch_fdt 0x04000000 $filesize && bootz 0x04000000`
 * **When it is safe to skip:** Only if the kernel uses a standalone `.dtb` that already maps `/soc/ranges` to `0xf1000000` and you do not rely on it for eFuse MAC fixups.
