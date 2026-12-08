@@ -1,6 +1,6 @@
 # U-Boot Guide (`ix4-300d`)
 
-Images in `u-boot/`:
+Images in `u-boot/prebuilt/` (`u-boot/build.sh` writes fresh `2026.10` builds to `u-boot/out/`):
 
 | Image | Version | Size | Format | Use |
 | --- | --- | --- | --- | --- |
