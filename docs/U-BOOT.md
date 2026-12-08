@@ -119,7 +119,7 @@ Both layouts share `mtd0`–`mtd2` (`128 KiB` / `0x00020000` eraseblock), so swi
 
 ## `ix4_patch_fdt`
 
-Patches a Linux device tree before handoff from U-Boot `2026.10`:
+Patches a Linux device tree in RAM before U-Boot `2026.10` hands control to the Linux kernel:
 
 * **Why it exists:** Stock U-Boot `2009.08` leaves Armada XP internal registers at `0xd0000000`, and many prebuilt/appended DTBs expect that mapping. U-Boot `2026.10` leaves them at `0xf1000000`. Without rewriting `/soc/ranges`, the kernel faults or misses on-chip peripherals (including serial) early in boot.
 * **What it patches:** Rewrites `/soc/ranges` from `0xd0000000` to `0xf1000000` and populates the Ethernet MACs from the SoC eFuse.
