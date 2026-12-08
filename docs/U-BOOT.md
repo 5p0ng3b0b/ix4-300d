@@ -19,7 +19,7 @@ Images in `u-boot/prebuilt/` (`u-boot/build.sh` writes fresh `2026.10` builds to
 * `.bin` files are headerless payloads. Never write a `.bin` to `mtd0` — the Armada XP BootROM will not boot it.
 
 ## Upgrade / downgrade via TFTP
-1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`). Do not do this blind over SSH.
+1. Connect `3.3V` TTL UART0 on `CN9` (facing the front: right-hand mainboard, middle of the top edge; left to right: pin 1 `VCC` — leave disconnected, pin 2 `TX`, pin 3 `GND`, pin 4 `RX`; 3.3V TTL at `115200 8N1` — the adjacent jumper only changes pin 1 `VCC`, not `TX`/`RX`) (`115200 8N1`). Do not do this blind over SSH.
 2. Keep an untouched `mtd0` backup and a `printenv` dump (`ethaddr`, `eth1addr`, IP settings) off the NAS.
 3. Copy the target `.kwb` to your TFTP server root — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` or `u-boot-2009.08.kwb` to `u-boot.kwb` — and run in U-Boot:
 
@@ -44,7 +44,7 @@ reset
 
 Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (`NEC / Renesas uPD720200`) cannot be used in U-Boot, regardless of U-Boot version.
 
-1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
+1. Connect `3.3V` TTL UART0 on `CN9` (facing the front: right-hand mainboard, middle of the top edge; left to right: pin 1 `VCC` — leave disconnected, pin 2 `TX`, pin 3 `GND`, pin 4 `RX`; 3.3V TTL at `115200 8N1` — the adjacent jumper only changes pin 1 `VCC`, not `TX`/`RX`) (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
 2. Copy the target `.kwb` to partition `1` of a `FAT32` USB stick — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` or `u-boot-2009.08.kwb` to `u-boot.kwb`.
 3. Plug into a rear USB 2.0 port and run in U-Boot:
 
