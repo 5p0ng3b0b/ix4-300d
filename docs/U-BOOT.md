@@ -58,12 +58,14 @@ Both layouts share `mtd0`–`mtd2` (`128 KiB` / `0x00020000` eraseblock), so swi
 setenv ipaddr <nas-ip>
 setenv serverip <tftp-server-ip>
 
-# Upgrade to 2026.10 (NAND):
+# Upgrade
 tftpboot 0x02000000 u-boot-2026.10-with-spl.kwb
+nand erase 0x0 0xe0000
+nand write 0x02000000 0x0 $filesize
+reset
 
-# Or downgrade to 2011.12 (direct HDD / SSD):
-# tftpboot 0x02000000 u-boot-2011.12.kwb
-
+# Downgrade
+tftpboot 0x02000000 u-boot-2011.12.kwb
 nand erase 0x0 0xe0000
 nand write 0x02000000 0x0 $filesize
 reset
@@ -81,12 +83,14 @@ Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (
 usb reset
 fatls usb 0:1
 
-# Upgrade to 2026.10 (NAND):
+# Upgrade
 fatload usb 0:1 0x02000000 u-boot-2026.10-with-spl.kwb
+nand erase 0x0 0xe0000
+nand write 0x02000000 0x0 $filesize
+reset
 
-# Or downgrade to 2011.12 (direct HDD / SSD):
-# fatload usb 0:1 0x02000000 u-boot-2011.12.kwb
-
+# Downgrade
+fatload usb 0:1 0x02000000 u-boot-2011.12.kwb
 nand erase 0x0 0xe0000
 nand write 0x02000000 0x0 $filesize
 reset
