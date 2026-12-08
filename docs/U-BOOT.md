@@ -52,14 +52,14 @@ Both layouts share `mtd0`–`mtd2` (`128 KiB` / `0x00020000` eraseblock), so swi
 ## Upgrade / downgrade via TFTP
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`). Do not do this blind over SSH.
 2. Keep an untouched `mtd0` backup and a `printenv` dump (`ethaddr`, `eth1addr`, IP settings) off the NAS.
-3. Put the target `.kwb` in your TFTP server root and run in U-Boot:
+3. Copy the target `.kwb` to your TFTP server root — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` — and run in U-Boot:
 
 ```text
 setenv ipaddr <nas-ip>
 setenv serverip <tftp-server-ip>
 
 # Upgrade
-tftpboot 0x02000000 u-boot-2026.10-with-spl.kwb
+tftpboot 0x02000000 u-boot-with-spl.kwb
 nand erase 0x0 0xe0000
 nand write 0x02000000 0x0 $filesize
 reset
@@ -76,7 +76,7 @@ reset
 Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (`NEC / Renesas uPD720200`) cannot be used in U-Boot, regardless of U-Boot version.
 
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
-2. Copy the target `.kwb` (`u-boot-2026.10-with-spl.kwb` or `u-boot-2011.12.kwb`) to partition `1` of a USB stick. Format partition `1` as `FAT32`.
+2. Copy the target `.kwb` to partition `1` of a `FAT32` USB stick — rename `u-boot-2026.10-with-spl.kwb` to `u-boot-with-spl.kwb` (keep `u-boot-2011.12.kwb` for downgrade).
 3. Plug into a rear USB 2.0 port and run in U-Boot:
 
 ```text
@@ -84,7 +84,7 @@ usb reset
 fatls usb 0:1
 
 # Upgrade
-fatload usb 0:1 0x02000000 u-boot-2026.10-with-spl.kwb
+fatload usb 0:1 0x02000000 u-boot-with-spl.kwb
 nand erase 0x0 0xe0000
 nand write 0x02000000 0x0 $filesize
 reset
