@@ -10,7 +10,6 @@ Images in `u-boot/`:
 | `u-boot-2026.10.bin` | Custom `2026.10` | `641 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
 
 ## Which one to use
-* **Front USB 3.0:** Cannot be used in U-Boot, regardless of U-Boot version. Use the rear **USB 2.0** ports instead.
 * **HDD / SSD (`hdd-netinstaller/`):** Requires `u-boot-2011.12.kwb` for direct SATA boot.
 * **NAND (`nand-installer/`):** Requires `u-boot-2026.10-with-spl.kwb` with the `16 MiB` `kernel` (`mtd3`) and `ubi` (`mtd4`) layout.
 * **`u-boot-2026.10-with-spl.kwb` and SATA:** PCIe stays disabled in NAND to avoid intermittent `MV78230-A0` MBus stalls, so it does not probe the Marvell `88SX7042` SATA controller directly.
