@@ -80,18 +80,18 @@ Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front **USB 3.0** port (
 ```text
 usb reset
 
-# FAT32 partition 1 (pick ONE):
+# Upgrade to 2026.10 (NAND):
 fatload usb 0:1 0x02000000 u-boot-2026.10-with-spl.kwb
-# fatload usb 0:1 0x02000000 u-boot-2011.12.kwb
 
-# Or ext2 partition 1:
-# ext2load usb 0:1 0x02000000 u-boot-2026.10-with-spl.kwb
+# Or downgrade to 2011.12 (direct HDD / SSD):
+# fatload usb 0:1 0x02000000 u-boot-2011.12.kwb
 
 nand erase 0x0 0xe0000
 nand write 0x02000000 0x0 $filesize
 reset
 ```
 
+* Using `ext2` instead of `FAT32`? Swap `fatload` for `ext2load` (same arguments).
 * `usb reset` initializes USB if needed and rescans (unlike `usb start`, which is a no-op once USB is up), so it handles plugging in or swapping a stick.
 * If `usb 0:1` misses, check `usb storage` and `fatls usb 0:1` before erasing `mtd0`.
 * USB only replaces TFTP as the transport — Armada XP BootROM still boots U-Boot from NAND (`mtd0`), not off a USB stick.
