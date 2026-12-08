@@ -2,13 +2,13 @@
 
 ## System Architecture
 - **SoC**: Marvell Armada XP MV78230 (dual-core ARMv7 Cortex-A9 @ 1.33 GHz)
-- **RAM**: 512 MB DDR3
+- **RAM**: 512 MB DDR3 (2x Nanya `NT5CB128M16FP-DI`)
 - **Serial Console (`J6`)**: 4-pin 3.3V TTL UART0 (`115200 8N1`)
 
 ## Storage & Network
-- **NAND Flash**: 1 GiB SLC NAND
-- **SATA**: Marvell `88SX7042` 4-port PCIe SATA II `3 Gb/s` controller
-- **USB**: 2x Rear USB 2.0 + 1x Front USB 3.0 (`NEC / Renesas uPD720200`)
+- **NAND Flash**: 1 GiB SLC NAND (Micron `MT29F8G08ABABAWP` or Samsung `K9K8G08U0A`)
+- **SATA**: Marvell `88SX7042` 4-port PCIe SATA II `3 Gb/s` controller (`11ab:7042`, rev `02`)
+- **USB**: 2x Rear USB 2.0 (SoC EHCI) + 1x Front USB 3.0 (NEC / Renesas `uPD720200`, `1033:0194`, rev `03`)
 - **Ethernet**: Dual Gigabit Ethernet (`eth0`, `eth1`) via Marvell `88E1318-NNB2` RGMII PHYs
 
 ## I2C Bus & Front Panel
