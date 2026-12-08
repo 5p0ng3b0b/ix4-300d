@@ -18,16 +18,43 @@ Images in `u-boot/`:
 * `.kwb` files carry a Marvell `kwbimage` header for NAND (`mtd0`) and `kwboot`. Do not run U-Boot `go` on a `.kwb`.
 * `.bin` files are headerless payloads. Never write a `.bin` to `mtd0` — the Armada XP BootROM will not boot it.
 
-## NAND bootloader and env offsets
-* `mtd0` (`0x00000000`, `896 KiB`): `u-boot`
-* `mtd1` (`0x000e0000`, `128 KiB`): `u-boot-env`
-* `mtd2` (`0x00100000`, `128 KiB`): `u-boot-env2`
+## NAND partition layouts
+
+Both layouts share `mtd0`–`mtd2` (`128 KiB` / `0x00020000` eraseblock), so switching U-Boot does not move the bootloader or environment slots.
+
+### Stock firmware layout (`2011.12` / Linux `3.2.40`)
+
+| Device | Offset | Size | Human size | Name |
+| --- | --- | --- | --- | --- |
+| `mtd0` | `0x00000000` | `0x000e0000` | `896 KiB` | `uboot` |
+| `mtd1` | `0x000e0000` | `0x00020000` | `128 KiB` | `env` |
+| `mtd2` | `0x00100000` | `0x00020000` | `128 KiB` | `env2` |
+| `mtd3` | `0x00120000` | `0x00400000` | `4 MiB` | `zImage` |
+| `mtd4` | `0x00520000` | `0x00400000` | `4 MiB` | `initrd` |
+| `mtd5` | `0x00920000` | `0x3f200000` | `1010 MiB` | `boot` |
+| `mtd6` | `0x00000000` | `0x40000000` | `1024 MiB` | `flash` (whole-chip alias) |
+
+* `0x00920000 + 0x3f200000 = 0x3fb20000`, leaving `0x004e0000` (`4.875 MiB`) at the top of the `1 GiB` NAND for the bad-block table.
+* Mainline `armada-xp-lenovo-ix4-300d.dts` keeps the `mtd0`–`mtd5` boundaries (`u-boot` / `u-boot-env` labels) without the `mtd6` whole-chip alias.
+
+### Custom NAND layout (`2026.10` / `nand-installer/`)
+
+| Device | Offset | Size | Human size | Name |
+| --- | --- | --- | --- | --- |
+| `mtd0` | `0x00000000` | `0x000e0000` | `896 KiB` | `u-boot` |
+| `mtd1` | `0x000e0000` | `0x00020000` | `128 KiB` | `u-boot-env` |
+| `mtd2` | `0x00100000` | `0x00020000` | `128 KiB` | `u-boot-env2` |
+| `mtd3` | `0x00120000` | `0x01000000` | `16 MiB` | `kernel` |
+| `mtd4` | `0x01120000` | `0x3eee0000` | `~1006 MiB` | `ubi` |
+
+* Replaces stock `mtd3`–`mtd5` because modern kernels outgrow the `4 MiB` `zImage` partition.
 
 ## Upgrade / downgrade via TFTP
 1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`). Do not do this blind over SSH.
 2. Keep an untouched `mtd0` backup and a `printenv` dump (`ethaddr`, `eth1addr`, IP settings) off the NAS.
 3. Put the target `.kwb` in your TFTP server root and run in U-Boot:
 
+```text
 setenv ipaddr <nas-ip>
 setenv serverip <tftp-server-ip>
 
@@ -40,12 +67,39 @@ tftpboot 0x02000000 u-boot-2026.10-with-spl.kwb
 nand erase 0x0 0xe0000
 nand write 0x02000000 0x0 $filesize
 reset
+```
+
+## Upgrade / downgrade via USB
+
+Use one of the **rear USB 2.0** ports (SoC `EHCI`). The front USB 3.0 port (`NEC / Renesas uPD720200`) is disabled in stock `2011.12` U-Boot as well as in `2026.10` (where PCIe stays disabled in NAND).
+
+1. Connect `3.3V` TTL UART0 on `J6` (`115200 8N1`) and keep an off-box `mtd0` backup plus `printenv`.
+2. Copy the target `.kwb` (`u-boot-2026.10-with-spl.kwb` or `u-boot-2011.12.kwb`) to partition `1` of a USB stick. `FAT32` (`fatload`) works across both builds; `ext2load` is safer than `ext4load` on stock `2011.12`.
+3. Plug into a rear USB 2.0 port and run in U-Boot:
+
+```text
+usb reset
+
+# FAT32 partition 1 (pick ONE):
+fatload usb 0:1 0x02000000 u-boot-2026.10-with-spl.kwb
+# fatload usb 0:1 0x02000000 u-boot-2011.12.kwb
+
+# Or ext2 partition 1:
+# ext2load usb 0:1 0x02000000 u-boot-2026.10-with-spl.kwb
+
+nand erase 0x0 0xe0000
+nand write 0x02000000 0x0 $filesize
+reset
+```
+
+* If `usb 0:1` misses, check `usb storage` and `fatls usb 0:1` before erasing `mtd0`.
+* USB only replaces TFTP as the transport — Armada XP BootROM still boots U-Boot from NAND (`mtd0`), not off a USB stick.
 
 ## Checks and caveats
-* Verify `Bytes transferred` completed and `$filesize <= 0xe0000` (`833536` bytes / `0xcb800` for `u-boot-2011.12.kwb`; `~705 KiB` range for `u-boot-2026.10-with-spl.kwb`).
+* Verify `Bytes transferred` (TFTP) or load output (USB) completed and `$filesize <= 0xe0000` (`833536` bytes / `0xcb800` for `u-boot-2011.12.kwb`; `~705 KiB` range for `u-boot-2026.10-with-spl.kwb`).
 * Do not `reset` if `nand erase` or `nand write` reports an error — re-run while U-Boot is still running in RAM.
 * Switching between `2011.12` and `2026.10` commonly triggers a bad-CRC fallback to default env. Inspect `printenv`, restore `ethaddr` / `eth1addr` and network settings if needed, then run `saveenv`.
-* `2011.12` and `2026.10` do not assume the same `mtd3` / `mtd4` partition layout, so changing U-Boot alone does not make the other OS target boot.
+* Because `mtd3` onward differs between the two tables, switching U-Boot alone does not make the other OS target boot.
 
 ## Recovery
 * If `mtd0` is bad, boot `u-boot-2026.10-with-spl.kwb` over UART0 with `kwboot` and re-flash `mtd0`.
