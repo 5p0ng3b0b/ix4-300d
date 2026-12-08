@@ -1,0 +1,104 @@
+--- a/board/lenovo/ix4-300d/Makefile
++++ b/board/lenovo/ix4-300d/Makefile
+@@ -2,3 +2,4 @@
+ 
+ obj-y+= ix4-300d.o
+ obj-y+= cmd_rubt.o
++obj-y+= cmd_usb_upgrade.o
+--- a/board/lenovo/ix4-300d/cmd_usb_upgrade.c
++++ b/board/lenovo/ix4-300d/cmd_usb_upgrade.c
+@@ -0,0 +1,94 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <command.h>
++#include <env.h>
++#include <version.h>
++#include <vsprintf.h>
++#include <linux/delay.h>
++
++#ifndef CONFIG_XPL_BUILD
++static bool ix4_parse_uboot_ym(const char *s, int *yr, int *mo)
++{
++	const char *p = strstr(s, "U-Boot 20");
++	if (!p)
++		return false;
++	p += 7;
++	if (strlen(p) < 7 || p[4] != '.')
++		return false;
++	*yr = simple_strtoul(p, NULL, 10);
++	*mo = simple_strtoul(p + 5, NULL, 10);
++	return (*yr >= 2020 && *mo >= 1 && *mo <= 12);
++}
++
++static int do_ix4_usb_upgrade(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
++{
++	ulong addr, size, i;
++	const u8 *buf;
++	int cur_yr = 0, cur_mo = 0, new_yr = 0, new_mo = 0;
++	bool found_ver = false, force;
++	char cmd[64];
++
++	if (argc < 3)
++		return CMD_RET_USAGE;
++
++	addr = hextoul(argv[1], NULL);
++	size = hextoul(argv[2], NULL);
++	buf = (const u8 *)addr;
++
++	if (size < 0x10000 || size > 0xe0000) {
++		printf("ix4_usb_upgrade: invalid .kwb size 0x%lx (must be 64K..896K)\n", size);
++		return CMD_RET_FAILURE;
++	}
++	/* Verify Marvell v1 NAND boot header magic (0x8b) and header version (0x01) */
++	if (buf[0] != 0x8b || buf[8] != 0x01) {
++		printf("ix4_usb_upgrade: invalid Marvell NAND .kwb header (0x%02x/0x%02x)\n", buf[0], buf[8]);
++		return CMD_RET_FAILURE;
++	}
++
++	ix4_parse_uboot_ym(U_BOOT_VERSION, &cur_yr, &cur_mo);
++	for (i = 0x200; i + 16 < size; i++) {
++		if (buf[i] == 'U' && !memcmp(&buf[i], "U-Boot 20", 9)) {
++			char tmp[32];
++			memcpy(tmp, &buf[i], sizeof(tmp) - 1);
++			tmp[sizeof(tmp) - 1] = '\0';
++			if (ix4_parse_uboot_ym(tmp, &new_yr, &new_mo)) {
++				found_ver = true;
++				break;
++			}
++		}
++	}
++
++	if (!found_ver) {
++		printf("ix4_usb_upgrade: could not detect U-Boot version in .kwb\n");
++		return CMD_RET_FAILURE;
++	}
++
++	force = (env_get_yesno("force_uboot") == 1);
++	printf("U-Boot version check: running=%d.%02d, USB .kwb=%d.%02d%s\n",
++	       cur_yr, cur_mo, new_yr, new_mo, force ? " (force_uboot=1)" : "");
++
++	if (!force && (new_yr < cur_yr || (new_yr == cur_yr && new_mo <= cur_mo))) {
++		printf("U-Boot on NAND is already up to date; skipping flash.\n");
++		return CMD_RET_SUCCESS;
++	}
++
++	printf("Upgrading U-Boot on NAND from USB (%lu bytes)...\n", size);
++	if (run_command("nand erase 0x0 0xe0000", 0) != 0)
++		return CMD_RET_FAILURE;
++	snprintf(cmd, sizeof(cmd), "nand write 0x%lx 0x0 0x%lx", addr, size);
++	if (run_command(cmd, 0) != 0)
++		return CMD_RET_FAILURE;
++
++	printf("U-Boot upgrade complete! Resetting into new U-Boot...\n");
++	udelay(100000);
++	do_reset(NULL, 0, 0, NULL);
++	return CMD_RET_SUCCESS;
++}
++
++U_BOOT_CMD(
++	ix4_usb_upgrade, 3, 0, do_ix4_usb_upgrade,
++	"upgrade NAND U-Boot from validated .kwb in RAM if version is newer",
++	"<addr> <size>"
++);
++
++#endif

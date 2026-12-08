@@ -1,0 +1,90 @@
+--- a/board/lenovo/ix4-300d/Makefile
++++ b/board/lenovo/ix4-300d/Makefile
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0+
+ 
+ obj-y+= ix4-300d.o
++obj-y+= cmd_rubt.o
+--- a/board/lenovo/ix4-300d/cmd_rubt.c
++++ b/board/lenovo/ix4-300d/cmd_rubt.c
+@@ -0,0 +1,80 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <command.h>
++#include <cpu_func.h>
++#include <env.h>
++#include <image.h>
++#include <init.h>
++#include <net.h>
++#include <vsprintf.h>
++#include <asm/io.h>
++
++static int do_rubt(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
++{
++	const char *fname = argc > 1 ? *(argv + 1) : "u-boot-with-spl.kwb";
++	ulong load_addr = 0x04000000;
++	u8 *hdr = (u8 *)load_addr;
++	u32 payload_sz, hdr_sz, src_addr, dest_addr, exec_addr;
++	u8 csum = 0;
++	u32 i;
++	int size;
++	void (*uboot_entry)(void);
++
++	if (!env_get("ipaddr"))
++		run_command("run net_init", 0);
++	image_load_addr = load_addr;
++	copy_filename(net_boot_file_name, fname, sizeof(net_boot_file_name));
++	if (net_loop(TFTPGET) < 0) {
++		printf("rubt: TFTP transfer failed\n");
++		return CMD_RET_FAILURE;
++	}
++	size = env_get_hex("filesize", 0);
++	if (size < 0x20) {
++		printf("rubt: TFTP transfer failed or file too small\n");
++		return CMD_RET_FAILURE;
++	}
++
++	if (*hdr != 0x8b && *hdr != 0x69 && *hdr != 0x8c && *hdr != 0xae) {
++		printf("rubt: invalid kwbimage magic 0x%02x\n", *hdr);
++		return CMD_RET_FAILURE;
++	}
++
++	payload_sz = readl(hdr + 0x04);
++	hdr_sz = (*(hdr + 0x09) << 16) | readw(hdr + 0x0a);
++	src_addr = readl(hdr + 0x0c);
++	dest_addr = readl(hdr + 0x10);
++	exec_addr = readl(hdr + 0x14);
++
++	if (hdr_sz < 0x20 || src_addr < hdr_sz || (u32)size < src_addr + 0x1000) {
++		printf("rubt: truncated kwbimage (size=0x%x src=0x%x)\n", size, src_addr);
++		return CMD_RET_FAILURE;
++	}
++
++	for (i = 0; i < hdr_sz; i++) {
++		if (i != 0x1f)
++			csum += *(hdr + i);
++	}
++	if (csum != *(hdr + 0x1f)) {
++		printf("rubt: header checksum mismatch (calc=0x%02x hdr=0x%02x)\n", csum, *(hdr + 0x1f));
++		return CMD_RET_FAILURE;
++	}
++
++	if (payload_sz > (u32)size - src_addr)
++		payload_sz = (u32)size - src_addr;
++
++	printf("rubt: running %s in RAM (src=0x%x -> dest=0x%08x, size=0x%x)\n",
++	       fname, src_addr, dest_addr, payload_sz);
++	memcpy((void *)(ulong)dest_addr, hdr + src_addr, payload_sz);
++	cleanup_before_linux();
++	uboot_entry = (void (*)(void))(ulong)exec_addr;
++	uboot_entry();
++
++	return CMD_RET_SUCCESS;
++}
++
++U_BOOT_CMD(
++	rubt, 2, 0, do_rubt,
++	"load a .kwb U-Boot image over TFTP and run it directly in RAM",
++	"[filename]"
++);
++

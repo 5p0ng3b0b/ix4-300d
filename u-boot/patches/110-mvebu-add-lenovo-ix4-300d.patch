@@ -51,9 +51,9 @@ Signed-off-by: Bob Sponge <myandroidiptvbox@gmail.com>
 +# SPDX-License-Identifier: GPL-2.0+
 +
 +obj-y+= ix4-300d.o
---- /dev/null
+--- a/board/lenovo/ix4-300d/ix4-300d.c
 +++ b/board/lenovo/ix4-300d/ix4-300d.c
-@@ -0,0 +1,476 @@
+@@ -0,0 +1,264 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +
 +#include <cpu_func.h>
@@ -166,134 +166,6 @@ Signed-off-by: Bob Sponge <myandroidiptvbox@gmail.com>
 +	writel(0x11110000, MVEBU_MPP_BASE + 16);
 +	return 0;
 +}
-+
-+static int do_ix4_patch_fdt(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
-+{
-+	ulong addr = argc > 1 ? hextoul(*(argv + 1), NULL) : 0x04000000;
-+	ulong raw_sz = argc > 2 ? hextoul(*(argv + 2), NULL) : 0x800000;
-+	struct legacy_img_hdr *hdr = (struct legacy_img_hdr *)addr;
-+	ulong data = addr;
-+	ulong size = raw_sz;
-+	u32 off, *cells;
-+	void *fdt = NULL;
-+	int node, len;
-+
-+	if (fdt_magic((void *)addr) == FDT_MAGIC) {
-+		fdt = (void *)addr;
-+	} else {
-+		if (image_get_magic(hdr) == IH_MAGIC) {
-+			data = addr + sizeof(*hdr);
-+			if (image_get_type(hdr) == IH_TYPE_MULTI)
-+				image_multi_getimg(hdr, 0, &data, &size);
-+			else
-+				size = image_get_size(hdr);
-+		}
-+		for (off = size & ~3U; off > (size > 0x10000 ? size - 0x10000 : 0); off -= 4) {
-+			void *cand = (void *)(data + off);
-+			if (fdt_magic(cand) == FDT_MAGIC && fdt_totalsize(cand) <= size - off) {
-+				fdt = cand;
-+				break;
-+			}
-+		}
-+	}
-+
-+	if (!fdt) {
-+		printf("ix4_patch_fdt: DTB not found at 0x%08lx\n", addr);
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	node = fdt_path_offset(fdt, "/soc");
-+	if (node < 0)
-+		return CMD_RET_FAILURE;
-+
-+	cells = (u32 *)fdt_getprop_w(fdt, node, "ranges", &len);
-+	if (!cells || len < 16)
-+		return CMD_RET_FAILURE;
-+
-+	if (fdt32_to_cpu(*(cells + 3)) == 0xd0000000) {
-+		*(cells + 3) = cpu_to_fdt32(0xf1000000);
-+		printf("ix4_patch_fdt: patched /soc/ranges (0xd0000000 -> 0xf1000000) at 0x%p\n", fdt);
-+	}
-+
-+	fdt_fixup_ethernet(fdt);
-+
-+	return CMD_RET_SUCCESS;
-+}
-+
-+U_BOOT_CMD(
-+	ix4_patch_fdt, 3, 0, do_ix4_patch_fdt,
-+	"patch standalone or appended DTB /soc/ranges and MACs",
-+	"[addr] [size]"
-+);
-+
-+static int do_rubt(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
-+{
-+	const char *fname = argc > 1 ? *(argv + 1) : "u-boot-with-spl.kwb";
-+	ulong load_addr = 0x04000000;
-+	u8 *hdr = (u8 *)load_addr;
-+	u32 payload_sz, hdr_sz, src_addr, dest_addr, exec_addr;
-+	u8 csum = 0;
-+	u32 i;
-+	int size;
-+	void (*uboot_entry)(void);
-+
-+	if (!env_get("ipaddr"))
-+		run_command("run net_init", 0);
-+	image_load_addr = load_addr;
-+	copy_filename(net_boot_file_name, fname, sizeof(net_boot_file_name));
-+	if (net_loop(TFTPGET) < 0) {
-+		printf("rubt: TFTP transfer failed\n");
-+		return CMD_RET_FAILURE;
-+	}
-+	size = env_get_hex("filesize", 0);
-+	if (size < 0x20) {
-+		printf("rubt: TFTP transfer failed or file too small\n");
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	if (*hdr != 0x8b && *hdr != 0x69 && *hdr != 0x8c && *hdr != 0xae) {
-+		printf("rubt: invalid kwbimage magic 0x%02x\n", *hdr);
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	payload_sz = readl(hdr + 0x04);
-+	hdr_sz = (*(hdr + 0x09) << 16) | readw(hdr + 0x0a);
-+	src_addr = readl(hdr + 0x0c);
-+	dest_addr = readl(hdr + 0x10);
-+	exec_addr = readl(hdr + 0x14);
-+
-+	if (hdr_sz < 0x20 || src_addr < hdr_sz || (u32)size < src_addr + 0x1000) {
-+		printf("rubt: truncated kwbimage (size=0x%x src=0x%x)\n", size, src_addr);
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	for (i = 0; i < hdr_sz; i++) {
-+		if (i != 0x1f)
-+			csum += *(hdr + i);
-+	}
-+	if (csum != *(hdr + 0x1f)) {
-+		printf("rubt: header checksum mismatch (calc=0x%02x hdr=0x%02x)\n", csum, *(hdr + 0x1f));
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	if (payload_sz > (u32)size - src_addr)
-+		payload_sz = (u32)size - src_addr;
-+
-+	printf("rubt: running %s in RAM (src=0x%x -> dest=0x%08x, size=0x%x)\n",
-+	       fname, src_addr, dest_addr, payload_sz);
-+	memcpy((void *)(ulong)dest_addr, hdr + src_addr, payload_sz);
-+	cleanup_before_linux();
-+	uboot_entry = (void (*)(void))(ulong)exec_addr;
-+	uboot_entry();
-+
-+	return CMD_RET_SUCCESS;
-+}
-+
-+U_BOOT_CMD(
-+	rubt, 2, 0, do_rubt,
-+	"load a .kwb U-Boot image over TFTP and run it directly in RAM",
-+	"[filename]"
-+);
 +
 +int board_init(void)
 +{
@@ -409,90 +281,6 @@ Signed-off-by: Bob Sponge <myandroidiptvbox@gmail.com>
 +}
 +
 +#ifndef CONFIG_XPL_BUILD
-+static bool ix4_parse_uboot_ym(const char *s, int *yr, int *mo)
-+{
-+	const char *p = strstr(s, "U-Boot 20");
-+	if (!p)
-+		return false;
-+	p += 7;
-+	if (strlen(p) < 7 || p[4] != '.')
-+		return false;
-+	*yr = simple_strtoul(p, NULL, 10);
-+	*mo = simple_strtoul(p + 5, NULL, 10);
-+	return (*yr >= 2020 && *mo >= 1 && *mo <= 12);
-+}
-+
-+static int do_ix4_usb_upgrade(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
-+{
-+	ulong addr, size, i;
-+	const u8 *buf;
-+	int cur_yr = 0, cur_mo = 0, new_yr = 0, new_mo = 0;
-+	bool found_ver = false, force;
-+	char cmd[64];
-+
-+	if (argc < 3)
-+		return CMD_RET_USAGE;
-+
-+	addr = hextoul(argv[1], NULL);
-+	size = hextoul(argv[2], NULL);
-+	buf = (const u8 *)addr;
-+
-+	if (size < 0x10000 || size > 0xe0000) {
-+		printf("ix4_usb_upgrade: invalid .kwb size 0x%lx (must be 64K..896K)\n", size);
-+		return CMD_RET_FAILURE;
-+	}
-+	/* Verify Marvell v1 NAND boot header magic (0x8b) and header version (0x01) */
-+	if (buf[0] != 0x8b || buf[8] != 0x01) {
-+		printf("ix4_usb_upgrade: invalid Marvell NAND .kwb header (0x%02x/0x%02x)\n", buf[0], buf[8]);
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	ix4_parse_uboot_ym(U_BOOT_VERSION, &cur_yr, &cur_mo);
-+	for (i = 0x200; i + 16 < size; i++) {
-+		if (buf[i] == 'U' && !memcmp(&buf[i], "U-Boot 20", 9)) {
-+			char tmp[32];
-+			memcpy(tmp, &buf[i], sizeof(tmp) - 1);
-+			tmp[sizeof(tmp) - 1] = '\0';
-+			if (ix4_parse_uboot_ym(tmp, &new_yr, &new_mo)) {
-+				found_ver = true;
-+				break;
-+			}
-+		}
-+	}
-+
-+	if (!found_ver) {
-+		printf("ix4_usb_upgrade: could not detect U-Boot version in .kwb\n");
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	force = (env_get_yesno("force_uboot") == 1);
-+	printf("U-Boot version check: running=%d.%02d, USB .kwb=%d.%02d%s\n",
-+	       cur_yr, cur_mo, new_yr, new_mo, force ? " (force_uboot=1)" : "");
-+
-+	if (!force && (new_yr < cur_yr || (new_yr == cur_yr && new_mo <= cur_mo))) {
-+		printf("U-Boot on NAND is already up to date; skipping flash.\n");
-+		return CMD_RET_SUCCESS;
-+	}
-+
-+	printf("Upgrading U-Boot on NAND from USB (%lu bytes)...\n", size);
-+	if (run_command("nand erase 0x0 0xe0000", 0) != 0)
-+		return CMD_RET_FAILURE;
-+	snprintf(cmd, sizeof(cmd), "nand write 0x%lx 0x0 0x%lx", addr, size);
-+	if (run_command(cmd, 0) != 0)
-+		return CMD_RET_FAILURE;
-+
-+	printf("U-Boot upgrade complete! Resetting into new U-Boot...\n");
-+	udelay(100000);
-+	do_reset(NULL, 0, 0, NULL);
-+	return CMD_RET_SUCCESS;
-+}
-+
-+U_BOOT_CMD(
-+	ix4_usb_upgrade, 3, 0, do_ix4_usb_upgrade,
-+	"upgrade NAND U-Boot from validated .kwb in RAM if version is newer",
-+	"<addr> <size>"
-+);
-+
 +void show_boot_progress(int status)
 +{
 +	if (status == BOOTSTAGE_ID_ENTER_CLI_LOOP) {
@@ -530,9 +318,9 @@ Signed-off-by: Bob Sponge <myandroidiptvbox@gmail.com>
 +}
 +#endif
 +#endif
---- /dev/null
+--- a/include/configs/lenovo_ix4_300d.h
 +++ b/include/configs/lenovo_ix4_300d.h
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,27 @@
 +/* SPDX-License-Identifier: GPL-2.0+ */
 +
 +#ifndef _CONFIG_LENOVO_IX4_300D_H
@@ -555,25 +343,7 @@ Signed-off-by: Bob Sponge <myandroidiptvbox@gmail.com>
 +#ifndef CONFIG_XPL_BUILD
 +
 +#define CFG_EXTRA_ENV_SETTINGS \
-+RELOCATION_LIMITS_ENV_SETTINGS \
-+"fdtfile=" CONFIG_DEFAULT_DEVICE_TREE ".dtb\0" \
-+"console=ttyS0,115200\0" \
-+"mtdids=nand0=pxa3xx_nand-0\0" \
-+"mtdparts=mtdparts=pxa3xx_nand-0:896k(u-boot),128k(u-boot-env),128k(u-boot-env2),16m(kernel),-(ubi)\0" \
-+"bootargs=console=ttyS0,115200 ubi.mtd=4 ubiblock=0,0 root=/dev/ubiblock0_0 rootfstype=squashfs\0" \
-+"boot_nand=nand read 0x04000000 0x00120000 0x00800000; ix4_patch_fdt 0x04000000; bootz 0x04000040\0" \
-+"net_init=if test \"$static_ip\" = \"1\"; then test -n \"$ipaddr\" || setenv ipaddr 192.168.1.10; test -n \"$netmask\" || setenv netmask 255.255.255.0; test -n \"$serverip\" || setenv serverip 192.168.1.1; test -n \"$gatewayip\" || setenv gatewayip \"$serverip\"; else if dhcp; then test -n \"$serverip\" || setenv serverip 192.168.1.1; else setenv ipaddr 192.168.1.10; setenv netmask 255.255.255.0; test -n \"$serverip\" || setenv serverip 192.168.1.1; setenv gatewayip \"$serverip\"; fi; fi\0" \
-+"boot_tftp=run net_init; if tftpboot 0x06000000 uImage-uInitrd.bin; then ix4_patch_fdt 0x06000000; bootm 0x06000000; elif tftpboot 0x04000000 openwrt-initramfs-kernel.bin; then ix4_patch_fdt 0x04000000; bootm 0x04000000; fi\0" \
-+"boot_usb=usb start && if load usb 0:1 0x02000000 boot.scr; then source 0x02000000; elif load usb 0:1 0x06000000 uImage-uInitrd.bin; then ix4_patch_fdt 0x06000000; bootm 0x06000000; elif load usb 0:1 0x04000000 openwrt-initramfs-kernel.bin; then ix4_patch_fdt 0x04000000; bootm 0x04000000; elif load usb 0:1 0x04000000 uImage || load usb 0:1 0x04000000 /boot/uImage; then ix4_patch_fdt 0x04000000; if load usb 0:1 0x06000000 uInitrd || load usb 0:1 0x06000000 /boot/uInitrd; then bootm 0x04000000 0x06000000; else bootm 0x04000000; fi; else (load usb 0:1 0x04000000 zImage || load usb 0:1 0x04000000 /boot/zImage || load usb 0:1 0x04000000 vmlinuz || load usb 0:1 0x04000000 /boot/vmlinuz) && setenv kernel_sz $filesize && if load usb 0:1 0x06000000 initrd.gz || load usb 0:1 0x06000000 /boot/initrd.gz; then setenv rd_arg 0x06000000:$filesize; else setenv rd_arg -; fi && if ix4_patch_fdt 0x04000000 $kernel_sz; then bootz 0x04000000 $rd_arg; else (load usb 0:1 0x05800000 $fdtfile || load usb 0:1 0x05800000 /boot/$fdtfile || load usb 0:1 0x05800000 /boot/dtb/$fdtfile) && ix4_patch_fdt 0x05800000 && bootz 0x04000000 $rd_arg 0x05800000; fi; fi\0" \
-+"boot_recovery=usb start && if load usb 0:1 0x04000000 u-boot-with-spl.kwb; then ix4_usb_upgrade 0x04000000 $filesize; fi; run boot_usb || run boot_tftp\0" \
-+"load_factory=usb start; if load usb 0:1 0x04000000 factory.img; then true; else run net_init && tftpboot 0x04000000 factory.img; fi\0" \
-+"flash_factory=run load_factory && setexpr write_len $filesize + 0x1ffff && setexpr write_len $write_len / 0x20000 && setexpr write_len $write_len * 0x20000 && nand erase.chip && nand write 0x04000000 0x0 $write_len && reset\0" \
-+"bootcmd=run boot_nand\0" \
-+"autoload=no\0" \
-+"static_ip=0\0" \
-+"netmask=255.255.255.0\0" \
-+"serverip=192.168.1.1\0" \
-+"gatewayip=192.168.1.1\0"
++RELOCATION_LIMITS_ENV_SETTINGS
 +
 +#endif /* CONFIG_XPL_BUILD */
 +

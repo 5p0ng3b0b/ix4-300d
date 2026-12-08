@@ -3,3 +3,4 @@ src/
 work/
 *.swp
 u-boot/work/
+u-boot/env.txt

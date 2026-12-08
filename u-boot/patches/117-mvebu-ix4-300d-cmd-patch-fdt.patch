@@ -1,0 +1,77 @@
+--- a/board/lenovo/ix4-300d/Makefile
++++ b/board/lenovo/ix4-300d/Makefile
+@@ -3,3 +3,4 @@
+ obj-y+= ix4-300d.o
+ obj-y+= cmd_rubt.o
+ obj-y+= cmd_usb_upgrade.o
++obj-y+= cmd_patch_fdt.o
+--- a/board/lenovo/ix4-300d/cmd_patch_fdt.c
++++ b/board/lenovo/ix4-300d/cmd_patch_fdt.c
+@@ -0,0 +1,67 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <command.h>
++#include <fdt_support.h>
++#include <image.h>
++#include <vsprintf.h>
++#include <linux/libfdt.h>
++
++static int do_ix4_patch_fdt(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
++{
++	ulong addr = argc > 1 ? hextoul(*(argv + 1), NULL) : 0x04000000;
++	ulong raw_sz = argc > 2 ? hextoul(*(argv + 2), NULL) : 0x800000;
++	struct legacy_img_hdr *hdr = (struct legacy_img_hdr *)addr;
++	ulong data = addr;
++	ulong size = raw_sz;
++	u32 off, *cells;
++	void *fdt = NULL;
++	int node, len;
++
++	if (fdt_magic((void *)addr) == FDT_MAGIC) {
++		fdt = (void *)addr;
++	} else {
++		if (image_get_magic(hdr) == IH_MAGIC) {
++			data = addr + sizeof(*hdr);
++			if (image_get_type(hdr) == IH_TYPE_MULTI)
++				image_multi_getimg(hdr, 0, &data, &size);
++			else
++				size = image_get_size(hdr);
++		}
++		for (off = size & ~3U; off > (size > 0x10000 ? size - 0x10000 : 0); off -= 4) {
++			void *cand = (void *)(data + off);
++			if (fdt_magic(cand) == FDT_MAGIC && fdt_totalsize(cand) <= size - off) {
++				fdt = cand;
++				break;
++			}
++		}
++	}
++
++	if (!fdt) {
++		printf("ix4_patch_fdt: DTB not found at 0x%08lx\n", addr);
++		return CMD_RET_FAILURE;
++	}
++
++	node = fdt_path_offset(fdt, "/soc");
++	if (node < 0)
++		return CMD_RET_FAILURE;
++
++	cells = (u32 *)fdt_getprop_w(fdt, node, "ranges", &len);
++	if (!cells || len < 16)
++		return CMD_RET_FAILURE;
++
++	if (fdt32_to_cpu(*(cells + 3)) == 0xd0000000) {
++		*(cells + 3) = cpu_to_fdt32(0xf1000000);
++		printf("ix4_patch_fdt: patched /soc/ranges (0xd0000000 -> 0xf1000000) at 0x%p\n", fdt);
++	}
++
++	fdt_fixup_ethernet(fdt);
++
++	return CMD_RET_SUCCESS;
++}
++
++U_BOOT_CMD(
++	ix4_patch_fdt, 3, 0, do_ix4_patch_fdt,
++	"patch standalone or appended DTB /soc/ranges and MACs",
++	"[addr] [size]"
++);
++
