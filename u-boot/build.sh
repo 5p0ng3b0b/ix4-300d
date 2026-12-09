@@ -36,8 +36,24 @@ export CROSS_COMPILE="$CROSS"
 #make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin 2>&1 \
 #  | tee -a "$LOG" \
 #  | pv -l -N make -s 861 >/dev/null
+python3 - "$BASE/../docs/motd.txt" "$SRC/board/lenovo/ix4-300d/ix4_motd.h" << 'MOTD_EOF'
+import sys
+from pathlib import Path
+
+motd_path, hdr_path = Path(sys.argv[1]), Path(sys.argv[2])
+text = motd_path.read_text(encoding="utf-8") if motd_path.is_file() else ""
+text = text.replace("\r\n", "\n").replace("\r", "\n")
+if text and not text.endswith("\n"):
+    text += "\n"
+escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+hdr_path.parent.mkdir(parents=True, exist_ok=True)
+hdr_path.write_text(f'#define IX4_MOTD "{escaped}"\n', encoding="utf-8")
+MOTD_EOF
 make -C "$SRC" lenovo_ix4_300d_defconfig
 make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin
 cp -f "$SRC/u-boot-with-spl.kwb" "$OUT/u-boot-${VER}-with-spl.kwb"
 cp -f "$SRC/u-boot.bin" "$OUT/u-boot-${VER}.bin"
 ls -lh "$OUT/u-boot-${VER}-with-spl.kwb" "$OUT/u-boot-${VER}.bin"
+#cp "$OUT/u-boot-${VER}-with-spl.kwb" /mnt/e/tftp/u-boot-with-spl.kwb
+#ls -lh "$OUT/u-boot-${VER}-with-spl.kwb"; ls -lh /mnt/e/tftp/u-boot-with-spl.kwb
+
