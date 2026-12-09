@@ -1,0 +1,11 @@
+--- a/cmd/mvebu/bubt.c
++++ b/cmd/mvebu/bubt.c
+@@ -661,6 +661,8 @@
+ 	 */
+ 	image_load_addr = get_load_addr();
+ 	ret = net_loop(TFTPGET);
++	if (IS_ENABLED(CONFIG_NET_LWIP))
++		return ret == 0 ? env_get_hex("filesize", 0) : 0;
+ 	return ret > 0 ? net_boot_file_size : 0;
+ }
+ 

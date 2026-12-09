@@ -1,0 +1,15 @@
+--- a/board/lenovo/ix4-300d/ix4-300d.c
++++ b/board/lenovo/ix4-300d/ix4-300d.c
+@@ -1,3 +1,4 @@
++#include "ix4_motd.h"
+ // SPDX-License-Identifier: GPL-2.0+
+ 
+ #include <cpu_func.h>
+@@ -258,6 +259,7 @@
+ 		printf("Reset button pressed - switching to recovery boot (USB -> TFTP)!\n");
+ 		env_set("bootcmd", "run boot_recovery");
+ 	}
++	puts(IX4_MOTD);
+ 	return 0;
+ }
+ #endif

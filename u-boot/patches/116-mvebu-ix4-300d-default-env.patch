@@ -1,6 +1,6 @@
 --- a/include/configs/lenovo_ix4_300d.h
 +++ b/include/configs/lenovo_ix4_300d.h
-@@ -20,7 +20,34 @@
+@@ -20,7 +20,35 @@
  #ifndef CONFIG_XPL_BUILD
  
  #define CFG_EXTRA_ENV_SETTINGS \
@@ -19,7 +19,7 @@
 +"boot_nand=setenv bootargs \"$bootargs_nand\"; nand read 0x04000000 0x00120000 0x00800000; ix4_patch_fdt 0x04000000; bootz 0x04000040\0" \
 +"net_init=if test \"$static_ip\" = \"1\"; then test -n \"$ipaddr\" || setenv ipaddr 192.168.1.2; test -n \"$netmask\" || setenv netmask 255.255.255.0; test -n \"$serverip\" || setenv serverip 192.168.1.100; else if dhcp; then test -n \"$serverip\" || setenv serverip 192.168.1.100; else setenv ipaddr 192.168.1.2; setenv netmask 255.255.255.0; test -n \"$serverip\" || setenv serverip 192.168.1.100; fi; fi\0" \
 +"boot_tftp=run net_init; setenv bootargs \"$bootargs_tftp\"; if tftpboot 0x06000000 ${tftpip}:uImage-uInitrd.bin; then ix4_patch_fdt 0x06000000; bootm 0x06000000; elif tftpboot 0x04000000 ${tftpip}:openwrt-initramfs-kernel.bin; then ix4_patch_fdt 0x04000000; bootm 0x04000000; fi\0" \
-+"boot_http=run net_init && tftpboot 0x01000000 ${tftpip}:zImage && tftpboot 0x02800000 ${tftpip}:ix4-300d.dtb && tftpboot 0x03000000 ${tftpip}:initrd.img && setenv rd_sz $filesize && ix4_patch_fdt 0x02800000 && setenv bootargs \"$bootargs_http netroot=http://${httpip}/rootfs.squashfs\" && bootz 0x01000000 0x03000000:$rd_sz 0x02800000\0" \
++"boot_http=run net_init && wget 0x01000000 http://${httpip}:${httpport}/zImage && wget 0x02800000 http://${httpip}:${httpport}/ix4-300d.dtb && wget 0x03000000 http://${httpip}:${httpport}/initrd.img && setenv rd_sz $filesize && ix4_patch_fdt 0x02800000 && setenv bootargs \"$bootargs_http netroot=http://${httpip}:${httpport}/rootfs.squashfs\" && bootz 0x01000000 0x03000000:$rd_sz 0x02800000\0" \
 +"boot_usb=usb start && if load usb 0:1 0x02000000 boot.scr; then source 0x02000000; elif load usb 0:1 0x06000000 uImage-uInitrd.bin; then setenv bootargs \"$bootargs_usb\"; ix4_patch_fdt 0x06000000; bootm 0x06000000; elif load usb 0:1 0x04000000 openwrt-initramfs-kernel.bin; then setenv bootargs \"$bootargs_usb\"; ix4_patch_fdt 0x04000000; bootm 0x04000000; elif load usb 0:1 0x04000000 uImage || load usb 0:1 0x04000000 /boot/uImage; then setenv bootargs \"$bootargs_usb\"; ix4_patch_fdt 0x04000000; if load usb 0:1 0x06000000 uInitrd || load usb 0:1 0x06000000 /boot/uInitrd; then bootm 0x04000000 0x06000000; else bootm 0x04000000; fi; else setenv bootargs \"$bootargs_usb\"; (load usb 0:1 0x04000000 zImage || load usb 0:1 0x04000000 /boot/zImage || load usb 0:1 0x04000000 vmlinuz || load usb 0:1 0x04000000 /boot/vmlinuz) && setenv kernel_sz $filesize && if load usb 0:1 0x06000000 initrd.gz || load usb 0:1 0x06000000 /boot/initrd.gz; then setenv rd_arg 0x06000000:$filesize; else setenv rd_arg -; fi && if ix4_patch_fdt 0x04000000 $kernel_sz; then bootz 0x04000000 $rd_arg; else (load usb 0:1 0x05800000 $fdtfile || load usb 0:1 0x05800000 /boot/$fdtfile || load usb 0:1 0x05800000 /boot/dtb/$fdtfile) && ix4_patch_fdt 0x05800000 && bootz 0x04000000 $rd_arg 0x05800000; fi; fi\0" \
 +"boot_hdd=echo boot_hdd: disabled (PCIe off in 2026.10); setenv bootargs \"$bootargs_hdd\"; false\0" \
 +"boot_recovery=usb start && if load usb 0:1 0x04000000 u-boot-with-spl.kwb; then ix4_usb_upgrade 0x04000000 $filesize; fi; run boot_usb || run boot_tftp\0" \
@@ -32,7 +32,8 @@
 +"netmask=255.255.255.0\0" \
 +"serverip=192.168.1.100\0" \
 +"tftpip=192.168.1.100\0" \
-+"httpip=192.168.1.100:80\0"
++"httpip=192.168.1.100\0" \
++"httpport=80\0"
  
  #endif /* CONFIG_XPL_BUILD */
  

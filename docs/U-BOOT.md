@@ -6,8 +6,8 @@ Images in `u-boot/prebuilt/` (`u-boot/build.sh` writes fresh `2026.10` builds to
 | --- | --- | --- | --- | --- |
 | `u-boot-2009.08.kwb` | Stock `2009.08` | `814 KiB` | NAND `.kwb` | Booting Debian directly from HDD / SSD |
 | `u-boot-2009.08.bin` | Stock `2009.08` | `735 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
-| `u-boot-2026.10-with-spl.kwb` | Custom `2026.10` | `707 KiB` | NAND `.kwb` | Installing and booting Debian on NAND, or UART0 `kwboot` |
-| `u-boot-2026.10.bin` | Custom `2026.10` | `643 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
+| `u-boot-2026.10-with-spl.kwb` | Custom `2026.10` | `736 KiB` | NAND `.kwb` | Installing and booting Debian on NAND, or UART0 `kwboot` |
+| `u-boot-2026.10.bin` | Custom `2026.10` | `672 KiB` | Headerless `.bin` | RAM payload only (do not flash to `mtd0`) |
 
 ## Which one to use
 * **HDD / SSD (`hdd-netinstaller/`):** Requires `u-boot-2009.08.kwb` for direct SATA boot.
@@ -71,7 +71,7 @@ reset
 * USB only replaces TFTP as the transport — Armada XP BootROM still boots U-Boot from NAND (`mtd0`), not off a USB stick.
 
 ## Checks and caveats
-* Verify `Bytes transferred` (TFTP) or load output (USB) completed and `$filesize <= 0xe0000` (`833536` bytes / `0xcb800` for `u-boot-2009.08.kwb`; `~707 KiB` range for `u-boot-2026.10-with-spl.kwb`).
+* Verify `Bytes transferred` (TFTP) or load output (USB) completed and `$filesize <= 0xe0000` (`833536` bytes / `0xcb800` for `u-boot-2009.08.kwb`; `~736 KiB` range for `u-boot-2026.10-with-spl.kwb`).
 * Do not `reset` if `nand erase` or `nand write` reports an error — re-run while U-Boot is still running in RAM.
 * Switching between `2009.08` and `2026.10` commonly triggers a bad-CRC fallback to default env. Inspect `printenv`, restore `ethaddr` / `eth1addr` and network settings if needed, then run `saveenv`.
 * Because `mtd3` onward differs between the two tables, switching U-Boot alone does not make the other OS target boot.

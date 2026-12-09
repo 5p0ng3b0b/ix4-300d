@@ -1,0 +1,2 @@
+ix4-300d: run boot_nand | boot_usb | boot_tftp | boot_http
+ix4-300d: PCIe/SATA off in 2026.10
