@@ -175,7 +175,7 @@ echo "ix4-300d" > /etc/hostname
 ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime
 echo "Europe/London" > /etc/timezone
 sed -i 's/^#PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
-sed -i 's/^PERCENT.*/PERCENT=60/; s/^ALGO.*/ALGO=zstd/' /etc/default/zramswap || true
+sed -i 's/^PERCENT.*/PERCENT=60/; s/^ALGO.*/ALGO=lzo-rle/' /etc/default/zramswap || true
 # Install Bodhi kernel & custom ix4-300d hardware packages
 dpkg -i /tmp/kpkg/linux-image-*_armhf.deb /tmp/kpkg/ix4-*_armhf.deb >/dev/null
 mkdir -p /boot/dts
@@ -206,7 +206,8 @@ tmpfs /var/tmp tmpfs defaults,nosuid,nodev,size=32M 0 0
 tmpfs /var/log tmpfs defaults,nosuid,nodev,mode=0755,size=32M 0 0
 " > /etc/fstab
 mkdir -p /etc/udev/rules.d
-printf 'SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="swap", ACTION=="add|change", RUN+="/sbin/swapon -p 10 $env{DEVNAME}"\n' > /etc/udev/rules.d/80-auto-swap.rules
+printf '[Unit]\nDescription=Auto-enable swap on /dev/%I\nBindsTo=dev-%i.device\nAfter=dev-%i.device\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=-/sbin/swapon -p 10 /dev/%I\nExecStop=-/sbin/swapoff /dev/%I\n' > /etc/systemd/system/swap-auto@.service
+printf 'SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="swap", ACTION=="add|change", TAG+="systemd", ENV{SYSTEMD_WANTS}="swap-auto@%k.service"\n' > /etc/udev/rules.d/80-auto-swap.rules
 systemctl mask apt-daily.timer apt-daily-upgrade.timer fstrim.timer 2>/dev/null || true
 mkdir -p /lib/firmware/imx/sdma /tmp/apt-cache/archives/partial
 printf "d /tmp/apt-cache/archives/partial 0755 root root -\n" > /etc/tmpfiles.d/apt-cache.conf
