@@ -1,0 +1,24 @@
+:root { color-scheme: dark; }
+body { margin: 0; padding: 16px 20px; background: #181a1b; color: #e6e6e6; font: 13px/1.45 system-ui, sans-serif; }
+h2 { margin: 0 0 12px; font-size: 20px; font-weight: 600; }
+.cbi-button { background: #26292c; color: #e6e6e6; border: 1px solid #444a50; border-radius: 3px; padding: 5px 10px; cursor: pointer; }
+.cbi-button:disabled { opacity: 0.45; cursor: default; }
+.cbi-button-action { border-color: #2f7ec4; color: #7cc0ff; }
+.cbi-button-negative, .cbi-button-remove { border-color: #b43c3c; color: #ff8a8a; }
+.cbi-input-text, .cbi-input-select, select, input { background: #1e2022; color: #e6e6e6; border: 1px solid #444a50; border-radius: 3px; padding: 4px 8px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal { background: #222528; border: 1px solid #444a50; border-radius: 4px; padding: 16px 18px; max-width: 520px; width: calc(100% - 32px); max-height: 85vh; overflow: auto; }
+.cbi-tabmenu { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 14px; border-bottom: 1px solid #35393e; }
+.cbi-tabmenu li { padding: 6px 12px; border: 1px solid #35393e; border-bottom: none; border-radius: 4px 4px 0 0; background: #202326; }
+.cbi-tabmenu li.cbi-tab { background: #2c3136; font-weight: 600; }
+.cbi-tabmenu a { color: inherit; text-decoration: none; }
+.table { width: 100%; border-collapse: collapse; }
+.th, .td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #2e3236; }
+.btn { background: #26292c; color: #e6e6e6; border: 1px solid #444a50; border-radius: 3px; padding: 5px 10px; cursor: pointer; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.cbi-value { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.cbi-value-title { width: 120px; flex: 0 0 120px; text-align: right; color: #c8ccd0; }
+.cbi-value-field { flex: 1 1 auto; min-width: 0; }
+.cbi-value-field .cbi-input-text, .cbi-value-field .cbi-input-select { width: 100%; box-sizing: border-box; }
+.cbi-value-field input:not(.cbi-input-text) { appearance: auto; padding: 0; border: none; background: transparent; width: 16px; height: 16px; margin: 0; vertical-align: middle; accent-color: #2f7ec4; }
+.right { display: flex; justify-content: flex-end; gap: 8px; }

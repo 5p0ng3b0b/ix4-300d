@@ -1,0 +1,1292 @@
+#!/bin/sh
+. /usr/libexec/volume-manager-jshn.sh
+
+JOB_FILE="/tmp/volmgr-job.json"
+LOG_FILE="/tmp/volmgr.log"
+
+log_line() {
+printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1" >> "$LOG_FILE"
+}
+
+is_safe_dev() {
+dev="$1"
+[ -b "$dev" ] || return 1
+bn=$(basename "$dev")
+case "$bn" in
+mtd*|ubi*|loop*|ram*|zram*|mmcblk0*) return 1 ;;
+sd[a-z]|sd[a-z][0-9]*|nvme[0-9]*n[0-9]*|mmcblk[1-9]*|vd[a-z]*|md[0-9]*) ;;
+*) return 1 ;;
+esac
+if awk -v d="$dev" '$1==d && ($2=="/" || $2=="/overlay" || $2=="/rom") {found=1} END{exit !found}' /proc/mounts 2>/dev/null; then
+return 1
+fi
+return 0
+}
+
+write_job() {
+state="$1"; pct="$2"; step="$3"; start_ts="$4"; eta="$5"; msg="$6"
+now=$(date +%s)
+elapsed=$((now - start_ts))
+json_init
+json_add_string "state" "$state"
+json_add_int "pct" "$pct"
+json_add_string "step" "$step"
+json_add_int "elapsed" "$elapsed"
+json_add_int "eta" "$eta"
+json_add_string "message" "$msg"
+json_dump > "${JOB_FILE}.tmp" && mv -f "${JOB_FILE}.tmp" "$JOB_FILE"
+}
+
+part_path_for() {
+disk="$1"; num="$2"
+case "$(basename "$disk")" in
+*[0-9]) echo "${disk}p${num}" ;;
+*) echo "${disk}${num}" ;;
+esac
+}
+
+gpt_type_guid() {
+    case "$1" in
+        efi|esp) echo "C12A7328-F81F-11D2-BA4B-00A0C93EC93B" ;;
+        bios) echo "21686148-6449-6E6F-744E-656564454649" ;;
+        swap) echo "0657FD6D-A496-4300-B1E5-22E5122CF098" ;;
+        raid|md) echo "A19D880F-05FC-4D3B-A006-743F0F84911E" ;;
+        lvm) echo "E6D6D379-F507-44C2-A23C-238F2A3DF928" ;;
+        home) echo "933AC7E1-2EB4-4F13-B844-0E14E2AEF915" ;;
+        luks) echo "CA7D7CCB-63ED-4C53-861C-1742536059CC" ;;
+        dmcrypt) echo "7FFEC5C9-2D00-49B7-8941-3EA10A5586B7" ;;
+        zfs) echo "516E7CBA-6ECF-11D6-8FF8-00022D09712B" ;;
+        apfs) echo "7C3457EF-0000-11AA-AA11-00306543ECAC" ;;
+        hfs) echo "48465300-0000-11AA-AA11-00306543ECAC" ;;
+        msr) echo "E3C9E316-0B5C-4DB8-817D-F92DF00215AE" ;;
+        ldm) echo "AF9B60A0-1431-4F62-BC68-3311714A69AD" ;;
+        ntfs|exfat|vfat|fat32|msftdata) echo "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7" ;;
+        diag|recovery) echo "DE94BBA4-06D1-4D40-A16A-BFD50179D6AC" ;;
+        *-*-*-*-*) echo "$1" ;;
+        *) echo "0FC63DAF-8483-4772-8E79-3D69D8477DE4" ;;
+    esac
+}
+
+mbr_type_hex() {
+    case "$1" in
+        efi|esp) echo "ef" ;;
+        bios) echo "da" ;;
+        swap) echo "82" ;;
+        raid|md) echo "fd" ;;
+        lvm) echo "8e" ;;
+        zfs) echo "bf" ;;
+        apfs|hfs) echo "af" ;;
+        msr) echo "0c" ;;
+        ldm) echo "42" ;;
+        ntfs|exfat|msftdata) echo "07" ;;
+        vfat|fat32) echo "0c" ;;
+        diag|recovery) echo "27" ;;
+        0x*|0X*) echo "${1#0?}" ;;
+        [0-9a-fA-F][0-9a-fA-F]) echo "$1" ;;
+        *) echo "83" ;;
+    esac
+}
+
+mkfs_run() {
+part="$1"; fstype="$2"; label="$3"
+case "$fstype" in
+ext4|ext3|ext2)
+if [ -n "$label" ]; then "mkfs.$fstype" -F -L "$label" "$part" >> "$LOG_FILE" 2>&1
+else "mkfs.$fstype" -F "$part" >> "$LOG_FILE" 2>&1; fi ;;
+btrfs)
+if [ -n "$label" ]; then mkfs.btrfs -f -L "$label" "$part" >> "$LOG_FILE" 2>&1
+else mkfs.btrfs -f "$part" >> "$LOG_FILE" 2>&1; fi ;;
+f2fs)
+if [ -n "$label" ]; then mkfs.f2fs -f -l "$label" "$part" >> "$LOG_FILE" 2>&1
+else mkfs.f2fs -f "$part" >> "$LOG_FILE" 2>&1; fi ;;
+vfat)
+if [ -n "$label" ]; then mkfs.fat -F 32 -n "$label" "$part" >> "$LOG_FILE" 2>&1
+else mkfs.fat -F 32 "$part" >> "$LOG_FILE" 2>&1; fi ;;
+exfat)
+if [ -n "$label" ]; then mkfs.exfat -L "$label" "$part" >> "$LOG_FILE" 2>&1
+else mkfs.exfat "$part" >> "$LOG_FILE" 2>&1; fi ;;
+ntfs)
+if [ -n "$label" ]; then mkfs.ntfs -f -L "$label" "$part" >> "$LOG_FILE" 2>&1
+else mkfs.ntfs -f "$part" >> "$LOG_FILE" 2>&1; fi ;;
+swap)
+if [ -n "$label" ]; then mkswap -L "$label" "$part" >> "$LOG_FILE" 2>&1
+else mkswap "$part" >> "$LOG_FILE" 2>&1; fi ;;
+none|"") return 0 ;;
+*) return 1 ;;
+esac
+}
+
+run_create_job() {
+    disk="$1"; layout="$2"; ptype="$3"; fstype="$4"; size_str="$5"; label="$6"; role="$7"; offset_mib="${8:-0}"
+    t0=$(date +%s)
+    write_job "running" 10 "Checking partition table on $disk..." "$t0" 10 ""
+    log_line "create_part: disk=$disk layout=$layout ptype=$ptype fstype=$fstype size=$size_str label=$label role=$role offset_mib=$offset_mib"
+
+    has_parts=$(lsblk -n -r -o TYPE "$disk" 2>/dev/null | grep -cw part || true)
+    cur_lbl=$(fdisk -l "$disk" 2>/dev/null | sed -n 's/^Disklabel type:[[:space:]]*//p' | head -n1)
+    if [ "${has_parts:-0}" -eq 0 ] && [ -z "$cur_lbl" ]; then
+        lbl="gpt"
+        [ "$layout" = "mbr" ] && lbl="dos"
+        write_job "running" 25 "Initializing $lbl partition table on $disk..." "$t0" 8 ""
+        printf 'label: %s\n' "$lbl" | sfdisk --no-reread "$disk" >> "$LOG_FILE" 2>&1 || {
+            write_job "error" 100 "Failed" "$t0" 0 "Failed to initialize partition table on $disk (see /tmp/volmgr.log)"; return 1;
+        }
+        partx -u "$disk" >/dev/null 2>&1 || true
+        sleep 1
+        cur_lbl="$lbl"
+    fi
+    [ -z "$cur_lbl" ] && [ "$layout" = "gpt" ] && cur_lbl="gpt"
+    [ -z "$cur_lbl" ] && cur_lbl="dos"
+    [ -z "$role" ] && role="$fstype"
+
+    write_job "running" 45 "Creating partition on $disk..." "$t0" 6 ""
+    sz_arg=""
+    [ -n "$size_str" ] && [ "$size_str" != "max" ] && sz_arg="$size_str"
+    start_arg=""
+    if [ "${offset_mib:-0}" -gt 0 ] 2>/dev/null; then
+        last_end=$(fdisk -l -u=sectors "$disk" 2>/dev/null | awk -v d="$disk" '$1 ~ "^"d"[0-9p]" {end=$3} END{print end}')
+        [ -n "$last_end" ] && start_arg=$((last_end + 1 + offset_mib * 2048))
+    fi
+
+    if [ "$cur_lbl" = "gpt" ]; then
+        tguid=$(gpt_type_guid "$role")
+        printf '%s,%s,%s\n' "$start_arg" "$sz_arg" "$tguid" | sfdisk --no-reread --force --append "$disk" >> "$LOG_FILE" 2>&1
+    else
+        thex=$(mbr_type_hex "$role")
+        if [ "$ptype" = "extended" ]; then
+            printf '%s,%s,E\n' "$start_arg" "$sz_arg" | sfdisk --no-reread --force --append "$disk" >> "$LOG_FILE" 2>&1
+        else
+            printf '%s,%s,%s\n' "$start_arg" "$sz_arg" "$thex" | sfdisk --no-reread --force --append "$disk" >> "$LOG_FILE" 2>&1
+        fi
+    fi
+    if [ $? -ne 0 ]; then
+        write_job "error" 100 "Failed" "$t0" 0 "sfdisk failed creating partition on $disk (see /tmp/volmgr.log)"; return 1;
+    fi
+
+    partx -u "$disk" >/dev/null 2>&1 || true
+    sleep 1
+    new_part=$(lsblk -n -r -o NAME,TYPE "$disk" 2>/dev/null | awk '$2=="part"{print "/dev/"$1}' | tail -n1)
+
+    if [ -n "$new_part" ] && [ -n "$fstype" ] && [ "$fstype" != "none" ] && [ "$ptype" != "extended" ]; then
+        write_job "running" 70 "Formatting $new_part as $fstype..." "$t0" 4 ""
+        mkfs_run "$new_part" "$fstype" "$label" || {
+            write_job "error" 100 "Failed" "$t0" 0 "mkfs.$fstype failed on $new_part (see /tmp/volmgr.log)"; return 1;
+        }
+    fi
+
+    write_job "done" 100 "Completed" "$t0" 0 "Created $new_part ($fstype)"
+}
+
+run_format_job() {
+part="$1"; fstype="$2"; label="$3"
+t0=$(date +%s)
+write_job "running" 20 "Unmounting $part if mounted..." "$t0" 6 ""
+umount -l "$part" >/dev/null 2>&1 || true
+swapoff "$part" >/dev/null 2>&1 || true
+wipefs -a "$part" >> "$LOG_FILE" 2>&1 || true
+write_job "running" 55 "Formatting $part as $fstype..." "$t0" 4 ""
+if mkfs_run "$part" "$fstype" "$label"; then
+write_job "done" 100 "Completed" "$t0" 0 "Formatted $part as $fstype"
+else
+write_job "error" 100 "Failed" "$t0" 0 "Failed formatting $part as $fstype (check Config tab tools)"
+fi
+}
+
+run_resize_job() {
+    disk="$1"; num="$2"; new_size="$3"; fstype="$4"
+    part=$(part_path_for "$disk" "$num")
+    t0=$(date +%s)
+    log_line "resize_part: disk=$disk num=$num new_size=$new_size fstype=$fstype"
+
+    case "$new_size" in
+        -*)
+            write_job "running" 20 "Unmounting & checking $fstype filesystem before shrink..." "$t0" 12 ""
+            umount -l "$part" >/dev/null 2>&1 || true
+            cur_bytes=$(lsblk -b -n -o SIZE "$part" 2>/dev/null | head -n1)
+            delta_num=$(echo "$new_size" | sed -E 's/^-([0-9]+).*/\1/')
+            delta_unit=$(echo "$new_size" | sed -E 's/^-[0-9]+([KkMmGgTt]?).*/\1/')
+            mult=1048576
+            case "$delta_unit" in
+                K|k) mult=1024 ;;
+                M|m|"") mult=1048576 ;;
+                G|g) mult=1073741824 ;;
+                T|t) mult=1099511627776 ;;
+            esac
+            tgt_mib=$(( (cur_bytes - delta_num * mult) / 1048576 ))
+            [ "$tgt_mib" -lt 64 ] && { write_job "error" 100 "Failed" "$t0" 0 "Target shrink size too small (<64 MiB)"; return 1; }
+            case "$fstype" in
+                ext4|ext3|ext2)
+                    e2fsck -f -y "$part" >> "$LOG_FILE" 2>&1 || true
+                    write_job "running" 45 "Shrinking $fstype filesystem to ${tgt_mib}M..." "$t0" 8 ""
+                    resize2fs "$part" "${tgt_mib}M" >> "$LOG_FILE" 2>&1 || {
+                        write_job "error" 100 "Failed" "$t0" 0 "resize2fs shrink failed on $part"; return 1;
+                    } ;;
+                ntfs)
+                    write_job "running" 45 "Shrinking NTFS filesystem to ${tgt_mib}M..." "$t0" 8 ""
+                    ntfsresize -f -f -s "${tgt_mib}M" "$part" >> "$LOG_FILE" 2>&1 || {
+                        write_job "error" 100 "Failed" "$t0" 0 "ntfsresize shrink failed on $part"; return 1;
+                    } ;;
+                *)
+                    write_job "error" 100 "Failed" "$t0" 0 "Shrinking is only supported on ext2/3/4 and NTFS"; return 1 ;;
+            esac
+            write_job "running" 75 "Shrinking partition $part boundary..." "$t0" 4 ""
+            echo ", $new_size" | sfdisk --no-reread --force -N "$num" "$disk" >> "$LOG_FILE" 2>&1 || {
+                write_job "error" 100 "Failed" "$t0" 0 "sfdisk boundary shrink failed on $part"; return 1;
+            }
+            partx -u "$disk" >/dev/null 2>&1 || true
+            sleep 1
+            case "$fstype" in ext4|ext3|ext2) resize2fs "$part" >> "$LOG_FILE" 2>&1 || true ;; esac
+            write_job "done" 100 "Completed" "$t0" 0 "Shrunk $part safely to ${tgt_mib} MiB"
+            return 0
+            ;;
+    esac
+
+    write_job "running" 20 "Updating partition $part boundary to $new_size..." "$t0" 10 ""
+    if [ "$new_size" = "max" ]; then
+        echo ", +" | sfdisk --no-reread --force -N "$num" "$disk" >> "$LOG_FILE" 2>&1
+    else
+        echo ", $new_size" | sfdisk --no-reread --force -N "$num" "$disk" >> "$LOG_FILE" 2>&1
+    fi
+    if [ $? -ne 0 ]; then
+        write_job "error" 100 "Failed" "$t0" 0 "sfdisk resize failed on $part"; return 1;
+    fi
+    partx -u "$disk" >/dev/null 2>&1 || true
+    sleep 1
+
+    write_job "running" 60 "Resizing $fstype filesystem on $part..." "$t0" 6 ""
+    case "$fstype" in
+        ext4|ext3|ext2)
+            if ! grep -q "^${part} " /proc/mounts; then e2fsck -f -y "$part" >> "$LOG_FILE" 2>&1 || true; fi
+            resize2fs "$part" >> "$LOG_FILE" 2>&1 ;;
+        btrfs)
+            mnt=$(awk -v d="$part" '$1==d{print $2; exit}' /proc/mounts)
+            if [ -n "$mnt" ]; then btrfs filesystem resize max "$mnt" >> "$LOG_FILE" 2>&1
+            else
+                mkdir -p /tmp/volmgr_mnt && mount "$part" /tmp/volmgr_mnt && btrfs filesystem resize max /tmp/volmgr_mnt >> "$LOG_FILE" 2>&1
+                umount /tmp/volmgr_mnt >/dev/null 2>&1 || true
+            fi ;;
+        f2fs)
+            resize.f2fs "$part" >> "$LOG_FILE" 2>&1 ;;
+        ntfs)
+            ntfsresize -f -f "$part" >> "$LOG_FILE" 2>&1 ;;
+    esac
+    if [ $? -ne 0 ]; then
+        write_job "error" 100 "Failed" "$t0" 0 "Filesystem resize failed on $part"; return 1;
+    fi
+    write_job "done" 100 "Completed" "$t0" 0 "Resized $part successfully"
+}
+
+run_move_job() {
+    disk="$1"; num="$2"; delta_mib="$3"; fstype="$4"
+    part=$(part_path_for "$disk" "$num")
+    t0=$(date +%s)
+    log_line "move_part: disk=$disk num=$num delta_mib=$delta_mib fstype=$fstype"
+    write_job "running" 15 "Unmounting & checking $part before move..." "$t0" 20 ""
+    swapoff "$part" >/dev/null 2>&1 || true
+    umount -l "$part" >/dev/null 2>&1 || true
+    case "$fstype" in ext4|ext3|ext2) e2fsck -f -y "$part" >> "$LOG_FILE" 2>&1 || true ;; esac
+
+    cur_start=$(fdisk -l -u=sectors "$disk" 2>/dev/null | awk -v p="$part" '$1==p {print $2; exit}')
+    [ -z "$cur_start" ] && { write_job "error" 100 "Failed" "$t0" 0 "Could not determine start sector of $part"; return 1; }
+    new_start=$((cur_start + delta_mib * 2048))
+    [ "$new_start" -lt 2048 ] && new_start=2048
+
+    bname=$(basename "$disk")
+    part_secs=$(( $(lsblk -b -n -o SIZE "$part" 2>/dev/null | head -n1 || echo 1073741824) / 512 ))
+    [ "${part_secs:-0}" -le 0 ] && part_secs=2097152
+    s0=$(awk -v d="$bname" '$3==d {print $6; exit}' /proc/diskstats 2>/dev/null || echo 0)
+    echo "${new_start}," | sfdisk --no-reread --force --move-data "$disk" -N "$num" >> "$LOG_FILE" 2>&1 &
+    mv_pid=$!
+    while kill -0 "$mv_pid" 2>/dev/null; do
+        el=$(( $(date +%s) - t0 ))
+        s_now=$(awk -v d="$bname" '$3==d {print $6; exit}' /proc/diskstats 2>/dev/null || echo "$s0")
+        moved=$(( s_now - s0 ))
+        if [ "${moved:-0}" -gt 2048 ] && [ "$el" -gt 0 ]; then
+            pct=$(( 15 + (moved * 82) / part_secs ))
+            [ "$pct" -gt 97 ] && pct=97
+            rem=$(( (el * (part_secs - moved)) / moved ))
+            [ "$rem" -lt 1 ] && rem=1
+        else
+            pct=15
+            rem=0
+        fi
+        write_job "running" "$pct" "Relocating data blocks for $part (do not power off)..." "$t0" "$rem" ""
+        sleep 2
+    done
+    if wait "$mv_pid"; then
+        partx -u "$disk" >/dev/null 2>&1 || true
+        sleep 1
+        write_job "done" 100 "Completed" "$t0" 0 "Moved $part cleanly"
+    else
+        write_job "error" 100 "Failed" "$t0" 0 "sfdisk --move-data failed on $part (see /tmp/volmgr.log)"
+    fi
+}
+
+run_delete_job() {
+disk="$1"; num="$2"
+part=$(part_path_for "$disk" "$num")
+t0=$(date +%s)
+write_job "running" 30 "Unmounting $part..." "$t0" 4 ""
+swapoff "$part" >/dev/null 2>&1 || true
+umount -l "$part" >/dev/null 2>&1 || true
+wipefs -a "$part" >> "$LOG_FILE" 2>&1 || true
+write_job "running" 70 "Deleting partition $num from $disk..." "$t0" 2 ""
+if sfdisk --delete "$disk" "$num" >> "$LOG_FILE" 2>&1; then
+partx -u "$disk" >/dev/null 2>&1 || true
+write_job "done" 100 "Completed" "$t0" 0 "Deleted $part"
+else
+write_job "error" 100 "Failed" "$t0" 0 "Failed to delete $part"
+fi
+}
+
+backup_get() {
+    awk -F= -v p="volmgr_backup.${1}.${2}" '$1==p {sub(/^[^=]*=/, ""); print; exit}' /etc/volume-manager/backups.conf 2>/dev/null
+}
+
+backup_set() {
+    mkdir -p /etc/volume-manager
+    touch /etc/volume-manager/backups.conf
+    awk -F= -v p="volmgr_backup.${1}.${2}" '$1!=p {print}' /etc/volume-manager/backups.conf > /etc/volume-manager/backups.conf.tmp
+    printf 'volmgr_backup.%s.%s=%s\n' "$1" "$2" "$3" >> /etc/volume-manager/backups.conf.tmp
+    mv -f /etc/volume-manager/backups.conf.tmp /etc/volume-manager/backups.conf
+}
+
+backup_sync_cron() {
+    mkdir -p /etc/cron.d
+    : > /etc/cron.d/volume-manager
+    for sec in $(sed -n 's/^volmgr_backup\.\([^.=]*\)\.name=.*/\1/p' /etc/volume-manager/backups.conf 2>/dev/null | sort -u); do
+        en=$(backup_get "$sec" enabled)
+        test -z "$en" && en="1"
+        sc=$(backup_get "$sec" schedule)
+        if test "$en" = "1" && test -n "$sc"; then
+            printf '%s root printf '"'"'{"id":"%s"}'"'"' | /usr/libexec/volume-manager-backend call backup_run >/dev/null 2>&1\n' "$sc" "$sec" >> /etc/cron.d/volume-manager
+        fi
+    done
+    chmod 0644 /etc/cron.d/volume-manager
+}
+
+run_backup_job() {
+    id="$1"
+    src=$(backup_get "$id" source)
+    dst=$(backup_get "$id" dest)
+    mod=$(backup_get "$id" mode)
+    test -z "$mod" && mod="mirror"
+    t0=$(date +%s)
+    test -n "$src" && test -n "$dst" || { write_job "error" 100 "Backup Failed" "$t0" 0 "Backup job not found"; return 1; }
+    write_job "running" 10 "Running rsync ($mod): $src -> $dst" "$t0" 30 ""
+    flags="-aH"
+    test "$mod" = "mirror" && flags="-aH --delete"
+    if test "$mod" = "snapshot"; then
+        snap_dir="${dst%/}/snap_$(date +%Y%m%d_%H%M%S)"
+        mkdir -p "$snap_dir" 2>/dev/null || true
+        dst="$snap_dir"
+    fi
+    if rsync $flags "$src" "$dst" >> /tmp/volmgr-backup.log 2>&1; then
+        backup_set "$id" last_run "$(date '+%Y-%m-%d %H:%M:%S')"
+        backup_set "$id" last_status "OK"
+        write_job "done" 100 "Backup Completed" "$t0" 0 "Synced $src -> $dst"
+    else
+        backup_set "$id" last_run "$(date '+%Y-%m-%d %H:%M:%S')"
+        backup_set "$id" last_status "FAILED"
+        write_job "error" 100 "Backup Failed" "$t0" 0 "rsync failed (see /tmp/volmgr-backup.log)"
+    fi
+}
+
+run_pkg_job() {
+    action="$1"; pkgs="$2"
+    t0=$(date +%s)
+    log_line "pkg_action: $action $pkgs"
+    deb_pkgs=""
+    for p in $pkgs; do
+        case "$p" in
+            kmod-*)
+                mod="${p#kmod-fs-}"
+                mod="${mod#kmod-}"
+                [ "$mod" = "ntfs3" ] && mod="ntfs3"
+                modprobe "$mod" >> "$LOG_FILE" 2>&1 || true
+                continue
+                ;;
+            resize2fs|luci-app-hd-idle) continue ;;
+            ntfs-3g-utils) dp="ntfs-3g" ;;
+            exfat-mkfs|exfat-fsck) dp="exfatprogs" ;;
+            swap-utils) dp="util-linux" ;;
+            *) dp="$p" ;;
+        esac
+        case " $deb_pkgs " in
+            *" $dp "*) ;;
+            *) deb_pkgs="$deb_pkgs $dp" ;;
+        esac
+    done
+    deb_pkgs=$(echo "$deb_pkgs" | xargs)
+    [ -z "$deb_pkgs" ] && { write_job "done" 100 "Completed" "$t0" 0 "Handled by kernel / base system"; return 0; }
+
+    APT_OPTS="-o Acquire::Languages=none -o APT::Cache-Start=33554432"
+    if [ "$action" = "add" ]; then
+        if ! ls /var/lib/apt/lists/*_Packages* >/dev/null 2>&1; then
+            write_job "running" 20 "Updating apt index..." "$t0" 15 ""
+            apt-get $APT_OPTS update >> "$LOG_FILE" 2>&1 || true
+        fi
+        write_job "running" 55 "Installing $deb_pkgs..." "$t0" 15 ""
+        if DEBIAN_FRONTEND=noninteractive apt-get $APT_OPTS install -y --no-install-recommends $deb_pkgs >> "$LOG_FILE" 2>&1; then
+            write_job "done" 100 "Completed" "$t0" 0 "Installed: $deb_pkgs"
+        else
+            write_job "error" 100 "Failed" "$t0" 0 "apt-get install failed for: $deb_pkgs (see /tmp/volmgr.log)"
+        fi
+    else
+        write_job "running" 50 "Removing $deb_pkgs..." "$t0" 10 ""
+        if DEBIAN_FRONTEND=noninteractive apt-get remove -y $deb_pkgs >> "$LOG_FILE" 2>&1; then
+            write_job "done" 100 "Completed" "$t0" 0 "Removed: $deb_pkgs"
+        else
+            write_job "error" 100 "Failed" "$t0" 0 "apt-get remove failed for: $deb_pkgs (see /tmp/volmgr.log)"
+        fi
+    fi
+}
+
+case "$1" in
+_job)
+shift
+fn="$1"
+shift
+"$fn" "$@"
+exit 0
+;;
+list)
+json_init
+json_add_object "list"; json_close_object
+json_add_object "info"; json_add_string "disk" "string"; json_close_object
+json_add_object "smart"; json_add_string "disk" "string"; json_close_object
+json_add_object "packages"; json_close_object
+json_add_object "job_status"; json_close_object
+json_add_object "create_part"
+json_add_string "disk" "string"; json_add_string "layout" "string"
+json_add_string "ptype" "string"; json_add_string "fstype" "string"
+json_add_string "size" "string"; json_add_string "label" "string"
+json_add_string "role" "string"; json_add_int "offset_mib" 0
+json_close_object
+json_add_object "format_part"
+json_add_string "part" "string"; json_add_string "fstype" "string"; json_add_string "label" "string"
+json_close_object
+json_add_object "resize_part"
+json_add_string "disk" "string"; json_add_int "num" 1
+json_add_string "size" "string"; json_add_string "fstype" "string"
+json_close_object
+json_add_object "move_part"
+            json_add_string "disk" "string"; json_add_int "num" 1
+            json_add_int "delta_mib" 0; json_add_string "fstype" "string"
+        json_close_object
+        json_add_object "delete_part"
+json_add_string "disk" "string"; json_add_int "num" 1
+json_close_object
+json_add_object "set_part_meta"
+json_add_string "disk" "string"; json_add_int "num" 1
+json_add_string "label" "string"; json_add_string "fstype" "string"
+json_add_string "role" "string"; json_add_int "offset_mib" 0; json_add_string "flags" "string"
+json_close_object
+json_add_object "mount_action"
+json_add_string "action" "string"; json_add_string "part" "string"; json_add_string "target" "string"
+json_close_object
+json_add_object "pkg_action"
+json_add_string "action" "string"; json_add_string "packages" "string"
+json_close_object
+json_add_object "volumes_status"
+json_close_object
+json_add_object "raid_action"
+json_add_string "action" "string"; json_add_string "array" "string"; json_add_string "level" "string"; json_add_string "members" "string"; json_add_string "name" "string"
+json_close_object
+json_add_object "luks_action"
+json_add_string "action" "string"; json_add_string "part" "string"; json_add_string "name" "string"; json_add_string "passphrase" "string"
+json_close_object
+json_add_object "lvm_action"
+json_add_string "action" "string"; json_add_string "vg" "string"; json_add_string "lv" "string"; json_add_string "size" "string"; json_add_string "devices" "string"
+json_close_object
+json_add_object "iscsi_action"
+json_add_string "action" "string"; json_add_string "portal" "string"; json_add_string "iqn" "string"; json_add_string "backing" "string"; json_add_int "tid" 1
+json_close_object
+json_add_object "backup_list"
+json_close_object
+json_add_object "backup_save"
+json_add_string "action" "string"; json_add_string "id" "string"; json_add_string "name" "string"; json_add_string "source" "string"; json_add_string "dest" "string"; json_add_string "mode" "string"; json_add_string "schedule" "string"; json_add_string "enabled" "string"
+json_close_object
+json_add_object "backup_run"
+json_add_string "id" "string"
+json_close_object
+json_add_object "share_list"
+json_close_object
+json_add_object "share_action"
+json_add_string "action" "string"; json_add_string "section" "string"; json_add_string "name" "string"
+json_add_string "path" "string"; json_add_string "user" "string"; json_add_string "password" "string"
+json_add_string "read_only" "string"; json_add_string "guest_ok" "string"; json_add_string "remove_user" "string"
+json_close_object
+json_dump
+;;
+call)
+read -r input
+json_load "$input"
+case "$2" in
+list)
+lsblk_json=$(lsblk -e 31 -J -b -o NAME,KNAME,PKNAME,TYPE,SIZE,FSTYPE,LABEL,UUID,PARTTYPE,PARTTYPENAME,PARTFLAGS,MOUNTPOINT,MODEL,SERIAL,ROTA,TRAN,PTTYPE,START 2>/dev/null || echo '{"blockdevices":[]}')
+printf '{"lsblk":%s}\n' "$lsblk_json"
+;;
+info)
+json_get_var disk disk
+is_safe_dev "$disk" || { echo '{"error":"Invalid device"}'; exit 0; }
+bn=$(basename "$disk")
+sfd=$(sfdisk -J "$disk" 2>/dev/null || echo '{}')
+free_out=$(sfdisk -F "$disk" 2>/dev/null || true)
+rota=$(cat "/sys/block/$bn/queue/rotational" 2>/dev/null || echo "1")
+lbs=$(cat "/sys/block/$bn/queue/logical_block_size" 2>/dev/null || echo "512")
+pbs=$(cat "/sys/block/$bn/queue/physical_block_size" 2>/dev/null || echo "512")
+sched=$(cat "/sys/block/$bn/queue/scheduler" 2>/dev/null || echo "")
+sata_spd=""
+        ata_p=$(readlink -f "/sys/block/$bn" 2>/dev/null | sed -n 's#.*\(/ata[0-9]\+\).*#\1#p')
+        if [ -n "$ata_p" ]; then
+            lk=$(basename "$ata_p" | sed 's/ata/link/')
+            [ -f "/sys/class/ata_link/$lk/sata_spd" ] && sata_spd=$(cat "/sys/class/ata_link/$lk/sata_spd" 2>/dev/null)
+        fi
+        usb_spd=""
+if readlink -f "/sys/block/$bn" 2>/dev/null | grep -q "/usb"; then
+usb_dir=$(readlink -f "/sys/block/$bn" | sed -E 's#(/usb[0-9]+/[0-9-]+).*#\1#')
+[ -f "$usb_dir/speed" ] && usb_spd="$(cat "$usb_dir/speed") Mbps"
+fi
+json_init
+json_add_string "disk" "$disk"
+json_add_string "rotational" "$rota"
+json_add_string "logical_bs" "$lbs"
+json_add_string "physical_bs" "$pbs"
+json_add_string "scheduler" "$sched"
+json_add_string "sata_speed" "$sata_spd"
+        json_add_string "usb_speed" "$usb_spd"
+json_add_string "free_raw" "$free_out"
+json_dump | python3 -c 'import json,sys; d=json.load(sys.stdin); d["sfdisk"]=json.loads(sys.argv[1]) if sys.argv[1].strip() else {}; print(json.dumps(d))' "$sfd"
+;;
+smart)
+json_get_var disk disk
+is_safe_dev "$disk" || { echo '{"error":"Invalid device"}'; exit 0; }
+if ! command -v smartctl >/dev/null 2>&1; then
+echo '{"installed":false}'
+exit 0
+fi
+out=$(smartctl -x -j "$disk" 2>/dev/null || true)
+if ! echo "$out" | grep -q '"device"'; then
+out=$(smartctl -x -j -d sat "$disk" 2>/dev/null || echo '{}')
+fi
+printf '{"installed":true,"smart":%s}\n' "$out"
+;;
+packages)
+                if command -v dpkg-query >/dev/null 2>&1; then
+                    plist=$(dpkg-query -W -f='${binary:Package}\n' 2>/dev/null; dpkg-query -W -f='${Status}\n' ntfs-3g 2>/dev/null | grep -q 'install ok installed' && echo ntfs-3g-utils)
+                    command -v resize2fs >/dev/null 2>&1 && plist="${plist}
+resize2fs"
+                    command -v tune2fs >/dev/null 2>&1 && plist="${plist}
+tune2fs"
+                    command -v mkfs.exfat >/dev/null 2>&1 && plist="${plist}
+exfat-mkfs
+exfat-fsck"
+                    command -v mkswap >/dev/null 2>&1 && plist="${plist}
+swap-utils"
+                elif command -v apk >/dev/null 2>&1; then
+                    plist=$(apk list --installed 2>/dev/null | awk '{print $1}')
+                else
+                    plist=$(opkg list-installed 2>/dev/null | awk '{print $1}')
+                fi
+                if [ -s /tmp/volmgr-kfs.cache ]; then
+                    kfs=$(cat /tmp/volmgr-kfs.cache)
+                else
+                    kfs=$( (awk '{print $NF}' /proc/filesystems 2>/dev/null; find /lib/modules/$(uname -r) \( -name '*.ko' -o -name '*.ko.*' \) 2>/dev/null | sed 's#.*/##;s#\.ko.*$##') | sort -u | tr '\n' ' ')
+                    printf '%s' "$kfs" > /tmp/volmgr-kfs.cache
+                fi
+                kbuses=$(ls /sys/bus/scsi/drivers/sd /sys/bus/usb/drivers/usb-storage /sys/bus/pci/drivers/ahci 2>/dev/null | tr '\n' ' ')
+                json_init
+                json_add_string "installed" "$plist"
+                json_add_string "kfs" "$kfs"
+                json_add_string "kbuses" "$kbuses"
+                json_dump
+                ;;
+            job_status)
+if [ -f "$JOB_FILE" ]; then cat "$JOB_FILE"; else echo '{"state":"idle","pct":0}'; fi
+;;
+create_part)
+json_get_vars disk layout ptype fstype size label role offset_mib
+is_safe_dev "$disk" || { echo '{"error":"Protected or invalid device"}'; exit 0; }
+setsid /usr/libexec/volume-manager-backend _job run_create_job "$disk" "$layout" "$ptype" "$fstype" "$size" "$label" "$role" "$offset_mib" </dev/null >/dev/null 2>&1 &
+echo '{"started":true}'
+;;
+format_part)
+json_get_vars part fstype label
+is_safe_dev "$part" || { echo '{"error":"Protected or invalid partition"}'; exit 0; }
+setsid /usr/libexec/volume-manager-backend _job run_format_job "$part" "$fstype" "$label" </dev/null >/dev/null 2>&1 &
+echo '{"started":true}'
+;;
+resize_part)
+json_get_vars disk num size fstype
+is_safe_dev "$disk" || { echo '{"error":"Protected or invalid device"}'; exit 0; }
+setsid /usr/libexec/volume-manager-backend _job run_resize_job "$disk" "$num" "$size" "$fstype" </dev/null >/dev/null 2>&1 &
+echo '{"started":true}'
+;;
+move_part)
+                json_get_vars disk num delta_mib fstype
+                is_safe_dev "$disk" || { echo '{"error":"Protected or invalid device"}'; exit 0; }
+                setsid /usr/libexec/volume-manager-backend _job run_move_job "$disk" "$num" "$delta_mib" "$fstype" </dev/null >/dev/null 2>&1 &
+                echo '{"started":true}'
+                ;;
+            delete_part)
+json_get_vars disk num
+is_safe_dev "$disk" || { echo '{"error":"Protected or invalid device"}'; exit 0; }
+setsid /usr/libexec/volume-manager-backend _job run_delete_job "$disk" "$num" </dev/null >/dev/null 2>&1 &
+echo '{"started":true}'
+;;
+set_part_meta)
+                json_get_vars disk num label fstype role flags
+                is_safe_dev "$disk" || { echo '{"error":"Protected or invalid device"}'; exit 0; }
+                part=$(part_path_for "$disk" "$num")
+                cur_lbl=$(fdisk -l "$disk" 2>/dev/null | sed -n 's/^Disklabel type:[[:space:]]*//p' | head -n1)
+                if [ -n "$label" ]; then
+                    case "$fstype" in
+                        ext4|ext3|ext2) tune2fs -L "$label" "$part" >> "$LOG_FILE" 2>&1 || true; blkid -g >/dev/null 2>&1 || true; blkid -p "$part" >/dev/null 2>&1 || true ;;
+                        btrfs) btrfs filesystem label "$part" "$label" >> "$LOG_FILE" 2>&1 || true ;;
+                        vfat|fat32) fatlabel "$part" "$label" >> "$LOG_FILE" 2>&1 || true ;;
+                        ntfs) ntfslabel "$part" "$label" >> "$LOG_FILE" 2>&1 || true ;;
+                        exfat) exfatlabel "$part" "$label" >> "$LOG_FILE" 2>&1 || true ;;
+                    esac
+                fi
+                if [ "$cur_lbl" = "gpt" ]; then
+                    [ -n "$role" ] && sfdisk --no-reread --part-type "$disk" "$num" "$(gpt_type_guid "$role")" >> "$LOG_FILE" 2>&1 || true
+                    attrs=""
+                    case ",$flags," in *,boot,*) attrs="$attrs,LegacyBIOSBootable" ;; esac
+                    case ",$flags," in *,hidden,*) attrs="$attrs,62" ;; esac
+                    case ",$flags," in *,noauto,*) attrs="$attrs,63" ;; esac
+                    attrs="${attrs#,}"
+                    sfdisk --no-reread --part-attrs "$disk" "$num" "${attrs:--}" >> "$LOG_FILE" 2>&1 || true
+                else
+                    if [ -n "$role" ]; then
+                        sfdisk --no-reread --part-type "$disk" "$num" "$(mbr_type_hex "$role")" >> "$LOG_FILE" 2>&1 || true
+                    fi
+                    case ",$flags," in
+                        *,hidden,*)
+                            cur_t=$(sfdisk --part-type "$disk" "$num" 2>/dev/null | tr 'A-F' 'a-f')
+                            case "$cur_t" in
+                                0b|0c) sfdisk --no-reread --part-type "$disk" "$num" "1c" >> "$LOG_FILE" 2>&1 || true ;;
+                                *) sfdisk --no-reread --part-type "$disk" "$num" "17" >> "$LOG_FILE" 2>&1 || true ;;
+                            esac ;;
+                        *)
+                            cur_t=$(sfdisk --part-type "$disk" "$num" 2>/dev/null | tr 'A-F' 'a-f')
+                            case "$cur_t" in
+                                1b|1c) sfdisk --no-reread --part-type "$disk" "$num" "0c" >> "$LOG_FILE" 2>&1 || true ;;
+                                17) sfdisk --no-reread --part-type "$disk" "$num" "83" >> "$LOG_FILE" 2>&1 || true ;;
+                            esac ;;
+                    esac
+                    is_act=$(fdisk -l "$disk" 2>/dev/null | awk -v p="$part" '$1==p && $2=="*" {print 1}')
+                    case ",$flags," in
+                        *,boot,*) [ -z "$is_act" ] && printf 'a\n%s\nw\n' "$num" | fdisk "$disk" >> "$LOG_FILE" 2>&1 || true ;;
+                        *) [ -n "$is_act" ] && printf 'a\n%s\nw\n' "$num" | fdisk "$disk" >> "$LOG_FILE" 2>&1 || true ;;
+                    esac
+                fi
+                partx -u "$disk" >/dev/null 2>&1 || true
+                echo '{"ok":true}'
+                ;;
+            fstab_save)
+python3 - "$input" << 'PYEOF'
+import json, sys
+from pathlib import Path
+
+payload = json.loads(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].strip() else "{}")
+rows = payload.get("entries") or []
+fstab = Path("/etc/fstab")
+kept = []
+for raw in fstab.read_text(encoding="utf-8", errors="ignore").splitlines():
+    s = raw.strip()
+    if not s or s.startswith("#"):
+        kept.append(raw)
+        continue
+    cols = s.split()
+    if len(cols) >= 4 and (cols[1] in ("/", "/tmp", "/var/tmp", "/var/log") or cols[2] == "swap"):
+        kept.append(raw)
+
+for r in rows:
+    spec = f"UUID={r['uuid']}" if r.get("uuid") else (r.get("device") or "")
+    target = "/".join(seg.strip().replace(" ", "_") for seg in (r.get("target") or "").strip().split("/"))
+    if not spec or not target:
+        continue
+    fstype = (r.get("fstype") or "auto").strip()
+    opts = (r.get("options") or "defaults,noatime,nofail").strip()
+    line = f"{spec} {target} {fstype} {opts} 0 2"
+    if str(r.get("enabled", "1")) == "0":
+        line = "#disabled# " + line
+    kept.append(line)
+    Path(target).mkdir(parents=True, exist_ok=True)
+
+fstab.write_text("\n".join(kept) + "\n", encoding="utf-8")
+print(json.dumps({"ok": True}))
+PYEOF
+;;
+fstab_list)
+python3 - << 'PYEOF'
+import json
+from pathlib import Path
+
+entries = []
+for idx, raw in enumerate(Path("/etc/fstab").read_text(encoding="utf-8", errors="ignore").splitlines()):
+    line = raw.strip()
+    disabled = False
+    if line.startswith("#disabled# "):
+        disabled = True
+        line = line[len("#disabled# "):].strip()
+    if not line or line.startswith("#"):
+        continue
+    cols = line.split()
+    if len(cols) < 4:
+        continue
+    spec, target, fstype, opts = cols[0], cols[1], cols[2], cols[3]
+    if target in ("/", "/tmp", "/var/tmp", "/var/log") or fstype == "swap":
+        continue
+    row = {".name": f"fstab_{idx}", "enabled": "0" if disabled else "1", "target": target, "fstype": fstype, "options": opts}
+    if spec.startswith("UUID="):
+        row["uuid"] = spec[5:]
+    else:
+        row["device"] = spec
+    entries.append(row)
+print(json.dumps({"entries": entries}))
+PYEOF
+;;
+mount_action)
+json_get_vars action part target
+case "$action" in
+mount)
+is_safe_dev "$part" || { echo '{"error":"Invalid partition"}'; exit 0; }
+[ -z "$target" ] && target="/mnt/$(basename "$part")"
+mkdir -p "$target"
+if mount "$part" "$target" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"Mount failed (check filesystem driver in Config tab)"}'
+fi
+;;
+umount)
+is_safe_dev "$part" || { echo '{"error":"Invalid partition"}'; exit 0; }
+if umount "$part" >> "$LOG_FILE" 2>&1 || umount -l "$part" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"Unmount failed (device busy)"}'
+fi
+;;
+swapon)
+is_safe_dev "$part" || { echo '{"error":"Invalid partition"}'; exit 0; }
+if swapon -p 10 "$part" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"swapon failed (see /tmp/volmgr.log)"}'
+fi
+;;
+swapoff)
+is_safe_dev "$part" || { echo '{"error":"Invalid partition"}'; exit 0; }
+if swapoff "$part" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"swapoff failed (memory pressure or busy)"}'
+fi
+;;
+block_mount)
+mount -a >> "$LOG_FILE" 2>&1 || true
+echo '{"ok":true}'
+;;
+esac
+;;
+pkg_action)
+rm -f /tmp/volmgr-kfs.cache
+json_get_vars action packages
+case "$action" in
+add|del) ;;
+*) echo '{"error":"Invalid action"}'; exit 0 ;;
+esac
+setsid /usr/libexec/volume-manager-backend _job run_pkg_job "$action" "$packages" </dev/null >/dev/null 2>&1 &
+echo '{"started":true}'
+;;
+volumes_status)
+mdstat=$(cat /proc/mdstat 2>/dev/null || true)
+md_details=""
+for md in /dev/md*; do
+test -b "$md" || continue
+det=$(mdadm --detail "$md" 2>/dev/null || true)
+md_details="${md_details}=== ${md} ===
+${det}
+"
+done
+crypt_list=$(lsblk -e 31 -ln -o NAME,KNAME,TYPE,SIZE,FSTYPE,LABEL,MOUNTPOINT 2>/dev/null | awk '$3=="crypt" || $5=="crypto_LUKS" {print}' || true)
+json_init
+json_add_string "mdstat" "$mdstat"
+json_add_string "md_details" "$md_details"
+lvm_pvs=$(pvs --noheadings -o pv_name,vg_name,pv_size,pv_free 2>/dev/null || true)
+lvm_vgs=$(vgs --noheadings -o vg_name,pv_count,lv_count,vg_size,vg_free 2>/dev/null || true)
+lvm_lvs=$(lvs --noheadings -o lv_name,vg_name,lv_size,lv_attr 2>/dev/null || true)
+iscsi_sessions=$(iscsiadm -m session 2>/dev/null || true)
+iscsi_targets=$(tgtadm --lld iscsi --op show --mode target 2>/dev/null || true)
+json_add_string "crypt_list" "$crypt_list"
+json_add_string "lvm_pvs" "$lvm_pvs"
+json_add_string "lvm_vgs" "$lvm_vgs"
+json_add_string "lvm_lvs" "$lvm_lvs"
+json_add_string "iscsi_sessions" "$iscsi_sessions"
+json_add_string "iscsi_targets" "$iscsi_targets"
+json_dump
+;;
+raid_action)
+json_get_vars action array level members name
+case "$action" in
+create)
+command -v mdadm >/dev/null 2>&1 || { echo '{"error":"mdadm not installed (enable in Config tab)"}'; exit 0; }
+test -n "$members" || { echo '{"error":"No member devices selected"}'; exit 0; }
+for m in $members; do
+is_safe_dev "$m" || { echo '{"error":"Unsafe member device blocked"}'; exit 0; }
+umount "$m" >/dev/null 2>&1 || true
+wipefs -a "$m" >> "$LOG_FILE" 2>&1 || true
+done
+count=$(printf '%s
+' $members | wc -w | tr -d ' ')
+test -z "$array" && array="/dev/md0"
+test -z "$name" && name="raid0"
+modprobe raid456 >/dev/null 2>&1 || true
+if yes | mdadm --create "$array" --level="$level" --raid-devices="$count" --name="$name" --metadata=1.2 $members >> "$LOG_FILE" 2>&1; then
+mkdir -p /etc/mdadm
+mdadm --detail --scan > /etc/mdadm/mdadm.conf 2>/dev/null || true
+echo '{"ok":true}'
+else
+echo '{"error":"mdadm create failed (see /tmp/volmgr.log)"}'
+fi
+;;
+assemble)
+mdadm --assemble --scan >> "$LOG_FILE" 2>&1 || true
+echo '{"ok":true}'
+;;
+stop)
+is_safe_dev "$array" || { echo '{"error":"Invalid array"}'; exit 0; }
+umount "$array" >/dev/null 2>&1 || true
+if mdadm --stop "$array" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"Failed to stop array (busy)"}'
+fi
+;;
+add_spare)
+is_safe_dev "$array" && is_safe_dev "$members" || { echo '{"error":"Invalid device"}'; exit 0; }
+wipefs -a "$members" >> "$LOG_FILE" 2>&1 || true
+if mdadm --manage "$array" --add "$members" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"Failed to add spare member"}'
+fi
+;;
+*) echo '{"error":"Invalid raid_action"}'; exit 0 ;;
+esac
+;;
+luks_action)
+json_get_vars action part name passphrase
+command -v cryptsetup >/dev/null 2>&1 || { echo '{"error":"cryptsetup not installed (enable in Config tab)"}'; exit 0; }
+case "$action" in
+format)
+is_safe_dev "$part" || { echo '{"error":"Invalid partition"}'; exit 0; }
+test -n "$passphrase" || { echo '{"error":"Passphrase required"}'; exit 0; }
+umount "$part" >/dev/null 2>&1 || true
+if printf '%s' "$passphrase" | cryptsetup luksFormat --type luks2 --batch-mode "$part" - >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"cryptsetup luksFormat failed (see /tmp/volmgr.log)"}'
+fi
+;;
+open)
+is_safe_dev "$part" || { echo '{"error":"Invalid partition"}'; exit 0; }
+test -z "$name" && name="luks_$(basename "$part")"
+if printf '%s' "$passphrase" | cryptsetup open "$part" "$name" - >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"Failed to unlock LUKS volume (check passphrase)"}'
+fi
+;;
+close)
+test -n "$name" || { echo '{"error":"Mapper name required"}'; exit 0; }
+umount "/dev/mapper/$name" >/dev/null 2>&1 || true
+if cryptsetup close "$name" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"Failed to lock LUKS volume (busy)"}'
+fi
+;;
+*) echo '{"error":"Invalid luks_action"}'; exit 0 ;;
+esac
+;;
+lvm_action)
+json_get_vars action vg lv size devices
+command -v lvm >/dev/null 2>&1 || { echo '{"error":"lvm2 not installed (enable in Config tab)"}'; exit 0; }
+case "$action" in
+vgcreate)
+test -n "$vg" && test -n "$devices" || { echo '{"error":"VG name and devices required"}'; exit 0; }
+for d in $devices; do
+is_safe_dev "$d" || case "$d" in /dev/mapper/control) false ;; /dev/mapper/*) test -b "$d" ;; *) false ;; esac || { echo '{"error":"Unsafe device blocked"}'; exit 0; }
+umount "$d" >/dev/null 2>&1 || true
+pvcreate -ff -y "$d" >> "$LOG_FILE" 2>&1 || true
+done
+if vgcreate "$vg" $devices >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"vgcreate failed (see /tmp/volmgr.log)"}'
+fi
+;;
+lvcreate)
+test -n "$vg" && test -n "$lv" && test -n "$size" || { echo '{"error":"VG, LV name, and size required"}'; exit 0; }
+if lvcreate -y -L "$size" -n "$lv" "$vg" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"lvcreate failed (see /tmp/volmgr.log)"}'
+fi
+;;
+lvremove)
+test -n "$vg" && test -n "$lv" || { echo '{"error":"VG and LV required"}'; exit 0; }
+umount "/dev/$vg/$lv" >/dev/null 2>&1 || true
+if lvremove -f "$vg/$lv" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"lvremove failed (busy)"}'
+fi
+;;
+vgremove)
+test -n "$vg" || { echo '{"error":"VG required"}'; exit 0; }
+if vgremove -f "$vg" >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"vgremove failed (remove LVs first)"}'
+fi
+;;
+*) echo '{"error":"Invalid lvm_action"}'; exit 0 ;;
+esac
+;;
+iscsi_action)
+json_get_vars action portal iqn backing tid
+case "$action" in
+discover_login)
+command -v iscsiadm >/dev/null 2>&1 || { echo '{"error":"open-iscsi not installed (enable in Config tab)"}'; exit 0; }
+test -n "$portal" || { echo '{"error":"Portal IP:port required"}'; exit 0; }
+systemctl start open-iscsi >/dev/null 2>&1 || true
+if iscsiadm -m discovery -t sendtargets -p "$portal" >> "$LOG_FILE" 2>&1 && iscsiadm -m node --loginall=automatic >> "$LOG_FILE" 2>&1; then
+echo '{"ok":true}'
+else
+echo '{"error":"iSCSI discovery/login failed (see /tmp/volmgr.log)"}'
+fi
+;;
+logout_all)
+iscsiadm -m node --logoutall=all >> "$LOG_FILE" 2>&1 || true
+echo '{"ok":true}'
+;;
+target_add)
+command -v tgtadm >/dev/null 2>&1 || { echo '{"error":"tgt not installed (enable in Config tab)"}'; exit 0; }
+test -n "$iqn" || { echo '{"error":"Valid IQN required"}'; exit 0; }
+is_safe_dev "$backing" || case "$backing" in /dev/mapper/control) false ;; /dev/mapper/*) test -b "$backing" ;; *) false ;; esac || { echo '{"error":"Valid backing block device required"}'; exit 0; }
+umount "$backing" >/dev/null 2>&1 || true
+if ! systemctl is-active --quiet tgt; then
+systemctl enable --now tgt >/dev/null 2>&1 || true
+sleep 1
+fi
+used_tids=$(tgtadm --lld iscsi --op show --mode target 2>/dev/null | awk '/^Target / {gsub(":","",$2); print $2}')
+test -z "$tid" && tid=1
+while printf '%s\n' "$used_tids" | grep -qx "$tid"; do
+tid=$((tid + 1))
+done
+if tgtadm --lld iscsi --op new --mode target --tid "$tid" -T "$iqn" >> "$LOG_FILE" 2>&1 && tgtadm --lld iscsi --op new --mode logicalunit --tid "$tid" --lun 1 -b "$backing" >> "$LOG_FILE" 2>&1 && tgtadm --lld iscsi --op bind --mode target --tid "$tid" -I ALL >> "$LOG_FILE" 2>&1; then
+mkdir -p /etc/tgt/conf.d
+printf '<target %s>\n    backing-store %s\n</target>\n' "$iqn" "$backing" > "/etc/tgt/conf.d/volmgr-${tid}.conf"
+echo '{"ok":true}'
+else
+echo '{"error":"tgtadm target export failed (see /tmp/volmgr.log)"}'
+fi
+;;
+target_del)
+test -n "$tid" || { echo '{"error":"Target ID required"}'; exit 0; }
+tgtadm --lld iscsi --op delete --mode target --tid "$tid" >> "$LOG_FILE" 2>&1 || true
+rm -f "/etc/tgt/conf.d/volmgr-${tid}.conf"
+echo '{"ok":true}'
+;;
+*) echo '{"error":"Invalid iscsi_action"}'; exit 0 ;;
+esac
+;;
+backup_list)
+mkdir -p /etc/volume-manager
+touch /etc/volume-manager/backups.conf
+jobs_raw=$(cat /etc/volume-manager/backups.conf 2>/dev/null || true)
+blog=$(tail -n 30 /tmp/volmgr-backup.log 2>/dev/null || true)
+json_init
+json_add_string "jobs" "$jobs_raw"
+json_add_string "log" "$blog"
+json_dump
+;;
+backup_save)
+json_get_vars action id name source dest mode schedule enabled
+mkdir -p /etc/volume-manager
+touch /etc/volume-manager/backups.conf
+case "$action" in
+save)
+test -n "$name" && test -n "$source" && test -n "$dest" || { echo '{"error":"Name, source, and destination required"}'; exit 0; }
+printf '%s' "${id:-x}" | grep -Eq '^[A-Za-z0-9_-]+$' || { echo '{"error":"Invalid job ID"}'; exit 0; }
+test -z "$id" && id="job_$(date +%s)"
+test -z "$mode" && mode="mirror"
+test -z "$enabled" && enabled="1"
+backup_set "$id" name "$name"
+backup_set "$id" source "$source"
+backup_set "$id" dest "$dest"
+backup_set "$id" mode "$mode"
+backup_set "$id" schedule "$schedule"
+backup_set "$id" enabled "$enabled"
+backup_sync_cron
+echo '{"ok":true}'
+;;
+delete)
+test -n "$id" || { echo '{"error":"Job ID required"}'; exit 0; }
+awk -F= -v p="volmgr_backup.${id}." 'index($1, p) != 1 {print}' /etc/volume-manager/backups.conf > /etc/volume-manager/backups.conf.tmp
+mv -f /etc/volume-manager/backups.conf.tmp /etc/volume-manager/backups.conf
+backup_sync_cron
+echo '{"ok":true}'
+;;
+*) echo '{"error":"Invalid backup_save action"}'; exit 0 ;;
+esac
+;;
+backup_run)
+json_get_vars id
+command -v rsync >/dev/null 2>&1 || { echo '{"error":"rsync not installed (enable in Config tab)"}'; exit 0; }
+src=$(backup_get "$id" source)
+dst=$(backup_get "$id" dest)
+test -n "$src" && test -n "$dst" || { echo '{"error":"Backup job not found"}'; exit 0; }
+setsid /usr/libexec/volume-manager-backend _job run_backup_job "$id" </dev/null >/dev/null 2>&1 &
+echo '{"started":true}'
+;;
+share_list)
+python3 - << 'PYEOF'
+import configparser, json, shutil, subprocess
+from pathlib import Path
+
+conf = Path("/etc/samba/volmgr-shares.conf")
+lines = []
+if conf.exists():
+    cp = configparser.ConfigParser(interpolation=None)
+    cp.read(conf, encoding="utf-8")
+    for sec in cp.sections():
+        s = cp[sec]
+        lines.append(f"smb.{sec}.name={sec}")
+        lines.append(f"smb.{sec}.path={s.get('path', '')}")
+        lines.append(f"smb.{sec}.read_only={s.get('read only', 'no')}")
+        lines.append(f"smb.{sec}.guest_ok={s.get('guest ok', 'no')}")
+        u = s.get("valid users", "").strip()
+        if u:
+            lines.append(f"smb.{sec}.users={u}")
+
+smb_users = []
+if shutil.which("pdbedit"):
+    r = subprocess.run(["pdbedit", "-L"], capture_output=True, text=True)
+    for l in r.stdout.splitlines():
+        if ":" in l:
+            smb_users.append(l.split(":", 1)[0])
+
+wg = "WORKGROUP"
+srv_desc = ""
+main_conf = Path("/etc/samba/smb.conf")
+if main_conf.exists():
+    mcp = configparser.ConfigParser(interpolation=None)
+    mcp.read(main_conf, encoding="utf-8")
+    if mcp.has_section("global"):
+        wg = mcp.get("global", "workgroup", fallback="WORKGROUP").strip() or "WORKGROUP"
+        srv_desc = mcp.get("global", "server string", fallback="").strip()
+
+print(json.dumps({
+    "installed": bool(shutil.which("smbpasswd")),
+    "shares": "\n".join(lines),
+    "smb_users": " ".join(smb_users),
+    "workgroup": wg,
+    "server_string": srv_desc,
+}))
+PYEOF
+;;
+share_action)
+json_get_vars action section name path user password read_only guest_ok remove_user
+command -v smbpasswd >/dev/null 2>&1 || { echo '{"error":"samba not installed"}'; exit 0; }
+CONF="/etc/samba/volmgr-shares.conf"
+MAIN="/etc/samba/smb.conf"
+mkdir -p /etc/samba
+touch "$CONF"
+if [ -f "$MAIN" ] && ! grep -qF "include = $CONF" "$MAIN"; then
+    printf '\ninclude = %s\n' "$CONF" >> "$MAIN"
+fi
+case "$action" in
+create)
+    test -n "$name" && test -n "$path" || { echo '{"error":"Share name and folder path are required"}'; exit 0; }
+    printf '%s' "$name" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo '{"error":"Invalid share name (use letters, numbers, _, -, .)"}'; exit 0; }
+    case "$path" in /mnt/*|/srv/*|/opt/*|/tmp/*) ;; *) echo '{"error":"Share path must be under /mnt, /srv, /opt, or /tmp"}'; exit 0 ;; esac
+    mkdir -p "$path" 2>/dev/null || true
+    test -d "$path" || { echo '{"error":"Folder path does not exist and could not be created"}'; exit 0; }
+    if test "$guest_ok" != "yes"; then
+        test -n "$user" || { echo '{"error":"Username is required"}'; exit 0; }
+        printf '%s' "$user" | grep -Eq '^[a-z_][a-z0-9_-]*$' || { echo '{"error":"Invalid Linux username"}'; exit 0; }
+        has_smb=$(pdbedit -L 2>/dev/null | awk -F: -v u="$user" '$1==u {print "1"; exit}')
+        if test -z "$password" && test "$has_smb" != "1"; then
+            echo '{"error":"Password is required for a new Samba user"}'; exit 0
+        fi
+        if ! id "$user" >/dev/null 2>&1; then
+            useradd -M -s /usr/sbin/nologin -c "SMB Share User" "$user" >> "$LOG_FILE" 2>&1 || { echo '{"error":"Failed to create Linux user"}'; exit 0; }
+        fi
+        if test -n "$password"; then
+            printf '%s\n%s\n' "$password" "$password" | smbpasswd -a -s "$user" >> "$LOG_FILE" 2>&1 || { echo '{"error":"Failed to set Samba password"}'; exit 0; }
+            smbpasswd -e "$user" >> "$LOG_FILE" 2>&1 || true
+        fi
+    fi
+    python3 - "$CONF" "$name" "$path" "${read_only:-no}" "${guest_ok:-no}" "${user:-}" << 'PYEOF'
+import configparser, sys
+conf_path, name, path, ro, guest, user = sys.argv[1:7]
+cp = configparser.ConfigParser(interpolation=None)
+cp.read(conf_path, encoding="utf-8")
+sec = {
+    "path": path,
+    "browseable": "yes",
+    "read only": ro,
+    "guest ok": guest,
+    "create mask": "0664",
+    "directory mask": "0775",
+    "force user": "root",
+}
+if guest != "yes" and user:
+    sec["valid users"] = user
+cp[name] = sec
+with open(conf_path, "w", encoding="utf-8") as fh:
+    cp.write(fh)
+PYEOF
+    if systemctl is-active --quiet smbd; then
+        smbcontrol smbd reload-config >> "$LOG_FILE" 2>&1 || systemctl reload smbd >> "$LOG_FILE" 2>&1 || true
+    else
+        systemctl enable --now smbd >> "$LOG_FILE" 2>&1 || true
+    fi
+    for svc in wsdd wsdd2; do
+        if ! systemctl is-active --quiet "$svc"; then
+            systemctl list-unit-files "${svc}.service" >/dev/null 2>&1 && systemctl enable --now "$svc" >> "$LOG_FILE" 2>&1 || true
+        fi
+    done
+    echo '{"ok":true}'
+    ;;
+remove)
+    test -n "$section" || { echo '{"error":"Share section required"}'; exit 0; }
+    sh_user=$(python3 - "$CONF" "$section" << 'PYEOF'
+import configparser, sys
+conf_path, section = sys.argv[1:3]
+cp = configparser.ConfigParser(interpolation=None)
+cp.read(conf_path, encoding="utf-8")
+if not cp.has_section(section):
+    sys.exit(2)
+user = cp.get(section, "valid users", fallback="").strip()
+cp.remove_section(section)
+with open(conf_path, "w", encoding="utf-8") as fh:
+    cp.write(fh)
+print(user, end="")
+PYEOF
+) || { echo '{"error":"Share section not found"}'; exit 0; }
+    smbcontrol smbd reload-config >> "$LOG_FILE" 2>&1 || systemctl reload smbd >> "$LOG_FILE" 2>&1 || true
+    if test "$remove_user" = "1" && test -n "$sh_user" && test "$sh_user" != "root"; then
+        smbpasswd -x "$sh_user" >> "$LOG_FILE" 2>&1 || true
+        uid_val=$(id -u "$sh_user" 2>/dev/null || true)
+        if test -n "$uid_val" && test "$uid_val" -ge 1000 2>/dev/null; then
+            userdel "$sh_user" >> "$LOG_FILE" 2>&1 || true
+        fi
+    fi
+    echo '{"ok":true}'
+    ;;
+set_workgroup)
+    test -n "$name" || { echo '{"error":"Workgroup name is required"}'; exit 0; }
+    printf '%s' "$name" | grep -Eq '^[A-Za-z0-9._-]{1,15}$' || { echo '{"error":"Invalid workgroup (1-15 chars: letters, numbers, _, -, .)"}'; exit 0; }
+    python3 - "$MAIN" "$name" << 'PYEOF'
+import sys
+from pathlib import Path
+
+conf_path = Path(sys.argv.pop(1))
+wg = sys.argv.pop(1)
+lines = conf_path.read_text(encoding="utf-8", errors="ignore").splitlines() if conf_path.exists() else list()
+out = list()
+in_global = False
+saw_global = False
+wrote_wg = False
+for line in lines:
+    stripped = line.strip()
+    if stripped.startswith("(" + chr(0)) or (len(stripped) >= 2 and ord(stripped.encode().decode()[:1]) == 91 and stripped.endswith(")") is False):
+        if in_global and not wrote_wg:
+            out.append("   workgroup = " + wg)
+            wrote_wg = True
+        in_global = stripped.lower() == (chr(91) + "global" + chr(93))
+        if in_global:
+            saw_global = True
+        out.append(line)
+        continue
+    if in_global and stripped.lower().startswith("workgroup") and "=" in stripped:
+        if not wrote_wg:
+            out.append("   workgroup = " + wg)
+            wrote_wg = True
+        continue
+    out.append(line)
+if in_global and not wrote_wg:
+    out.append("   workgroup = " + wg)
+if not saw_global:
+    out = list((chr(91) + "global" + chr(93), "   workgroup = " + wg, "")) + out
+conf_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+PYEOF
+    if systemctl is-active --quiet smbd; then
+        smbcontrol smbd reload-config >> "$LOG_FILE" 2>&1 || systemctl reload smbd >> "$LOG_FILE" 2>&1 || true
+    fi
+    echo '{"ok":true}'
+    ;;
+set_password)
+    test -n "$user" && test -n "$password" || { echo '{"error":"Username and new password are required"}'; exit 0; }
+    printf '%s' "$user" | grep -Eq '^[a-z_][a-z0-9_-]*$' || { echo '{"error":"Invalid Linux username"}'; exit 0; }
+    if ! id "$user" >/dev/null 2>&1; then
+        useradd -M -s /usr/sbin/nologin -c "SMB Share User" "$user" >> "$LOG_FILE" 2>&1 || { echo '{"error":"Failed to create Linux user"}'; exit 0; }
+    fi
+    printf '%s\n%s\n' "$password" "$password" | smbpasswd -a -s "$user" >> "$LOG_FILE" 2>&1 || { echo '{"error":"Failed to update Samba password"}'; exit 0; }
+    smbpasswd -e "$user" >> "$LOG_FILE" 2>&1 || true
+    echo '{"ok":true}'
+    ;;
+set_server_string)
+    printf '%s' "$name" | grep -Eq '^.{0,80}$' || { echo '{"error":"Server description too long (max 80 chars)"}'; exit 0; }
+    python3 - "$MAIN" "$name" << 'PYEOF'
+import sys
+from pathlib import Path
+
+desc = sys.argv.pop()
+conf_path = Path(sys.argv.pop())
+lines = conf_path.read_text(encoding="utf-8", errors="ignore").splitlines() if conf_path.exists() else list()
+out = list()
+in_global = False
+saw_global = False
+wrote = False
+hdr_global = chr(91) + "global" + chr(93)
+for line in lines:
+    stripped = line.strip()
+    if stripped.startswith(chr(91)) and stripped.endswith(chr(93)):
+        if in_global and not wrote:
+            out.append("   server string = " + desc)
+            wrote = True
+        in_global = stripped.lower() == hdr_global
+        if in_global:
+            saw_global = True
+        out.append(line)
+        continue
+    if in_global and stripped.lower().startswith("server string") and "=" in stripped:
+        if not wrote:
+            out.append("   server string = " + desc)
+            wrote = True
+        continue
+    out.append(line)
+if in_global and not wrote:
+    out.append("   server string = " + desc)
+if not saw_global:
+    out = list((hdr_global, "   server string = " + desc, "")) + out
+conf_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+PYEOF
+    if systemctl is-active --quiet smbd; then
+        smbcontrol smbd reload-config >> "$LOG_FILE" 2>&1 || systemctl reload smbd >> "$LOG_FILE" 2>&1 || true
+    fi
+    echo '{"ok":true}'
+    ;;
+*) echo '{"error":"Invalid share_action"}'; exit 0 ;;
+esac
+;;
+esac
+;;
+esac

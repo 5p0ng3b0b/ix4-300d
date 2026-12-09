@@ -166,6 +166,7 @@ Pin-Priority: 100
 
 # Enter target chroot to configure system, packages & initramfs
 cp -f "$BASE/src"/ix4-*_armhf.deb "$ROOT/tmp/kpkg/"
+cp -f "$BASE/out"/cockpit-volume-manager_*_armhf.deb "$ROOT/tmp/kpkg/" 2>/dev/null || true
 chroot "$ROOT" /bin/bash -e << 'EOCH'
 sed -i 's/^# *en_GB.UTF-8 UTF-8/en_GB.UTF-8 UTF-8/; s/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
 locale-gen >/dev/null
@@ -214,16 +215,16 @@ printf "d /tmp/apt-cache/archives/partial 0755 root root -\n" > /etc/tmpfiles.d/
 gk="git.kernel.org"
 curl -fsSL "https://$gk/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/imx/sdma/sdma-imx6q.bin" -o /lib/firmware/imx/sdma/sdma-imx6q.bin || true
 curl -fsSL "https://$gk/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/imx/sdma/sdma-imx7d.bin" -o /lib/firmware/imx/sdma/sdma-imx7d.bin || true
-r45="repo.45drives.com"
-curl -fsSL "https://$r45/key/gpg.asc" | gpg --batch --yes --dearmor -o /usr/share/keyrings/45drives-archive-keyring.gpg
-curl -fsSL "https://$r45/repofiles/debian/45drives-enterprise-trixie.list" -o /etc/apt/sources.list.d/45drives-enterprise-trixie.list
 # Install 45Drives Cockpit File Sharing/Files & build xz initramfs
 mkdir -p /etc/initramfs-tools/conf.d /etc/mdadm
 printf 'COMPRESS=xz\nBUSYBOX=y\n' > /etc/initramfs-tools/conf.d/ix4-300d.conf
 printf 'spi-bitbang\nspi-gpio\n' >> /etc/initramfs-tools/modules
 [ -f /etc/mdadm/mdadm.conf ] && cp -p /etc/mdadm/mdadm.conf /etc/mdadm/mdadm.conf.orig
 printf 'ARRAY <ignore> uuid=00000000:00000000:00000000:00000000\n' >> /etc/mdadm/mdadm.conf
-apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -q -o Dpkg::Progress-Fancy="1" --no-install-recommends cockpit-files cockpit-file-sharing initramfs-tools </dev/null
+apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -q -o Dpkg::Progress-Fancy="1" --no-install-recommends cockpit-files initramfs-tools smartmontools rsync exfatprogs dosfstools btrfs-progs fdisk python3 </dev/null
+if ls /tmp/kpkg/cockpit-volume-manager_*_armhf.deb >/dev/null 2>&1; then
+  dpkg -i /tmp/kpkg/cockpit-volume-manager_*_armhf.deb >/dev/null
+fi
 grep -q 'include = registry' /etc/samba/smb.conf || sed -i '/^\[global\]/a\   include = registry' /etc/samba/smb.conf
 KVER=$(ls /boot/vmlinuz-* | sed "s|.*/vmlinuz-||" | sort -V | tail -1)
 update-initramfs -c -k "$KVER"

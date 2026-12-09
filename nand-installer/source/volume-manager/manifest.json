@@ -1,0 +1,9 @@
+{
+  "version": 0,
+  "tools": {
+    "volume-manager": {
+      "label": "Volume Manager",
+      "path": "index.html"
+    }
+  }
+}
