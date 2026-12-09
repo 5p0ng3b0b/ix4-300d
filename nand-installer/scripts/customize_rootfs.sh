@@ -204,7 +204,7 @@ RuntimeMaxUse=16M
 printf "tmpfs /tmp tmpfs defaults,nosuid,nodev,size=256M 0 0
 tmpfs /var/tmp tmpfs defaults,nosuid,nodev,size=32M 0 0
 tmpfs /var/log tmpfs defaults,nosuid,nodev,mode=0755,size=32M 0 0
-" >> /etc/fstab
+" > /etc/fstab
 mkdir -p /etc/udev/rules.d
 printf 'SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="swap", ACTION=="add|change", RUN+="/sbin/swapon -p 10 $env{DEVNAME}"\n' > /etc/udev/rules.d/80-auto-swap.rules
 systemctl mask apt-daily.timer apt-daily-upgrade.timer fstrim.timer 2>/dev/null || true
