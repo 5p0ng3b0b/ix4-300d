@@ -140,10 +140,11 @@ drivetemp
 EOMOD
     if [ -d /tmp/ix4-hw/scripts ]; then
         mkdir -p /tmp/ix4-debs
-        chmod +x /tmp/ix4-hw/scripts/build_ix4-*.sh
+        chmod +x /tmp/ix4-hw/scripts/build_ix4-*.sh /tmp/ix4-hw/scripts/build-volmanage.sh
         /tmp/ix4-hw/scripts/build_ix4-fancontrol.sh /tmp/ix4-debs
         /tmp/ix4-hw/scripts/build_ix4-lcd.sh /tmp/ix4-debs
         /tmp/ix4-hw/scripts/build_ix4-leds.sh /tmp/ix4-debs
+        /tmp/ix4-hw/scripts/build-volmanage.sh /tmp/ix4-debs
         check_pkg - fancontrol
         dpkg -i /tmp/ix4-debs/ix4-*.deb || apt-get -f install -y
         rm -rf /tmp/ix4-debs
@@ -218,15 +219,12 @@ Pin-Priority: 900
 EOPIN
     apt-get update; apt-get upgrade -y; apt-get autoremove -y; }
 
-add_45drives() { # Add 45Drives repo for cockpit module installation
-    curl -sSL https://repo.45drives.com/setup -o /tmp/setup-45drives.sh
-    bash /tmp/setup-45drives.sh
-    rm -f /tmp/setup-45drives.sh; }
 
 install_cockpit() { # Install cockpit server web admin and modules (uses port 9090)
-    add_45drives
-    DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends cockpit cockpit-storaged cockpit-files < /dev/null
-    DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends cockpit-file-sharing < /dev/null || true
+    DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends cockpit cockpit-storaged cockpit-files smartmontools rsync exfatprogs dosfstools btrfs-progs fdisk python3 < /dev/null
+    if ls /tmp/ix4-debs/cockpit-volume-manager_*.deb >/dev/null 2>&1; then
+        dpkg -i /tmp/ix4-debs/cockpit-volume-manager_*.deb || apt-get -f install -y
+    fi
     sed -i 's/root/#root/' /etc/cockpit/disallowed-users
     systemctl restart cockpit || true; }
 

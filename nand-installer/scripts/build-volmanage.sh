@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 
-BASE=/home/chief/ix4-300d/nand-installer
+BASE="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$BASE/source/volume-manager"
-OUT="$BASE/out"
+OUT="${1:-$BASE/out}"
 PKG="cockpit-volume-manager"
 VER="1.0.0"
 ARCH="armhf"
@@ -14,7 +14,12 @@ test -f "$SRC/backend/volmgr-jshn.c"
 test -f "$SRC/backend/volmgr-backend"
 test -f "$SRC/backend/volume-manager-jshn.sh"
 
-arm-linux-gnueabihf-gcc -O2 -Wall -Wextra \
+CC_BIN="arm-linux-gnueabihf-gcc"
+case "$(uname -m)" in
+    arm*|aarch64) CC_BIN="gcc" ;;
+esac
+
+"$CC_BIN" -O2 -Wall -Wextra \
     "$SRC/backend/volmgr-jshn.c" -o "$SRC/backend/volmgr-jshn"
 sh -n "$SRC/backend/volmgr-backend"
 sh -n "$SRC/backend/volume-manager-jshn.sh"
@@ -50,4 +55,3 @@ CTL
 DEB="$OUT/${PKG}_${VER}_${ARCH}.deb"
 dpkg-deb --build --root-owner-group "$STAGE" "$DEB"
 ls -lh "$DEB"
-dpkg-deb --contents "$DEB"

@@ -57,6 +57,7 @@ EOFAN
   mkdir -p ix4-hw/source ix4-hw/scripts
   cp -r "$1/source/"* ix4-hw/source/
   cp "$1/scripts/build_ix4-"*.sh ix4-hw/scripts/
+  cp "$1/scripts/build-volmanage.sh" ix4-hw/scripts/
   find . | cpio -o -H newc | gzip -9 > ../initrd-new.gz
 ' sh "$NAND_DIR" "$DEB_MIRROR" "$DIST"
 
