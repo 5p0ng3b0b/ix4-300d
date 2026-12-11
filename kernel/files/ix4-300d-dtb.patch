@@ -1,0 +1,144 @@
+--- armada-xp-lenovo-ix4-300d.dts
++++ armada-xp-lenovo-ix4-300d.dts
+@@ -50,7 +50,7 @@
+ 		pcie-mem-aperture = <0xf8000000 0x7e00000>;
+ 		pcie-io-aperture = <0xffe00000 0x100000>;
+ 		compatible = "marvell,armadaxp-mbus", "simple-bus";
+-		ranges = <0xf0010000 0x00 0x00 0xd0000000 0x100000 0x11d0000 0x00 0x00 0xfff00000 0x100000 0x9090000 0x00 0x00 0xf1100000 0x10000 0x9050000 0x00 0x00 0xf1110000 0x10000>;
++		ranges = <0xf0010000 0x00 0x00 0xf1000000 0x100000 0x11d0000 0x00 0x00 0xfff00000 0x100000 0x9090000 0x00 0x00 0xf1100000 0x10000 0x9050000 0x00 0x00 0xf1110000 0x10000>;
+ 
+ 		devbus-bootcs {
+ 			compatible = "marvell,mvebu-devbus";
+@@ -255,6 +255,18 @@
+ 					marvell,function = "gpio";
+ 					phandle = <0x1f>;
+ 				};
++
++				spi3-pins {
++					marvell,pins = "mpp25", "mpp27", "mpp47";
++					marvell,function = "gpio";
++					phandle = <0x22>;
++				};
++
++				lcd-pins {
++					marvell,pins = "mpp28", "mpp29", "mpp30", "mpp31", "mpp32", "mpp33", "mpp34", "mpp35", "mpp36", "mpp37", "mpp38", "mpp39", "mpp40";
++					marvell,function = "gpio";
++					phandle = <0x23>;
++				};
+ 			};
+ 
+ 			corediv-clock@18740 {
+@@ -392,45 +404,19 @@
+ 					reg = <0x00>;
+ 					label = "pxa3xx_nand-0";
+ 					nand-rb = <0x00>;
++					nand-ecc-strength = <0x04>;
++					nand-ecc-step-size = <0x200>;
+ 					nand-on-flash-bbt;
+ 
+ 					partitions {
+ 						compatible = "fixed-partitions";
+ 						#address-cells = <0x01>;
+ 						#size-cells = <0x01>;
+-
+-						partition@0 {
+-							label = "u-boot";
+-							reg = <0x00 0xe0000>;
+-							read-only;
+-						};
+-
+-						partition@e0000 {
+-							label = "u-boot-env";
+-							reg = <0xe0000 0x20000>;
+-							read-only;
+-						};
+-
+-						partition@100000 {
+-							label = "u-boot-env2";
+-							reg = <0x100000 0x20000>;
+-							read-only;
+-						};
+-
+-						partition@120000 {
+-							label = "zImage";
+-							reg = <0x120000 0x400000>;
+-						};
+-
+-						partition@520000 {
+-							label = "initrd";
+-							reg = <0x520000 0x400000>;
+-						};
+-
+-						partition@e00000 {
+-							label = "boot";
+-							reg = <0xe00000 0x3f200000>;
+-						};
++						partition@0 { label = "u-boot"; reg = <0x00 0xe0000>; };
++						partition@e0000 { label = "u-boot-env"; reg = <0xe0000 0x20000>; };
++						partition@100000 { label = "u-boot-env2"; reg = <0x100000 0x20000>; };
++						partition@120000 { label = "kernel"; reg = <0x120000 0x1000000>; };
++						partition@1120000 { label = "ubi"; reg = <0x1120000 0x3eee0000>; };
+ 					};
+ 				};
+ 			};
+@@ -875,19 +861,21 @@
+ 
+ 		select-button {
+ 			label = "Select Button";
+-			linux,code = <0x13a>;
++			linux,code = <0x100>;
+ 			gpios = <0x1d 0x09 0x01>;
+ 		};
+ 
+ 		scroll-button {
+ 			label = "Scroll Button";
+-			linux,code = <0xb2>;
++			linux,code = <0x101>;
+ 			gpios = <0x1d 0x0a 0x01>;
+ 		};
+ 	};
+ 
+ 	spi-3 {
+ 		compatible = "spi-gpio";
++		pinctrl-0 = <0x22>;
++		pinctrl-names = "default";
+ 		status = "okay";
+ 		sck-gpios = <0x1e 0x19 0x01>;
+ 		mosi-gpios = <0x1d 0x0f 0x01>;
+@@ -909,31 +897,31 @@
+ 
+ 	gpio-leds {
+ 		compatible = "gpio-leds";
+-		pinctrl-0 = <0x1f>;
++		pinctrl-0 = <0x1f 0x23>;
+ 		pinctrl-names = "default";
+ 
+ 		hdd-led {
+-			label = "ix4-300d:hdd:blue";
++			label = "ix4-300d:hdd:amber";
+ 			gpios = <0x1e 0x1a 0x00>;
+ 			default-state = "off";
+ 		};
+ 
+ 		power-led {
+ 			label = "ix4-300d:power:white";
+-			gpios = <0x20 0x01 0x01>;
++			gpios = <0x20 0x01 0x00>;
+ 			linux,default-trigger = "timer";
+ 			default-state = "on";
+ 		};
+ 
+ 		sysfail-led {
+ 			label = "ix4-300d:sysfail:red";
+-			gpios = <0x20 0x02 0x00>;
++			gpios = <0x20 0x02 0x01>;
+ 			default-state = "off";
+ 		};
+ 
+ 		sys-led {
+ 			label = "ix4-300d:sys:blue";
+-			gpios = <0x20 0x03 0x00>;
++			gpios = <0x20 0x03 0x01>;
+ 			default-state = "off";
+ 		};
+ 

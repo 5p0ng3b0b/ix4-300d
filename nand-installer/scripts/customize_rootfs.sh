@@ -207,8 +207,8 @@ tmpfs /var/tmp tmpfs defaults,nosuid,nodev,size=32M 0 0
 tmpfs /var/log tmpfs defaults,nosuid,nodev,mode=0755,size=32M 0 0
 " > /etc/fstab
 mkdir -p /etc/udev/rules.d
-printf '[Unit]\nDescription=Auto-enable swap on /dev/%I\nBindsTo=dev-%i.device\nAfter=dev-%i.device\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=-/sbin/swapon -p 10 /dev/%I\nExecStop=-/sbin/swapoff /dev/%I\n' > /etc/systemd/system/swap-auto@.service
-printf 'SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="swap", ACTION=="add|change", TAG+="systemd", ENV{SYSTEMD_WANTS}="swap-auto@%k.service"\n' > /etc/udev/rules.d/80-auto-swap.rules
+printf '[Unit]\nDescription=Auto-enable swap on /dev/%%I\nBindsTo=dev-%%i.device\nAfter=dev-%%i.device\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=-/sbin/swapon -p 10 /dev/%%I\nExecStop=-/sbin/swapoff /dev/%%I\n' > /etc/systemd/system/swap-auto@.service
+printf 'SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="swap", ACTION=="add|change", TAG+="systemd", ENV{SYSTEMD_WANTS}="swap-auto@%%k.service"\n' > /etc/udev/rules.d/80-auto-swap.rules
 systemctl mask apt-daily.timer apt-daily-upgrade.timer fstrim.timer 2>/dev/null || true
 mkdir -p /lib/firmware/imx/sdma /tmp/apt-cache/archives/partial
 printf "d /tmp/apt-cache/archives/partial 0755 root root -\n" > /etc/tmpfiles.d/apt-cache.conf

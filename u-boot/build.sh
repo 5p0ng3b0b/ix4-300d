@@ -24,18 +24,7 @@ for p in "$BASE"/patches/*.patch; do
   echo "Applying $(basename "$p")..."
   patch -d "$SRC" -p1 < "$p"
 done
-
-# Build u-boot binaries to out folder
-export ARCH=arm
-export CROSS="${CROSS_COMPILE:-arm-linux-gnueabihf-}"
-export CROSS_COMPILE="$CROSS"
-#LOG="$WORK/build.log"
-#: > "$LOG"
-#make -C "$SRC" lenovo_ix4_300d_defconfig >>"$LOG" 2>&1
-#echo "Building u-boot (log: $LOG)"
-#make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin 2>&1 \
-#  | tee -a "$LOG" \
-#  | pv -l -N make -s 861 >/dev/null
+# Use motd.txt in docs folder to inject custom bootsplash to u-boot
 python3 - "$BASE/../docs/motd.txt" "$SRC/board/lenovo/ix4-300d/ix4_motd.h" << 'MOTD_EOF'
 import sys
 from pathlib import Path
@@ -49,11 +38,23 @@ escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 hdr_path.parent.mkdir(parents=True, exist_ok=True)
 hdr_path.write_text(f'#define IX4_MOTD "{escaped}"\n', encoding="utf-8")
 MOTD_EOF
+
+# Build u-boot binaries to out folder
+export ARCH=arm
+export CROSS="${CROSS_COMPILE:-arm-linux-gnueabihf-}"
+export CROSS_COMPILE="$CROSS"
+#LOG="$WORK/build.log"
+#: > "$LOG"
+#make -C "$SRC" lenovo_ix4_300d_defconfig >>"$LOG" 2>&1
+#echo "Building u-boot (log: $LOG)"
+#make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin 2>&1 \
+#  | tee -a "$LOG" | pv -l -N make -s 861 >/dev/null
 make -C "$SRC" lenovo_ix4_300d_defconfig
 make -C "$SRC" -j"$(nproc)" u-boot-with-spl.kwb u-boot.bin
+
+
 cp -f "$SRC/u-boot-with-spl.kwb" "$OUT/u-boot-${VER}-with-spl.kwb"
 cp -f "$SRC/u-boot.bin" "$OUT/u-boot-${VER}.bin"
 ls -lh "$OUT/u-boot-${VER}-with-spl.kwb" "$OUT/u-boot-${VER}.bin"
 #cp "$OUT/u-boot-${VER}-with-spl.kwb" /mnt/e/tftp/u-boot-with-spl.kwb
 #ls -lh "$OUT/u-boot-${VER}-with-spl.kwb"; ls -lh /mnt/e/tftp/u-boot-with-spl.kwb
-
