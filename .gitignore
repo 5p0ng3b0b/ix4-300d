@@ -1,6 +1,8 @@
 out/
 src/
 work/
+tmp/
 *.swp
-u-boot/work/
-u-boot/env.txt
+*.bak
+*.tmp
+

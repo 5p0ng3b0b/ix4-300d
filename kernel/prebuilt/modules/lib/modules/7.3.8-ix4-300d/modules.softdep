@@ -1,0 +1,18 @@
+# Soft dependencies extracted from modules themselves.
+softdep cifs gcm
+softdep cifs ccm
+softdep cifs aead2
+softdep cifs aes
+softdep cifs nls
+softdep ksmbd pre: gcm
+softdep ksmbd pre: ccm
+softdep ksmbd pre: aead2
+softdep ksmbd pre: aes
+softdep ksmbd pre: nls
+softdep lrw pre: ecb
+softdep spi_pxa2xx_platform pre: dw_dmac
+softdep ohci_pci pre: ehci_pci
+softdep ohci_platform pre: ehci_platform
+softdep uhci_hcd pre: ehci_pci
+softdep xt_LOG pre: nf_log_syslog
+softdep xt_NFLOG pre: nfnetlink_log

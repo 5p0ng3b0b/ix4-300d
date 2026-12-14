@@ -14,8 +14,8 @@
 .' `-.` '.|='=.='=.='=.='=|._/_ `-'.'
 `-._  `.  |________/\_____|    `-.'
    .'   ).| '=' '='\/ '=' |       +-------------------------------------------+
-   `._.`  '---------------'       | NOTE: U-Boot 2026.10 cannot boot directly |
-           //___\   //___\        | from HDD. A custom kernel must be flashed |
-             ||       ||          | to NAND (mtd3) to boot an OS from SATA.   |
+   `._.`  '---------------'       | NOTE: 2026.10 does not have direct SATA   |
+           //___\   //___\        | access. An HDD based OS is booted via     |
+             ||       ||          | the kernel in NAND (mtd3).                |
              ||_.-.   ||_.-.      | See docs/U-BOOT.md for instructions.      |
             (_.--__) (_.--__)     +-------------------------------------------+

@@ -3,10 +3,22 @@
 
 set -euo pipefail
 command -v pv >/dev/null || { echo "Missing required tool: pv"; exit 1; }
-VER="7.3.8"; MAJOR="${VER%%.*}"
+
 DTB="armada-xp-lenovo-ix4-300d.dtb"
+BASEURL="https://www.kernel.org/pub/linux/kernel"
+
+# Automatically get latest linux version
+MAJOR=$(wget -qO- "$BASEURL"|grep '>v'|sed 's|.*>v\(.*\)\/<.*|\1|'|tail -n1)
+VER=$(wget -qO- "$BASEURL/v$MAJOR/"|grep -E 'linux.*xz'|sed -e's|.*">linux-\(.*\).tar.xz*<.*|\1|'|tail -n1)
+
+# Or to specify a version, uncomment line below and change VER
+#VER="7.3.8"; MAJOR="${VER%%.*}.x"
+
+echo "+------------------------------------------+"
+echo "| Building linux kernel $VER for ix4-300d |"
+echo "+------------------------------------------+"
 TARBALL="linux-${VER}.tar.xz"
-URL="https://www.kernel.org/pub/linux/kernel/v${MAJOR}.x/${TARBALL}"
+URL="https://www.kernel.org/pub/linux/kernel/v${MAJOR}/${TARBALL}"
 BASE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$BASE/work"; SRC="$WORK/linux-${VER}"; OUT="$BASE/out"
 rm -rf "$OUT"; mkdir -p "$WORK" "$OUT"
@@ -16,7 +28,7 @@ if test ! -f "$WORK/$TARBALL"; then
     echo "Downloading $TARBALL..."
     wget -q --show-progress --progress=bar:force -O "$WORK/$TARBALL" "$URL"
 else
-    echo "Found cached $TARBALL"
+    echo "Found cached $TARBALL. No download required."
 fi
 # Extract archive if not already done
 if test ! -d "$SRC"; then
@@ -28,7 +40,7 @@ if test ! -d "$SRC"; then
         patch -d "$SRC" -p1 < "$p"
     done
 else
-    echo "Reusing unpacked $SRC"
+    echo "Found cached ${TARBALL/.tar.xz/} folder. Reusing."
 fi
 # Build kernel and modules
 export ARCH=arm

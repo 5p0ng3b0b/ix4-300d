@@ -1,0 +1,12 @@
+# Device nodes to trigger on-demand module loading.
+autofs4 autofs c10:235
+fuse fuse c10:229
+cuse cuse c10:203
+btrfs btrfs-control c10:234
+tun net/tun c10:200
+ppp_generic ppp c108:0
+uinput uinput c10:223
+uhid uhid c10:239
+hci_vhci vhci c10:137
+vhost_net vhost-net c10:238
+rfkill rfkill c10:242

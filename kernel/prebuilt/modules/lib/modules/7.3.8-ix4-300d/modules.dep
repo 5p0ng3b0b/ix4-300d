@@ -1,0 +1,1043 @@
+kernel/fs/quota/quota_v1.ko.xz:
+kernel/fs/quota/quota_v2.ko.xz: kernel/fs/quota/quota_tree.ko.xz
+kernel/fs/quota/quota_tree.ko.xz:
+kernel/fs/nls/nls_cp737.ko.xz:
+kernel/fs/nls/nls_cp775.ko.xz:
+kernel/fs/nls/nls_cp852.ko.xz:
+kernel/fs/nls/nls_cp855.ko.xz:
+kernel/fs/nls/nls_cp857.ko.xz:
+kernel/fs/nls/nls_cp860.ko.xz:
+kernel/fs/nls/nls_cp861.ko.xz:
+kernel/fs/nls/nls_cp862.ko.xz:
+kernel/fs/nls/nls_cp863.ko.xz:
+kernel/fs/nls/nls_cp864.ko.xz:
+kernel/fs/nls/nls_cp865.ko.xz:
+kernel/fs/nls/nls_cp866.ko.xz:
+kernel/fs/nls/nls_cp869.ko.xz:
+kernel/fs/nls/nls_cp874.ko.xz:
+kernel/fs/nls/nls_cp932.ko.xz:
+kernel/fs/nls/nls_euc-jp.ko.xz:
+kernel/fs/nls/nls_cp936.ko.xz:
+kernel/fs/nls/nls_cp949.ko.xz:
+kernel/fs/nls/nls_cp950.ko.xz:
+kernel/fs/nls/nls_cp1250.ko.xz:
+kernel/fs/nls/nls_cp1251.ko.xz:
+kernel/fs/nls/nls_ascii.ko.xz:
+kernel/fs/nls/nls_iso8859-1.ko.xz:
+kernel/fs/nls/nls_iso8859-2.ko.xz:
+kernel/fs/nls/nls_iso8859-3.ko.xz:
+kernel/fs/nls/nls_iso8859-4.ko.xz:
+kernel/fs/nls/nls_iso8859-5.ko.xz:
+kernel/fs/nls/nls_iso8859-6.ko.xz:
+kernel/fs/nls/nls_iso8859-7.ko.xz:
+kernel/fs/nls/nls_cp1255.ko.xz:
+kernel/fs/nls/nls_iso8859-9.ko.xz:
+kernel/fs/nls/nls_iso8859-13.ko.xz:
+kernel/fs/nls/nls_iso8859-14.ko.xz:
+kernel/fs/nls/nls_iso8859-15.ko.xz:
+kernel/fs/nls/nls_koi8-r.ko.xz:
+kernel/fs/nls/nls_koi8-u.ko.xz:
+kernel/fs/nls/nls_koi8-ru.ko.xz:
+kernel/fs/nls/nls_ucs2_utils.ko.xz:
+kernel/fs/unicode/utf8data.ko.xz:
+kernel/fs/binfmt_misc.ko.xz:
+kernel/fs/configfs/configfs.ko.xz:
+kernel/fs/dlm/dlm.ko.xz: kernel/fs/configfs/configfs.ko.xz
+kernel/fs/fat/fat.ko.xz:
+kernel/fs/fat/vfat.ko.xz: kernel/fs/fat/fat.ko.xz
+kernel/fs/fat/msdos.ko.xz: kernel/fs/fat/fat.ko.xz
+kernel/fs/exfat/exfat.ko.xz:
+kernel/fs/isofs/isofs.ko.xz: kernel/drivers/cdrom/cdrom.ko.xz
+kernel/fs/ecryptfs/ecryptfs.ko.xz:
+kernel/fs/smb/common/cifs_md4.ko.xz:
+kernel/fs/smb/common/smb_compress.ko.xz:
+kernel/fs/smb/client/cifs.ko.xz: kernel/fs/nls/nls_ucs2_utils.ko.xz kernel/lib/crypto/libarc4.ko.xz kernel/fs/smb/common/cifs_md4.ko.xz
+kernel/fs/smb/server/ksmbd.ko.xz: kernel/fs/smb/common/smb_compress.ko.xz kernel/fs/nls/nls_ucs2_utils.ko.xz kernel/lib/crypto/libarc4.ko.xz
+kernel/fs/ntfs/ntfs.ko.xz:
+kernel/fs/ntfs3/ntfs3.ko.xz:
+kernel/fs/autofs/autofs4.ko.xz:
+kernel/fs/fuse/fuse.ko.xz:
+kernel/fs/fuse/cuse.ko.xz: kernel/fs/fuse/fuse.ko.xz
+kernel/fs/fuse/virtiofs.ko.xz: kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz kernel/fs/fuse/fuse.ko.xz
+kernel/fs/udf/udf.ko.xz: kernel/lib/crc/crc-itu-t.ko.xz kernel/drivers/cdrom/cdrom.ko.xz
+kernel/fs/jfs/jfs.ko.xz: kernel/fs/nls/nls_ucs2_utils.ko.xz
+kernel/fs/xfs/xfs.ko.xz:
+kernel/fs/afs/kafs.ko.xz: kernel/net/rxrpc/rxrpc.ko.xz
+kernel/fs/cachefiles/cachefiles.ko.xz:
+kernel/fs/btrfs/btrfs.ko.xz: kernel/lib/crypto/libblake2b.ko.xz
+kernel/fs/f2fs/f2fs.ko.xz:
+kernel/fs/erofs/erofs.ko.xz:
+kernel/security/keys/trusted-keys/trusted.ko.xz:
+kernel/crypto/asymmetric_keys/pkcs8_key_parser.ko.xz:
+kernel/crypto/asymmetric_keys/pkcs7_test_key.ko.xz:
+kernel/crypto/crypto_engine.ko.xz:
+kernel/crypto/echainiv.ko.xz:
+kernel/crypto/ecdsa_generic.ko.xz: kernel/crypto/ecc.ko.xz
+kernel/crypto/mldsa.ko.xz: kernel/lib/crypto/libmldsa.ko.xz
+kernel/crypto/xcbc.ko.xz:
+kernel/crypto/md4.ko.xz:
+kernel/crypto/rmd160.ko.xz:
+kernel/crypto/sm3.ko.xz: kernel/lib/crypto/libsm3.ko.xz
+kernel/crypto/streebog_generic.ko.xz:
+kernel/crypto/wp512.ko.xz:
+kernel/crypto/blake2b.ko.xz: kernel/lib/crypto/libblake2b.ko.xz
+kernel/crypto/lrw.ko.xz: kernel/lib/crypto/gf128mul.ko.xz
+kernel/crypto/xctr.ko.xz:
+kernel/crypto/hctr2.ko.xz:
+kernel/crypto/adiantum.ko.xz: kernel/lib/crypto/libnh.ko.xz
+kernel/crypto/ccm.ko.xz:
+kernel/crypto/chacha20poly1305.ko.xz:
+kernel/crypto/aegis128.ko.xz:
+kernel/crypto/blowfish_generic.ko.xz: kernel/crypto/blowfish_common.ko.xz
+kernel/crypto/blowfish_common.ko.xz:
+kernel/crypto/twofish_generic.ko.xz: kernel/crypto/twofish_common.ko.xz
+kernel/crypto/twofish_common.ko.xz:
+kernel/crypto/serpent_generic.ko.xz:
+kernel/crypto/sm4.ko.xz:
+kernel/crypto/sm4_generic.ko.xz: kernel/crypto/sm4.ko.xz
+kernel/crypto/cast_common.ko.xz:
+kernel/crypto/cast5_generic.ko.xz: kernel/crypto/cast_common.ko.xz
+kernel/crypto/cast6_generic.ko.xz: kernel/crypto/cast_common.ko.xz
+kernel/crypto/arc4.ko.xz: kernel/lib/crypto/libarc4.ko.xz
+kernel/crypto/tea.ko.xz:
+kernel/crypto/khazad.ko.xz:
+kernel/crypto/anubis.ko.xz:
+kernel/crypto/seed.ko.xz:
+kernel/crypto/aria_generic.ko.xz:
+kernel/crypto/chacha.ko.xz:
+kernel/crypto/lz4hc.ko.xz: kernel/lib/lz4/lz4hc_compress.ko.xz
+kernel/crypto/xxhash_generic.ko.xz:
+kernel/crypto/842.ko.xz: kernel/lib/842/842_decompress.ko.xz kernel/lib/842/842_compress.ko.xz
+kernel/crypto/af_alg.ko.xz:
+kernel/crypto/algif_hash.ko.xz: kernel/crypto/af_alg.ko.xz
+kernel/crypto/algif_skcipher.ko.xz: kernel/crypto/af_alg.ko.xz
+kernel/crypto/algif_rng.ko.xz: kernel/crypto/af_alg.ko.xz
+kernel/crypto/algif_aead.ko.xz: kernel/crypto/af_alg.ko.xz
+kernel/crypto/ecc.ko.xz:
+kernel/crypto/ecdh_generic.ko.xz: kernel/crypto/ecc.ko.xz
+kernel/crypto/ecrdsa_generic.ko.xz: kernel/crypto/ecc.ko.xz
+kernel/block/mq-deadline.ko.xz:
+kernel/block/kyber-iosched.ko.xz:
+kernel/lib/math/cordic.ko.xz:
+kernel/lib/crc/crc-ccitt.ko.xz:
+kernel/lib/crc/crc-itu-t.ko.xz:
+kernel/lib/crypto/libarc4.ko.xz:
+kernel/lib/crypto/gf128mul.ko.xz:
+kernel/lib/crypto/libblake2b.ko.xz:
+kernel/lib/crypto/libmldsa.ko.xz:
+kernel/lib/crypto/libnh.ko.xz:
+kernel/lib/crypto/libsm3.ko.xz:
+kernel/lib/lz4/lz4hc_compress.ko.xz:
+kernel/lib/842/842_compress.ko.xz:
+kernel/lib/842/842_decompress.ko.xz:
+kernel/lib/ts_kmp.ko.xz:
+kernel/lib/ts_bm.ko.xz:
+kernel/lib/ts_fsm.ko.xz:
+kernel/lib/lru_cache.ko.xz:
+kernel/drivers/bus/mhi/host/mhi.ko.xz:
+kernel/drivers/phy/marvell/phy-mvebu-a3700-comphy.ko.xz:
+kernel/drivers/phy/marvell/phy-mvebu-a3700-utmi.ko.xz:
+kernel/drivers/phy/marvell/phy-armada38x-comphy.ko.xz:
+kernel/drivers/phy/marvell/phy-mvebu-cp110-comphy.ko.xz:
+kernel/drivers/phy/marvell/phy-pxa-28nm-hsic.ko.xz:
+kernel/drivers/phy/marvell/phy-pxa-28nm-usb2.ko.xz:
+kernel/drivers/gpio/gpio-mockup.ko.xz:
+kernel/drivers/gpio/gpio-pca953x.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/gpio/gpio-sim.ko.xz: kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/pci/pci-stub.ko.xz:
+kernel/drivers/video/backlight/backlight.ko.xz:
+kernel/drivers/clk/mmp/clk-audio.ko.xz:
+kernel/drivers/clk/clk-cs2000-cp.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/dma/mmp_pdma.ko.xz:
+kernel/drivers/dma/mmp_tdma.ko.xz:
+kernel/drivers/soc/pxa/ssp.ko.xz:
+kernel/drivers/virtio/virtio.ko.xz: kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/virtio/virtio_ring.ko.xz:
+kernel/drivers/virtio/virtio_balloon.ko.xz: kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/virtio/virtio_input.ko.xz: kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/virtio/virtio_vdpa.ko.xz: kernel/drivers/vdpa/vdpa.ko.xz kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/regulator/fixed.ko.xz:
+kernel/drivers/regulator/userspace-consumer.ko.xz:
+kernel/drivers/regulator/88pg86x.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/regulator/act8865-regulator.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/regulator/lp3971.ko.xz:
+kernel/drivers/regulator/max1586.ko.xz:
+kernel/drivers/regulator/max8649.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/regulator/max8660.ko.xz:
+kernel/drivers/regulator/mp8859.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/regulator/tps65023-regulator.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/regulator/tps6507x-regulator.ko.xz:
+kernel/drivers/tty/serial/max3100.ko.xz:
+kernel/drivers/tty/n_gsm.ko.xz:
+kernel/drivers/tty/serdev/serdev.ko.xz:
+kernel/drivers/tty/nozomi.ko.xz:
+kernel/drivers/tty/ttynull.ko.xz:
+kernel/drivers/char/virtio_console.ko.xz: kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/char/hw_random/rng-core.ko.xz:
+kernel/drivers/char/hw_random/timeriomem-rng.ko.xz: kernel/drivers/char/hw_random/rng-core.ko.xz
+kernel/drivers/char/hw_random/omap-rng.ko.xz: kernel/drivers/char/hw_random/rng-core.ko.xz
+kernel/drivers/char/hw_random/virtio-rng.ko.xz: kernel/drivers/char/hw_random/rng-core.ko.xz kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/base/regmap/regmap-i2c.ko.xz:
+kernel/drivers/base/regmap/regmap-w1.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/block/brd.ko.xz:
+kernel/drivers/block/nbd.ko.xz:
+kernel/drivers/block/virtio_blk.ko.xz: kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/block/drbd/drbd.ko.xz: kernel/lib/lru_cache.ko.xz
+kernel/drivers/block/rbd.ko.xz: kernel/net/ceph/libceph.ko.xz
+kernel/drivers/block/zram/zram.ko.xz:
+kernel/drivers/misc/tifm_core.ko.xz:
+kernel/drivers/mfd/sm501.ko.xz:
+kernel/drivers/mfd/ene-kb3930.ko.xz: kernel/drivers/mfd/mfd-core.ko.xz
+kernel/drivers/mfd/tps65010.ko.xz:
+kernel/drivers/mfd/mfd-core.ko.xz:
+kernel/drivers/mfd/lpc_sch.ko.xz: kernel/drivers/mfd/mfd-core.ko.xz
+kernel/drivers/mfd/qnap-mcu.ko.xz: kernel/drivers/tty/serdev/serdev.ko.xz kernel/drivers/mfd/mfd-core.ko.xz
+kernel/drivers/scsi/raid_class.ko.xz:
+kernel/drivers/scsi/scsi_transport_spi.ko.xz:
+kernel/drivers/scsi/scsi_transport_fc.ko.xz:
+kernel/drivers/scsi/scsi_transport_iscsi.ko.xz:
+kernel/drivers/scsi/scsi_transport_sas.ko.xz:
+kernel/drivers/scsi/libsas/libsas.ko.xz: kernel/drivers/scsi/scsi_transport_sas.ko.xz
+kernel/drivers/scsi/scsi_transport_srp.ko.xz:
+kernel/drivers/scsi/libfc/libfc.ko.xz: kernel/drivers/scsi/scsi_transport_fc.ko.xz
+kernel/drivers/scsi/fcoe/fcoe.ko.xz: kernel/drivers/scsi/fcoe/libfcoe.ko.xz kernel/drivers/scsi/libfc/libfc.ko.xz kernel/drivers/scsi/scsi_transport_fc.ko.xz
+kernel/drivers/scsi/fcoe/libfcoe.ko.xz: kernel/drivers/scsi/libfc/libfc.ko.xz kernel/drivers/scsi/scsi_transport_fc.ko.xz
+kernel/drivers/scsi/bnx2fc/bnx2fc.ko.xz: kernel/drivers/net/ethernet/broadcom/cnic.ko.xz kernel/drivers/uio/uio.ko.xz kernel/drivers/scsi/fcoe/libfcoe.ko.xz kernel/drivers/scsi/libfc/libfc.ko.xz kernel/drivers/scsi/scsi_transport_fc.ko.xz
+kernel/drivers/scsi/libiscsi.ko.xz: kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/libiscsi_tcp.ko.xz: kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/iscsi_tcp.ko.xz: kernel/drivers/scsi/libiscsi_tcp.ko.xz kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/iscsi_boot_sysfs.ko.xz:
+kernel/drivers/scsi/pm8001/pm80xx.ko.xz: kernel/drivers/scsi/libsas/libsas.ko.xz kernel/drivers/scsi/scsi_transport_sas.ko.xz
+kernel/drivers/scsi/hpsa.ko.xz: kernel/drivers/scsi/scsi_transport_sas.ko.xz
+kernel/drivers/scsi/3w-sas.ko.xz:
+kernel/drivers/scsi/cxgbi/libcxgbi.ko.xz: kernel/drivers/net/ethernet/chelsio/libcxgb/libcxgb.ko.xz kernel/drivers/scsi/libiscsi_tcp.ko.xz kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/cxgbi/cxgb3i/cxgb3i.ko.xz: kernel/drivers/net/ethernet/chelsio/cxgb3/cxgb3.ko.xz kernel/drivers/net/mdio.ko.xz kernel/drivers/scsi/cxgbi/libcxgbi.ko.xz kernel/drivers/net/ethernet/chelsio/libcxgb/libcxgb.ko.xz kernel/drivers/scsi/libiscsi_tcp.ko.xz kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/cxgbi/cxgb4i/cxgb4i.ko.xz: kernel/drivers/net/ethernet/chelsio/cxgb4/cxgb4.ko.xz kernel/drivers/scsi/cxgbi/libcxgbi.ko.xz kernel/drivers/net/ethernet/chelsio/libcxgb/libcxgb.ko.xz kernel/drivers/scsi/libiscsi_tcp.ko.xz kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/bnx2i/bnx2i.ko.xz: kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz kernel/drivers/net/ethernet/broadcom/cnic.ko.xz kernel/drivers/uio/uio.ko.xz
+kernel/drivers/scsi/be2iscsi/be2iscsi.ko.xz: kernel/drivers/scsi/iscsi_boot_sysfs.ko.xz kernel/drivers/scsi/libiscsi.ko.xz kernel/drivers/scsi/scsi_transport_iscsi.ko.xz
+kernel/drivers/scsi/pmcraid.ko.xz:
+kernel/drivers/scsi/virtio_scsi.ko.xz: kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/scsi/st.ko.xz:
+kernel/drivers/scsi/sr_mod.ko.xz: kernel/drivers/cdrom/cdrom.ko.xz
+kernel/drivers/scsi/sg.ko.xz:
+kernel/drivers/scsi/ch.ko.xz:
+kernel/drivers/ata/acard-ahci.ko.xz:
+kernel/drivers/ata/pata_atp867x.ko.xz:
+kernel/drivers/ata/pata_rdc.ko.xz:
+kernel/drivers/ata/pata_piccolo.ko.xz:
+kernel/drivers/mtd/devices/mtd_dataflash.ko.xz:
+kernel/drivers/mtd/devices/sst25l.ko.xz:
+kernel/drivers/mtd/nand/raw/mxic_nand.ko.xz:
+kernel/drivers/mtd/nand/spi/spinand.ko.xz:
+kernel/drivers/mtd/ubi/nvmem.ko.xz:
+kernel/drivers/mtd/mtd_blkdevs.ko.xz:
+kernel/drivers/mtd/mtdblock.ko.xz: kernel/drivers/mtd/mtd_blkdevs.ko.xz
+kernel/drivers/mtd/ftl.ko.xz: kernel/drivers/mtd/mtd_blkdevs.ko.xz
+kernel/drivers/mtd/nftl.ko.xz: kernel/drivers/mtd/mtd_blkdevs.ko.xz
+kernel/drivers/mtd/mtdswap.ko.xz: kernel/drivers/mtd/mtd_blkdevs.ko.xz
+kernel/drivers/spi/spi-butterfly.ko.xz: kernel/drivers/parport/parport.ko.xz
+kernel/drivers/spi/spi-cadence-quadspi.ko.xz:
+kernel/drivers/spi/spi-lm70llp.ko.xz: kernel/drivers/parport/parport.ko.xz
+kernel/drivers/spi/spi-pxa2xx-core.ko.xz:
+kernel/drivers/spi/spi-pxa2xx-platform.ko.xz: kernel/drivers/soc/pxa/ssp.ko.xz kernel/drivers/spi/spi-pxa2xx-core.ko.xz
+kernel/drivers/spi/spi-pxa2xx-pci.ko.xz: kernel/drivers/spi/spi-pxa2xx-core.ko.xz
+kernel/drivers/spi/spi-tle62x0.ko.xz:
+kernel/drivers/net/phy/qcom/qcom-phy-lib.ko.xz:
+kernel/drivers/net/phy/qcom/at803x.ko.xz: kernel/drivers/net/phy/qcom/qcom-phy-lib.ko.xz
+kernel/drivers/net/phy/phy_package.ko.xz:
+kernel/drivers/net/phy/amd.ko.xz:
+kernel/drivers/net/phy/ax88796b.ko.xz:
+kernel/drivers/net/phy/broadcom.ko.xz:
+kernel/drivers/net/phy/cicada.ko.xz:
+kernel/drivers/net/phy/davicom.ko.xz:
+kernel/drivers/net/phy/icplus.ko.xz:
+kernel/drivers/net/phy/et1011c.ko.xz:
+kernel/drivers/net/phy/lxt.ko.xz:
+kernel/drivers/net/phy/marvell10g.ko.xz:
+kernel/drivers/net/phy/marvell-88q2xxx.ko.xz:
+kernel/drivers/net/phy/micrel.ko.xz: kernel/drivers/net/phy/phy_package.ko.xz
+kernel/drivers/net/phy/microchip.ko.xz:
+kernel/drivers/net/phy/mscc/mscc.ko.xz: kernel/drivers/net/macsec.ko.xz kernel/drivers/net/phy/phy_package.ko.xz
+kernel/drivers/net/phy/national.ko.xz:
+kernel/drivers/net/phy/qsemi.ko.xz:
+kernel/drivers/net/phy/realtek/realtek.ko.xz: kernel/drivers/net/phy/phy_package.ko.xz
+kernel/drivers/net/phy/smsc.ko.xz:
+kernel/drivers/net/phy/ste10Xp.ko.xz:
+kernel/drivers/net/phy/vitesse.ko.xz:
+kernel/drivers/net/mdio/mdio-bitbang.ko.xz:
+kernel/drivers/net/mdio/mdio-mvusb.ko.xz:
+kernel/drivers/net/mdio/mdio-mux.ko.xz:
+kernel/drivers/net/mdio/mdio-mux-gpio.ko.xz: kernel/drivers/net/mdio/mdio-mux.ko.xz
+kernel/drivers/net/mdio/mdio-mux-mmioreg.ko.xz: kernel/drivers/net/mdio/mdio-mux.ko.xz
+kernel/drivers/net/pcs/pcs_xpcs.ko.xz:
+kernel/drivers/net/dsa/b53/b53_common.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/dsa/mv88e6xxx/mv88e6xxx.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/dsa/qca/qca8k.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/dsa/sja1105/sja1105.ko.xz: kernel/drivers/net/pcs/pcs_xpcs.ko.xz kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/dsa/bcm-sf2.ko.xz: kernel/drivers/net/dsa/b53/b53_common.ko.xz kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/dsa/dsa_loop.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/dsa/mv88e6060.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/drivers/net/ethernet/broadcom/bnx2.ko.xz:
+kernel/drivers/net/ethernet/broadcom/cnic.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/ch_ipsec.ko.xz: kernel/drivers/net/ethernet/chelsio/cxgb4/cxgb4.ko.xz
+kernel/drivers/net/ethernet/chelsio/cxgb3/cxgb3.ko.xz: kernel/drivers/net/mdio.ko.xz
+kernel/drivers/net/ethernet/chelsio/cxgb4/cxgb4.ko.xz:
+kernel/drivers/net/ethernet/chelsio/libcxgb/libcxgb.ko.xz:
+kernel/drivers/net/ethernet/marvell/mv643xx_eth.ko.xz:
+kernel/drivers/net/ethernet/marvell/mvpp2/mvpp2.ko.xz:
+kernel/drivers/net/usb/catc.ko.xz:
+kernel/drivers/net/usb/kaweth.ko.xz:
+kernel/drivers/net/usb/pegasus.ko.xz: kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/rtl8150.ko.xz:
+kernel/drivers/net/usb/hso.ko.xz: kernel/net/rfkill/rfkill.ko.xz
+kernel/drivers/net/usb/lan78xx.ko.xz:
+kernel/drivers/net/usb/asix.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/ax88179_178a.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/cdc_ether.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/cdc_eem.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/dm9601.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/smsc75xx.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/smsc95xx.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/gl620a.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/net1080.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/plusb.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/rndis_host.ko.xz: kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/cdc_subset.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/zaurus.ko.xz: kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/mcs7830.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/usbnet.ko.xz: kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/int51x1.ko.xz: kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/cdc-phonet.ko.xz: kernel/net/phonet/phonet.ko.xz
+kernel/drivers/net/usb/kalmia.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/ipheth.ko.xz:
+kernel/drivers/net/usb/sierra_net.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/cx82310_eth.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/cdc_ncm.ko.xz: kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/huawei_cdc_ncm.ko.xz: kernel/drivers/usb/class/cdc-wdm.ko.xz kernel/drivers/net/usb/cdc_ncm.ko.xz kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/lg-vl600.ko.xz: kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/qmi_wwan.ko.xz: kernel/drivers/usb/class/cdc-wdm.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/ch9200.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/aqc111.ko.xz: kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/usb/r8153_ecm.ko.xz: kernel/drivers/net/usb/cdc_ether.ko.xz kernel/drivers/net/usb/usbnet.ko.xz kernel/drivers/net/mii.ko.xz
+kernel/drivers/net/bonding/bonding.ko.xz:
+kernel/drivers/net/ipvlan/ipvlan.ko.xz:
+kernel/drivers/net/ipvlan/ipvtap.ko.xz: kernel/drivers/net/ipvlan/ipvlan.ko.xz kernel/drivers/net/tap.ko.xz
+kernel/drivers/net/dummy.ko.xz:
+kernel/drivers/net/eql.ko.xz:
+kernel/drivers/net/ifb.ko.xz:
+kernel/drivers/net/macsec.ko.xz:
+kernel/drivers/net/amt.ko.xz:
+kernel/drivers/net/macvlan.ko.xz:
+kernel/drivers/net/macvtap.ko.xz: kernel/drivers/net/macvlan.ko.xz kernel/drivers/net/tap.ko.xz
+kernel/drivers/net/mii.ko.xz:
+kernel/drivers/net/mdio.ko.xz:
+kernel/drivers/net/netconsole.ko.xz: kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/net/tun.ko.xz:
+kernel/drivers/net/tap.ko.xz:
+kernel/drivers/net/veth.ko.xz:
+kernel/drivers/net/virtio_net.ko.xz: kernel/drivers/net/net_failover.ko.xz kernel/net/core/failover.ko.xz kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/net/geneve.ko.xz:
+kernel/drivers/net/bareudp.ko.xz:
+kernel/drivers/net/gtp.ko.xz:
+kernel/drivers/net/pfcp.ko.xz:
+kernel/drivers/net/vrf.ko.xz:
+kernel/drivers/net/can/dev/can-dev.ko.xz:
+kernel/drivers/net/can/spi/mcp251x.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/usb/ems_usb.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/usb/esd_usb.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/usb/mcba_usb.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/usb/ucan.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/softing/softing.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/vcan.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/vxcan.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/slcan/slcan.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/can327.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/peak_canfd/peak_pciefd.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/sja1000/ems_pci.ko.xz: kernel/drivers/net/can/sja1000/sja1000.ko.xz kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/sja1000/f81601.ko.xz: kernel/drivers/net/can/sja1000/sja1000.ko.xz kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/sja1000/kvaser_pci.ko.xz: kernel/drivers/net/can/sja1000/sja1000.ko.xz kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/sja1000/plx_pci.ko.xz: kernel/drivers/net/can/sja1000/sja1000.ko.xz kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/sja1000/sja1000.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/ti_hecc.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz
+kernel/drivers/net/can/virtio_can.ko.xz: kernel/drivers/net/can/dev/can-dev.ko.xz kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/net/ppp/ppp_generic.ko.xz: kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/ppp_async.ko.xz: kernel/lib/crc/crc-ccitt.ko.xz kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/bsd_comp.ko.xz: kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/ppp_deflate.ko.xz: kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/ppp_mppe.ko.xz: kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz kernel/lib/crypto/libarc4.ko.xz
+kernel/drivers/net/ppp/ppp_synctty.ko.xz: kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/pppox.ko.xz: kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/pppoe.ko.xz: kernel/drivers/net/ppp/pppox.ko.xz kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/ppp/pptp.ko.xz: kernel/net/ipv4/gre.ko.xz kernel/drivers/net/ppp/pppox.ko.xz kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/slip/slip.ko.xz: kernel/drivers/net/slip/slhc.ko.xz
+kernel/drivers/net/slip/slhc.ko.xz:
+kernel/drivers/net/wwan/wwan.ko.xz: kernel/drivers/gnss/gnss.ko.xz
+kernel/drivers/net/wwan/t7xx/mtk_t7xx.ko.xz: kernel/drivers/net/wwan/wwan.ko.xz kernel/drivers/gnss/gnss.ko.xz
+kernel/drivers/net/vmxnet3/vmxnet3.ko.xz:
+kernel/drivers/net/net_failover.ko.xz: kernel/net/core/failover.ko.xz
+kernel/drivers/message/fusion/mptbase.ko.xz:
+kernel/drivers/message/fusion/mptscsih.ko.xz: kernel/drivers/message/fusion/mptbase.ko.xz
+kernel/drivers/message/fusion/mptspi.ko.xz: kernel/drivers/scsi/scsi_transport_spi.ko.xz kernel/drivers/message/fusion/mptscsih.ko.xz kernel/drivers/message/fusion/mptbase.ko.xz
+kernel/drivers/message/fusion/mptfc.ko.xz: kernel/drivers/message/fusion/mptscsih.ko.xz kernel/drivers/message/fusion/mptbase.ko.xz kernel/drivers/scsi/scsi_transport_fc.ko.xz
+kernel/drivers/message/fusion/mptsas.ko.xz: kernel/drivers/message/fusion/mptscsih.ko.xz kernel/drivers/message/fusion/mptbase.ko.xz kernel/drivers/scsi/scsi_transport_sas.ko.xz
+kernel/drivers/message/fusion/mptctl.ko.xz: kernel/drivers/message/fusion/mptbase.ko.xz
+kernel/drivers/firewire/firewire-core.ko.xz: kernel/lib/crc/crc-itu-t.ko.xz
+kernel/drivers/firewire/firewire-ohci.ko.xz: kernel/drivers/firewire/firewire-core.ko.xz kernel/lib/crc/crc-itu-t.ko.xz
+kernel/drivers/firewire/firewire-sbp2.ko.xz: kernel/drivers/firewire/firewire-core.ko.xz kernel/lib/crc/crc-itu-t.ko.xz
+kernel/drivers/firewire/firewire-net.ko.xz: kernel/drivers/firewire/firewire-core.ko.xz kernel/lib/crc/crc-itu-t.ko.xz
+kernel/drivers/firewire/nosy.ko.xz:
+kernel/drivers/cdrom/cdrom.ko.xz:
+kernel/drivers/auxdisplay/charlcd.ko.xz:
+kernel/drivers/auxdisplay/hd44780_common.ko.xz: kernel/drivers/auxdisplay/charlcd.ko.xz
+kernel/drivers/auxdisplay/hd44780.ko.xz: kernel/drivers/auxdisplay/hd44780_common.ko.xz kernel/drivers/auxdisplay/charlcd.ko.xz
+kernel/drivers/usb/common/usb-conn-gpio.ko.xz:
+kernel/drivers/usb/host/ehci-platform.ko.xz:
+kernel/drivers/usb/host/ohci-hcd.ko.xz:
+kernel/drivers/usb/host/ohci-pci.ko.xz: kernel/drivers/usb/host/ohci-hcd.ko.xz
+kernel/drivers/usb/host/ohci-platform.ko.xz: kernel/drivers/usb/host/ohci-hcd.ko.xz
+kernel/drivers/usb/host/uhci-hcd.ko.xz:
+kernel/drivers/usb/host/xhci-pci-renesas.ko.xz:
+kernel/drivers/usb/host/sl811-hcd.ko.xz:
+kernel/drivers/usb/host/r8a66597-hcd.ko.xz:
+kernel/drivers/usb/class/cdc-acm.ko.xz:
+kernel/drivers/usb/class/cdc-wdm.ko.xz:
+kernel/drivers/usb/class/usbtmc.ko.xz:
+kernel/drivers/usb/storage/uas.ko.xz:
+kernel/drivers/usb/storage/ums-alauda.ko.xz:
+kernel/drivers/usb/storage/ums-cypress.ko.xz:
+kernel/drivers/usb/storage/ums-datafab.ko.xz:
+kernel/drivers/usb/storage/ums-eneub6250.ko.xz:
+kernel/drivers/usb/storage/ums-freecom.ko.xz:
+kernel/drivers/usb/storage/ums-isd200.ko.xz:
+kernel/drivers/usb/storage/ums-jumpshot.ko.xz:
+kernel/drivers/usb/storage/ums-karma.ko.xz:
+kernel/drivers/usb/storage/ums-onetouch.ko.xz:
+kernel/drivers/usb/storage/ums-realtek.ko.xz:
+kernel/drivers/usb/storage/ums-sddr09.ko.xz:
+kernel/drivers/usb/storage/ums-sddr55.ko.xz:
+kernel/drivers/usb/storage/ums-usbat.ko.xz:
+kernel/drivers/usb/misc/adutux.ko.xz:
+kernel/drivers/usb/misc/appledisplay.ko.xz: kernel/drivers/video/backlight/backlight.ko.xz
+kernel/drivers/usb/misc/cypress_cy7c63.ko.xz:
+kernel/drivers/usb/misc/cytherm.ko.xz:
+kernel/drivers/usb/misc/emi26.ko.xz:
+kernel/drivers/usb/misc/emi62.ko.xz:
+kernel/drivers/usb/misc/ezusb.ko.xz:
+kernel/drivers/usb/misc/apple-mfi-fastcharge.ko.xz:
+kernel/drivers/usb/misc/idmouse.ko.xz:
+kernel/drivers/usb/misc/iowarrior.ko.xz:
+kernel/drivers/usb/misc/isight_firmware.ko.xz:
+kernel/drivers/usb/misc/usblcd.ko.xz:
+kernel/drivers/usb/misc/ldusb.ko.xz:
+kernel/drivers/usb/misc/legousbtower.ko.xz:
+kernel/drivers/usb/misc/usbtest.ko.xz:
+kernel/drivers/usb/misc/trancevibrator.ko.xz:
+kernel/drivers/usb/misc/usbsevseg.ko.xz:
+kernel/drivers/usb/misc/yurex.ko.xz:
+kernel/drivers/usb/misc/sisusbvga/sisusbvga.ko.xz:
+kernel/drivers/usb/typec/tcpm/tcpci.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/usb/typec/tcpm/tcpci_maxim.ko.xz: kernel/drivers/usb/typec/tcpm/tcpci.ko.xz kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/usb/typec/mux/pi3usb30532.ko.xz:
+kernel/drivers/usb/typec/ucsi/typec_ucsi.ko.xz:
+kernel/drivers/usb/typec/hd3ss3220.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/usb/isp1760/isp1760.ko.xz:
+kernel/drivers/usb/mon/usbmon.ko.xz:
+kernel/drivers/usb/c67x00/c67x00.ko.xz:
+kernel/drivers/usb/image/mdc800.ko.xz:
+kernel/drivers/usb/image/microtek.ko.xz:
+kernel/drivers/usb/serial/usbserial.ko.xz:
+kernel/drivers/usb/serial/aircable.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ark3116.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/belkin_sa.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ch341.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/cp210x.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/cyberjack.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/cypress_m8.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/usb_debug.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/digi_acceleport.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/io_edgeport.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/io_ti.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/empeg.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ftdi_sio.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/garmin_gps.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ipaq.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ipw.ko.xz: kernel/drivers/usb/serial/usb_wwan.ko.xz kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ir-usb.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/iuu_phoenix.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/keyspan.ko.xz: kernel/drivers/usb/misc/ezusb.ko.xz kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/keyspan_pda.ko.xz: kernel/drivers/usb/misc/ezusb.ko.xz kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/kl5kusb105.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/kobil_sct.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/mct_u232.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/mos7720.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz kernel/drivers/parport/parport.ko.xz
+kernel/drivers/usb/serial/mos7840.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/navman.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/omninet.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/opticon.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/option.ko.xz: kernel/drivers/usb/serial/usb_wwan.ko.xz kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/oti6858.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/pl2303.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/qcaux.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/qcserial.ko.xz: kernel/drivers/usb/serial/usb_wwan.ko.xz kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/safe_serial.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/sierra.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/spcp8x5.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ssu100.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/symbolserial.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/usb_wwan.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/ti_usb_3410_5052.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/visor.ko.xz: kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/serial/whiteheat.ko.xz: kernel/drivers/usb/misc/ezusb.ko.xz kernel/drivers/usb/serial/usbserial.ko.xz
+kernel/drivers/usb/atm/cxacru.ko.xz: kernel/drivers/usb/atm/usbatm.ko.xz kernel/net/atm/atm.ko.xz
+kernel/drivers/usb/atm/speedtch.ko.xz: kernel/drivers/usb/atm/usbatm.ko.xz kernel/net/atm/atm.ko.xz
+kernel/drivers/usb/atm/ueagle-atm.ko.xz: kernel/drivers/usb/atm/usbatm.ko.xz kernel/net/atm/atm.ko.xz
+kernel/drivers/usb/atm/usbatm.ko.xz: kernel/net/atm/atm.ko.xz
+kernel/drivers/usb/atm/xusbatm.ko.xz: kernel/drivers/usb/atm/usbatm.ko.xz kernel/net/atm/atm.ko.xz
+kernel/drivers/usb/usbip/usbip-core.ko.xz:
+kernel/drivers/usb/usbip/vhci-hcd.ko.xz: kernel/drivers/usb/usbip/usbip-core.ko.xz
+kernel/drivers/usb/usbip/usbip-host.ko.xz: kernel/drivers/usb/usbip/usbip-core.ko.xz
+kernel/drivers/input/serio/serport.ko.xz:
+kernel/drivers/input/keyboard/adp5588-keys.ko.xz: kernel/drivers/input/matrix-keymap.ko.xz
+kernel/drivers/input/keyboard/cap11xx.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/input/keyboard/gpio_keys_polled.ko.xz:
+kernel/drivers/input/keyboard/lm8323.ko.xz:
+kernel/drivers/input/keyboard/max7359_keypad.ko.xz: kernel/drivers/input/matrix-keymap.ko.xz
+kernel/drivers/input/keyboard/opencores-kbd.ko.xz:
+kernel/drivers/input/keyboard/pxa27x_keypad.ko.xz: kernel/drivers/input/matrix-keymap.ko.xz
+kernel/drivers/input/keyboard/qt1050.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/input/keyboard/qt2160.ko.xz:
+kernel/drivers/input/keyboard/stowaway.ko.xz:
+kernel/drivers/input/misc/ati_remote2.ko.xz:
+kernel/drivers/input/misc/cm109.ko.xz:
+kernel/drivers/input/misc/gpio-beeper.ko.xz:
+kernel/drivers/input/misc/gpio_decoder.ko.xz:
+kernel/drivers/input/misc/gpio-vibra.ko.xz: kernel/drivers/input/ff-memless.ko.xz
+kernel/drivers/input/misc/keyspan_remote.ko.xz:
+kernel/drivers/input/misc/powermate.ko.xz:
+kernel/drivers/input/misc/qnap-mcu-input.ko.xz: kernel/drivers/mfd/qnap-mcu.ko.xz kernel/drivers/tty/serdev/serdev.ko.xz kernel/drivers/mfd/mfd-core.ko.xz
+kernel/drivers/input/misc/regulator-haptic.ko.xz: kernel/drivers/input/ff-memless.ko.xz
+kernel/drivers/input/misc/uinput.ko.xz:
+kernel/drivers/input/misc/yealink.ko.xz:
+kernel/drivers/input/ff-memless.ko.xz:
+kernel/drivers/input/sparse-keymap.ko.xz:
+kernel/drivers/input/matrix-keymap.ko.xz:
+kernel/drivers/input/mousedev.ko.xz:
+kernel/drivers/input/joydev.ko.xz:
+kernel/drivers/rtc/rtc-pcf8563.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/i2c/i2c-dev.ko.xz:
+kernel/drivers/i3c/i3c.ko.xz:
+kernel/drivers/i3c/master/i3c-master-cdns.ko.xz: kernel/drivers/i3c/i3c.ko.xz
+kernel/drivers/i3c/master/dw-i3c-master.ko.xz: kernel/drivers/i3c/i3c.ko.xz
+kernel/drivers/pps/clients/pps-ldisc.ko.xz:
+kernel/drivers/pps/clients/pps_parport.ko.xz: kernel/drivers/parport/parport.ko.xz
+kernel/drivers/power/reset/linkstation-poweroff.ko.xz:
+kernel/drivers/power/supply/ds2782_battery.ko.xz:
+kernel/drivers/power/supply/max1721x_battery.ko.xz: kernel/drivers/base/regmap/regmap-w1.ko.xz kernel/drivers/w1/wire.ko.xz
+kernel/drivers/power/supply/lt3651-charger.ko.xz:
+kernel/drivers/power/supply/ucs1002_power.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/thermal/thermal_mmio.ko.xz:
+kernel/drivers/watchdog/watchdog.ko.xz:
+kernel/drivers/watchdog/armada_37xx_wdt.ko.xz: kernel/drivers/watchdog/watchdog.ko.xz
+kernel/drivers/watchdog/orion_wdt.ko.xz: kernel/drivers/watchdog/watchdog.ko.xz
+kernel/drivers/watchdog/softdog.ko.xz: kernel/drivers/watchdog/watchdog.ko.xz
+kernel/drivers/md/linear.ko.xz:
+kernel/drivers/md/dm-bio-prison.ko.xz:
+kernel/drivers/md/dm-crypt.ko.xz: kernel/security/keys/trusted-keys/trusted.ko.xz
+kernel/drivers/md/dm-delay.ko.xz:
+kernel/drivers/md/dm-flakey.ko.xz:
+kernel/drivers/md/persistent-data/dm-persistent-data.ko.xz:
+kernel/drivers/md/dm-verity.ko.xz:
+kernel/drivers/md/dm-era.ko.xz: kernel/drivers/md/persistent-data/dm-persistent-data.ko.xz
+kernel/drivers/md/dm-clone.ko.xz: kernel/drivers/md/persistent-data/dm-persistent-data.ko.xz
+kernel/drivers/accessibility/speakup/speakup_acntsa.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_apollo.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_audptr.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_bns.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_dectlk.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_decext.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_ltlk.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_soft.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_spkout.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_txprt.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup_dummy.ko.xz: kernel/drivers/accessibility/speakup/speakup.ko.xz
+kernel/drivers/accessibility/speakup/speakup.ko.xz:
+kernel/drivers/cpufreq/cpufreq_powersave.ko.xz:
+kernel/drivers/cpufreq/cpufreq_userspace.ko.xz:
+kernel/drivers/cpufreq/cpufreq_ondemand.ko.xz:
+kernel/drivers/cpufreq/cpufreq_conservative.ko.xz:
+kernel/drivers/crypto/inside-secure/crypto_safexcel.ko.xz:
+kernel/drivers/crypto/atmel-i2c.ko.xz:
+kernel/drivers/crypto/atmel-ecc.ko.xz: kernel/crypto/ecdh_generic.ko.xz kernel/drivers/crypto/atmel-i2c.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/crypto/atmel-sha204a.ko.xz: kernel/drivers/crypto/atmel-i2c.ko.xz kernel/drivers/char/hw_random/rng-core.ko.xz
+kernel/drivers/crypto/ccree/ccree.ko.xz:
+kernel/drivers/crypto/chelsio/chcr.ko.xz: kernel/drivers/net/ethernet/chelsio/cxgb4/cxgb4.ko.xz kernel/lib/crypto/gf128mul.ko.xz
+kernel/drivers/crypto/hifn_795x.ko.xz: kernel/drivers/char/hw_random/rng-core.ko.xz
+kernel/drivers/crypto/virtio/virtio_crypto.ko.xz: kernel/crypto/crypto_engine.ko.xz kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/crypto/amlogic/amlogic-gxl-crypto.ko.xz: kernel/crypto/crypto_engine.ko.xz
+kernel/drivers/hid/uhid.ko.xz:
+kernel/drivers/nvmem/at24.ko.xz: kernel/drivers/base/regmap/regmap-i2c.ko.xz
+kernel/drivers/nvmem/at25.ko.xz:
+kernel/drivers/nvmem/nvmem-qnap-mcu-eeprom.ko.xz: kernel/drivers/mfd/qnap-mcu.ko.xz kernel/drivers/tty/serdev/serdev.ko.xz kernel/drivers/mfd/mfd-core.ko.xz
+kernel/drivers/vdpa/vdpa.ko.xz:
+kernel/drivers/parport/parport.ko.xz:
+kernel/drivers/target/target_core_mod.ko.xz: kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/target/target_core_iblock.ko.xz: kernel/drivers/target/target_core_mod.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/target/target_core_file.ko.xz: kernel/drivers/target/target_core_mod.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/target/target_core_pscsi.ko.xz: kernel/drivers/target/target_core_mod.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/target/loopback/tcm_loop.ko.xz: kernel/drivers/target/target_core_mod.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/target/tcm_fc/tcm_fc.ko.xz: kernel/drivers/target/target_core_mod.ko.xz kernel/drivers/scsi/libfc/libfc.ko.xz kernel/drivers/scsi/scsi_transport_fc.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/target/iscsi/iscsi_target_mod.ko.xz: kernel/drivers/target/target_core_mod.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/spmi/spmi.ko.xz:
+kernel/drivers/spmi/spmi-devres.ko.xz: kernel/drivers/spmi/spmi.ko.xz
+kernel/drivers/slimbus/slimbus.ko.xz:
+kernel/drivers/atm/solos-pci.ko.xz: kernel/net/atm/atm.ko.xz
+kernel/drivers/uio/uio.ko.xz:
+kernel/drivers/uio/uio_cif.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/uio/uio_pdrv_genirq.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/uio/uio_aec.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/uio/uio_sercos3.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/uio/uio_pci_generic.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/uio/uio_netx.ko.xz: kernel/drivers/uio/uio.ko.xz
+kernel/drivers/block/aoe/aoe.ko.xz:
+kernel/drivers/input/gameport/gameport.ko.xz:
+kernel/drivers/w1/masters/matrox_w1.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/masters/ds2490.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/masters/ds2482.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/masters/w1-uart.ko.xz: kernel/drivers/w1/wire.ko.xz kernel/drivers/tty/serdev/serdev.ko.xz
+kernel/drivers/w1/slaves/w1_therm.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/slaves/w1_smem.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/slaves/w1_ds2431.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/slaves/w1_ds2433.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/slaves/w1_ds2438.ko.xz: kernel/drivers/w1/wire.ko.xz
+kernel/drivers/w1/wire.ko.xz:
+kernel/drivers/bluetooth/hci_vhci.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/hci_uart.ko.xz: kernel/drivers/bluetooth/btintel.ko.xz kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/drivers/tty/serdev/serdev.ko.xz kernel/lib/crc/crc-ccitt.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/bcm203x.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/bpa10x.ko.xz: kernel/drivers/bluetooth/hci_uart.ko.xz kernel/drivers/bluetooth/btintel.ko.xz kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/drivers/tty/serdev/serdev.ko.xz kernel/lib/crc/crc-ccitt.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/bfusb.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/btusb.ko.xz: kernel/drivers/bluetooth/btrtl.ko.xz kernel/drivers/bluetooth/btbcm.ko.xz kernel/drivers/bluetooth/btmtk.ko.xz kernel/drivers/bluetooth/btintel.ko.xz kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/btintel.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/ath3k.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/btmrvl.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/btbcm.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/btrtl.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/btmtk.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/drivers/bluetooth/virtio_bt.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz kernel/drivers/virtio/virtio.ko.xz kernel/drivers/virtio/virtio_ring.ko.xz
+kernel/drivers/memstick/core/memstick.ko.xz:
+kernel/drivers/memstick/core/mspro_block.ko.xz: kernel/drivers/memstick/core/memstick.ko.xz
+kernel/drivers/memstick/host/tifm_ms.ko.xz: kernel/drivers/misc/tifm_core.ko.xz kernel/drivers/memstick/core/memstick.ko.xz
+kernel/drivers/memstick/host/jmb38x_ms.ko.xz: kernel/drivers/memstick/core/memstick.ko.xz
+kernel/drivers/memstick/host/r592.ko.xz: kernel/drivers/memstick/core/memstick.ko.xz
+kernel/drivers/ssb/ssb.ko.xz:
+kernel/drivers/bcma/bcma.ko.xz:
+kernel/drivers/vhost/vhost_net.ko.xz: kernel/drivers/net/tun.ko.xz kernel/drivers/vhost/vhost.ko.xz kernel/drivers/vhost/vhost_iotlb.ko.xz kernel/drivers/net/tap.ko.xz
+kernel/drivers/vhost/vhost_scsi.ko.xz: kernel/drivers/vhost/vhost.ko.xz kernel/drivers/vhost/vhost_iotlb.ko.xz kernel/drivers/target/target_core_mod.ko.xz kernel/fs/configfs/configfs.ko.xz
+kernel/drivers/vhost/vhost_vdpa.ko.xz: kernel/virt/lib/irqbypass.ko.xz kernel/drivers/vhost/vhost.ko.xz kernel/drivers/vhost/vhost_iotlb.ko.xz kernel/drivers/vdpa/vdpa.ko.xz
+kernel/drivers/vhost/vhost.ko.xz: kernel/drivers/vhost/vhost_iotlb.ko.xz
+kernel/drivers/vhost/vhost_iotlb.ko.xz:
+kernel/drivers/gnss/gnss.ko.xz:
+kernel/drivers/gnss/gnss-serial.ko.xz: kernel/drivers/tty/serdev/serdev.ko.xz kernel/drivers/gnss/gnss.ko.xz
+kernel/drivers/gnss/gnss-sirf.ko.xz: kernel/drivers/tty/serdev/serdev.ko.xz kernel/drivers/gnss/gnss.ko.xz
+kernel/drivers/gnss/gnss-ubx.ko.xz: kernel/drivers/gnss/gnss-serial.ko.xz kernel/drivers/tty/serdev/serdev.ko.xz kernel/drivers/gnss/gnss.ko.xz
+kernel/drivers/gnss/gnss-usb.ko.xz: kernel/drivers/gnss/gnss.ko.xz
+kernel/drivers/dibs/dibs.ko.xz:
+kernel/net/core/pktgen.ko.xz:
+kernel/net/core/failover.ko.xz:
+kernel/net/802/psnap.ko.xz: kernel/net/llc/llc.ko.xz
+kernel/net/802/stp.ko.xz: kernel/net/llc/llc.ko.xz
+kernel/net/802/garp.ko.xz: kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/sched/act_police.ko.xz:
+kernel/net/sched/act_gact.ko.xz:
+kernel/net/sched/act_mirred.ko.xz:
+kernel/net/sched/act_sample.ko.xz: kernel/net/psample/psample.ko.xz
+kernel/net/sched/act_nat.ko.xz:
+kernel/net/sched/act_pedit.ko.xz:
+kernel/net/sched/act_simple.ko.xz:
+kernel/net/sched/act_skbedit.ko.xz:
+kernel/net/sched/act_csum.ko.xz:
+kernel/net/sched/act_vlan.ko.xz:
+kernel/net/sched/act_bpf.ko.xz:
+kernel/net/sched/act_connmark.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/sched/act_ctinfo.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/sched/act_ife.ko.xz: kernel/net/ife/ife.ko.xz
+kernel/net/sched/act_meta_mark.ko.xz: kernel/net/sched/act_ife.ko.xz kernel/net/ife/ife.ko.xz
+kernel/net/sched/act_meta_skbprio.ko.xz: kernel/net/sched/act_ife.ko.xz kernel/net/ife/ife.ko.xz
+kernel/net/sched/act_meta_skbtcindex.ko.xz: kernel/net/sched/act_ife.ko.xz kernel/net/ife/ife.ko.xz
+kernel/net/sched/act_tunnel_key.ko.xz:
+kernel/net/sched/act_ct.ko.xz: kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_flow_table.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/sched/act_gate.ko.xz:
+kernel/net/sched/sch_htb.ko.xz:
+kernel/net/sched/sch_hfsc.ko.xz:
+kernel/net/sched/sch_red.ko.xz:
+kernel/net/sched/sch_gred.ko.xz:
+kernel/net/sched/sch_ingress.ko.xz:
+kernel/net/sched/sch_sfb.ko.xz:
+kernel/net/sched/sch_sfq.ko.xz:
+kernel/net/sched/sch_tbf.ko.xz:
+kernel/net/sched/sch_teql.ko.xz:
+kernel/net/sched/sch_prio.ko.xz:
+kernel/net/sched/sch_multiq.ko.xz:
+kernel/net/sched/sch_netem.ko.xz:
+kernel/net/sched/sch_drr.ko.xz:
+kernel/net/sched/sch_ets.ko.xz:
+kernel/net/sched/sch_mqprio.ko.xz: kernel/net/sched/sch_mqprio_lib.ko.xz
+kernel/net/sched/sch_mqprio_lib.ko.xz:
+kernel/net/sched/sch_skbprio.ko.xz:
+kernel/net/sched/sch_choke.ko.xz:
+kernel/net/sched/sch_qfq.ko.xz:
+kernel/net/sched/sch_cake.ko.xz:
+kernel/net/sched/sch_etf.ko.xz:
+kernel/net/sched/sch_taprio.ko.xz: kernel/net/sched/sch_mqprio_lib.ko.xz
+kernel/net/sched/cls_u32.ko.xz:
+kernel/net/sched/cls_route.ko.xz:
+kernel/net/sched/cls_fw.ko.xz:
+kernel/net/sched/cls_basic.ko.xz:
+kernel/net/sched/cls_flow.ko.xz:
+kernel/net/sched/cls_bpf.ko.xz:
+kernel/net/sched/cls_flower.ko.xz:
+kernel/net/sched/cls_matchall.ko.xz:
+kernel/net/sched/em_cmp.ko.xz:
+kernel/net/sched/em_nbyte.ko.xz:
+kernel/net/sched/em_u32.ko.xz:
+kernel/net/sched/em_meta.ko.xz:
+kernel/net/sched/em_text.ko.xz:
+kernel/net/sched/em_ipt.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netlink/netlink_diag.ko.xz:
+kernel/net/netfilter/ipset/ip_set_bitmap_ip.ko.xz:
+kernel/net/netfilter/ipset/ip_set_bitmap_ipmac.ko.xz:
+kernel/net/netfilter/ipset/ip_set_bitmap_port.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_ip.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_ipmac.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_ipmark.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_ipport.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_ipportip.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_ipportnet.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_mac.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_net.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_netport.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_netiface.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_netnet.ko.xz:
+kernel/net/netfilter/ipset/ip_set_hash_netportnet.ko.xz:
+kernel/net/netfilter/ipset/ip_set_list_set.ko.xz:
+kernel/net/netfilter/nfnetlink_acct.ko.xz:
+kernel/net/netfilter/nfnetlink_queue.ko.xz:
+kernel/net/netfilter/nfnetlink_log.ko.xz:
+kernel/net/netfilter/nfnetlink_osf.ko.xz:
+kernel/net/netfilter/nfnetlink_hook.ko.xz:
+kernel/net/netfilter/nf_conntrack.ko.xz: kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_netlink.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nfnetlink_cttimeout.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_amanda.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_ftp.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_h323.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_irc.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_broadcast.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_netbios_ns.ko.xz: kernel/net/netfilter/nf_conntrack_broadcast.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_snmp.ko.xz: kernel/net/netfilter/nf_conntrack_broadcast.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_pptp.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_sane.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_sip.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conntrack_tftp.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_log_syslog.ko.xz:
+kernel/net/netfilter/nf_nat.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_nat_amanda.ko.xz: kernel/net/netfilter/nf_conntrack_amanda.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_nat_ftp.ko.xz: kernel/net/netfilter/nf_conntrack_ftp.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_nat_irc.ko.xz: kernel/net/netfilter/nf_conntrack_irc.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_nat_sip.ko.xz: kernel/net/netfilter/nf_conntrack_sip.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_nat_tftp.ko.xz: kernel/net/netfilter/nf_conntrack_tftp.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_synproxy_core.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_conncount.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_dup_netdev.ko.xz:
+kernel/net/netfilter/nf_tables.ko.xz:
+kernel/net/netfilter/nft_compat.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_connlimit.ko.xz: kernel/net/netfilter/nf_conncount.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_numgen.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_ct.ko.xz: kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_flow_offload.ko.xz: kernel/net/netfilter/nf_flow_table.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_limit.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_nat.ko.xz: kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_queue.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_quota.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_reject.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_reject_inet.ko.xz: kernel/net/ipv4/netfilter/nf_reject_ipv4.ko.xz kernel/net/ipv6/netfilter/nf_reject_ipv6.ko.xz kernel/net/netfilter/nft_reject.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_reject_netdev.ko.xz: kernel/net/ipv4/netfilter/nf_reject_ipv4.ko.xz kernel/net/ipv6/netfilter/nf_reject_ipv6.ko.xz kernel/net/netfilter/nft_reject.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_tunnel.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_log.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_masq.ko.xz: kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_redir.ko.xz: kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_hash.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_fib.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_fib_inet.ko.xz: kernel/net/ipv4/netfilter/nft_fib_ipv4.ko.xz kernel/net/ipv6/netfilter/nft_fib_ipv6.ko.xz kernel/net/netfilter/nft_fib.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_fib_netdev.ko.xz: kernel/net/ipv4/netfilter/nft_fib_ipv4.ko.xz kernel/net/ipv6/netfilter/nft_fib_ipv6.ko.xz kernel/net/netfilter/nft_fib.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_socket.ko.xz: kernel/net/ipv4/netfilter/nf_socket_ipv4.ko.xz kernel/net/ipv6/netfilter/nf_socket_ipv6.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_osf.ko.xz: kernel/net/netfilter/nfnetlink_osf.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_tproxy.ko.xz: kernel/net/ipv6/netfilter/nf_tproxy_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_tproxy_ipv4.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_xfrm.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_synproxy.ko.xz: kernel/net/netfilter/nf_synproxy_core.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_chain_nat.ko.xz: kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nft_dup_netdev.ko.xz: kernel/net/netfilter/nf_dup_netdev.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nft_fwd_netdev.ko.xz: kernel/net/netfilter/nf_dup_netdev.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/netfilter/nf_flow_table.ko.xz: kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/nf_flow_table_inet.ko.xz: kernel/net/netfilter/nf_flow_table.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/x_tables.ko.xz:
+kernel/net/netfilter/xt_tcpudp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_mark.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_connmark.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_set.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_nat.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_AUDIT.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_CHECKSUM.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_CLASSIFY.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_CONNSECMARK.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_CT.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_DSCP.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_HL.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_HMARK.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_LED.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_LOG.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_NETMAP.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_NFLOG.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_NFQUEUE.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_RATEEST.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_REDIRECT.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_MASQUERADE.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_SECMARK.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_TPROXY.ko.xz: kernel/net/ipv6/netfilter/nf_tproxy_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_tproxy_ipv4.ko.xz kernel/net/netfilter/x_tables.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_TCPMSS.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_TCPOPTSTRIP.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_TEE.ko.xz: kernel/net/ipv6/netfilter/nf_dup_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_dup_ipv4.ko.xz kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_IDLETIMER.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_addrtype.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_bpf.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_cluster.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_comment.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_connbytes.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_connlabel.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_connlimit.ko.xz: kernel/net/netfilter/nf_conncount.ko.xz kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_conntrack.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_cpu.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_dccp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_devgroup.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_dscp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_ecn.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_esp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_hashlimit.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_helper.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_hl.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_ipcomp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_iprange.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_ipvs.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_l2tp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_length.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_limit.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_mac.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_multiport.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_nfacct.ko.xz: kernel/net/netfilter/nfnetlink_acct.ko.xz kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_osf.ko.xz: kernel/net/netfilter/nfnetlink_osf.ko.xz kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_owner.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_cgroup.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_physdev.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_pkttype.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_policy.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_quota.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_rateest.ko.xz: kernel/net/netfilter/xt_RATEEST.ko.xz kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_realm.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_recent.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_sctp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_socket.ko.xz: kernel/net/ipv4/netfilter/nf_socket_ipv4.ko.xz kernel/net/ipv6/netfilter/nf_socket_ipv6.ko.xz kernel/net/netfilter/x_tables.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_state.ko.xz: kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/xt_statistic.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_string.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_tcpmss.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_time.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/xt_u32.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/netfilter/ipvs/ip_vs.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_rr.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_wrr.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_lc.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_wlc.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_fo.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_lblc.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_lblcr.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_dh.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_sh.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_mh.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_sed.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_nq.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_twos.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_ftp.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/netfilter/ipvs/ip_vs_pe_sip.ko.xz: kernel/net/netfilter/ipvs/ip_vs.ko.xz kernel/net/netfilter/nf_conntrack_sip.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz:
+kernel/net/ipv4/netfilter/nf_socket_ipv4.ko.xz:
+kernel/net/ipv4/netfilter/nf_tproxy_ipv4.ko.xz:
+kernel/net/ipv4/netfilter/nf_reject_ipv4.ko.xz:
+kernel/net/ipv4/netfilter/nf_nat_h323.ko.xz: kernel/net/netfilter/nf_conntrack_h323.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/ipv4/netfilter/nf_nat_pptp.ko.xz: kernel/net/netfilter/nf_conntrack_pptp.ko.xz kernel/net/netfilter/nf_nat.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/ipv4/netfilter/nf_nat_snmp_basic.ko.xz: kernel/net/netfilter/nf_conntrack_snmp.ko.xz kernel/net/netfilter/nf_conntrack_broadcast.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/ipv4/netfilter/nft_reject_ipv4.ko.xz: kernel/net/ipv4/netfilter/nf_reject_ipv4.ko.xz kernel/net/netfilter/nft_reject.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/ipv4/netfilter/nft_fib_ipv4.ko.xz: kernel/net/netfilter/nft_fib.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/ipv4/netfilter/nft_dup_ipv4.ko.xz: kernel/net/ipv4/netfilter/nf_dup_ipv4.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/ipv4/netfilter/ipt_ah.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv4/netfilter/ipt_rpfilter.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv4/netfilter/ipt_ECN.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv4/netfilter/ipt_REJECT.ko.xz: kernel/net/ipv4/netfilter/nf_reject_ipv4.ko.xz kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv4/netfilter/ipt_SYNPROXY.ko.xz: kernel/net/netfilter/nf_synproxy_core.ko.xz kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/ipv4/netfilter/arpt_mangle.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv4/netfilter/nf_dup_ipv4.ko.xz:
+kernel/net/ipv4/ipip.ko.xz: kernel/net/ipv4/tunnel4.ko.xz
+kernel/net/ipv4/fou.ko.xz:
+kernel/net/ipv4/gre.ko.xz:
+kernel/net/ipv4/ip_gre.ko.xz: kernel/net/ipv4/gre.ko.xz
+kernel/net/ipv4/ip_vti.ko.xz: kernel/net/ipv4/tunnel4.ko.xz
+kernel/net/ipv4/ah4.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv4/esp4.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv4/esp4_offload.ko.xz: kernel/net/ipv4/esp4.ko.xz kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv4/ipcomp.ko.xz: kernel/net/xfrm/xfrm_ipcomp.ko.xz kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv4/xfrm4_tunnel.ko.xz: kernel/net/ipv4/tunnel4.ko.xz
+kernel/net/ipv4/tunnel4.ko.xz:
+kernel/net/ipv4/inet_diag.ko.xz:
+kernel/net/ipv4/tcp_diag.ko.xz: kernel/net/ipv4/inet_diag.ko.xz
+kernel/net/ipv4/udp_diag.ko.xz: kernel/net/ipv4/inet_diag.ko.xz
+kernel/net/ipv4/raw_diag.ko.xz: kernel/net/ipv4/inet_diag.ko.xz
+kernel/net/ipv4/tcp_bbr.ko.xz:
+kernel/net/ipv4/tcp_bic.ko.xz:
+kernel/net/ipv4/tcp_dctcp.ko.xz:
+kernel/net/ipv4/tcp_westwood.ko.xz:
+kernel/net/ipv4/tcp_highspeed.ko.xz:
+kernel/net/ipv4/tcp_hybla.ko.xz:
+kernel/net/ipv4/tcp_htcp.ko.xz:
+kernel/net/ipv4/tcp_vegas.ko.xz:
+kernel/net/ipv4/tcp_nv.ko.xz:
+kernel/net/ipv4/tcp_veno.ko.xz:
+kernel/net/ipv4/tcp_scalable.ko.xz:
+kernel/net/ipv4/tcp_lp.ko.xz:
+kernel/net/ipv4/tcp_yeah.ko.xz: kernel/net/ipv4/tcp_vegas.ko.xz
+kernel/net/ipv4/tcp_illinois.ko.xz:
+kernel/net/xfrm/xfrm_algo.ko.xz:
+kernel/net/xfrm/xfrm_user.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/xfrm/xfrm_ipcomp.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz:
+kernel/net/ipv6/netfilter/nf_socket_ipv6.ko.xz:
+kernel/net/ipv6/netfilter/nf_tproxy_ipv6.ko.xz:
+kernel/net/ipv6/netfilter/nf_reject_ipv6.ko.xz:
+kernel/net/ipv6/netfilter/nf_dup_ipv6.ko.xz:
+kernel/net/ipv6/netfilter/nft_reject_ipv6.ko.xz: kernel/net/ipv6/netfilter/nf_reject_ipv6.ko.xz kernel/net/netfilter/nft_reject.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/ipv6/netfilter/nft_dup_ipv6.ko.xz: kernel/net/ipv6/netfilter/nf_dup_ipv6.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/ipv6/netfilter/nft_fib_ipv6.ko.xz: kernel/net/netfilter/nft_fib.ko.xz kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_ah.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_eui64.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_frag.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_ipv6header.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_mh.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_hbh.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_rpfilter.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_rt.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_srh.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_NPT.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_REJECT.ko.xz: kernel/net/ipv6/netfilter/nf_reject_ipv6.ko.xz kernel/net/netfilter/x_tables.ko.xz
+kernel/net/ipv6/netfilter/ip6t_SYNPROXY.ko.xz: kernel/net/netfilter/nf_synproxy_core.ko.xz kernel/net/netfilter/x_tables.ko.xz kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+kernel/net/ipv6/ah6.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv6/esp6.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv6/esp6_offload.ko.xz: kernel/net/ipv6/esp6.ko.xz kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv6/ipcomp6.ko.xz: kernel/net/ipv6/xfrm6_tunnel.ko.xz kernel/net/ipv6/tunnel6.ko.xz kernel/net/xfrm/xfrm_ipcomp.ko.xz kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/ipv6/xfrm6_tunnel.ko.xz: kernel/net/ipv6/tunnel6.ko.xz
+kernel/net/ipv6/tunnel6.ko.xz:
+kernel/net/ipv6/mip6.ko.xz:
+kernel/net/ipv6/ip6_vti.ko.xz: kernel/net/ipv6/ip6_tunnel.ko.xz kernel/net/ipv6/xfrm6_tunnel.ko.xz kernel/net/ipv6/tunnel6.ko.xz
+kernel/net/ipv6/sit.ko.xz: kernel/net/ipv4/tunnel4.ko.xz
+kernel/net/ipv6/ip6_tunnel.ko.xz: kernel/net/ipv6/tunnel6.ko.xz
+kernel/net/ipv6/fou6.ko.xz: kernel/net/ipv4/fou.ko.xz kernel/net/ipv6/ip6_tunnel.ko.xz kernel/net/ipv6/tunnel6.ko.xz
+kernel/net/packet/af_packet_diag.ko.xz:
+kernel/net/dsa/dsa_core.ko.xz: kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_brcm.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_dsa.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_none.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_qca.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_rtl4_a.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_rtl8_4.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_sja1105.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/dsa/tag_trailer.ko.xz: kernel/net/dsa/dsa_core.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/8021q/8021q.ko.xz: kernel/net/802/garp.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/wireless/cfg80211.ko.xz: kernel/net/rfkill/rfkill.ko.xz
+kernel/net/mptcp/mptcp_diag.ko.xz: kernel/net/ipv4/inet_diag.ko.xz
+kernel/net/llc/llc.ko.xz:
+kernel/net/llc/llc2.ko.xz: kernel/net/llc/llc.ko.xz
+kernel/net/tls/tls.ko.xz:
+kernel/net/key/af_key.ko.xz: kernel/net/xfrm/xfrm_algo.ko.xz
+kernel/net/bridge/netfilter/nft_meta_bridge.ko.xz: kernel/net/netfilter/nf_tables.ko.xz
+kernel/net/bridge/netfilter/nft_reject_bridge.ko.xz: kernel/net/ipv4/netfilter/nf_reject_ipv4.ko.xz kernel/net/ipv6/netfilter/nf_reject_ipv6.ko.xz kernel/net/netfilter/nft_reject.ko.xz kernel/net/netfilter/nf_tables.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/bridge/netfilter/nf_conntrack_bridge.ko.xz: kernel/net/netfilter/nf_conntrack.ko.xz kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko.xz kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/bridge/netfilter/ebt_802_3.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_among.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_arp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_ip.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_ip6.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_limit.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_mark_m.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_pkttype.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_stp.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_vlan.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_arpreply.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_mark.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_dnat.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_redirect.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_snat.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_log.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/netfilter/ebt_nflog.ko.xz: kernel/net/netfilter/x_tables.ko.xz
+kernel/net/bridge/bridge.ko.xz: kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/bridge/br_netfilter.ko.xz: kernel/net/bridge/bridge.ko.xz kernel/net/802/stp.ko.xz kernel/net/llc/llc.ko.xz
+kernel/net/can/can.ko.xz:
+kernel/net/can/can-raw.ko.xz: kernel/net/can/can.ko.xz
+kernel/net/can/can-bcm.ko.xz: kernel/net/can/can.ko.xz
+kernel/net/can/can-isotp.ko.xz: kernel/net/can/can.ko.xz
+kernel/net/bluetooth/bluetooth.ko.xz: kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/net/bluetooth/rfcomm/rfcomm.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/net/bluetooth/bnep/bnep.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/net/bluetooth/hidp/hidp.ko.xz: kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/net/bluetooth/bluetooth_6lowpan.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz kernel/net/bluetooth/bluetooth.ko.xz kernel/crypto/ecdh_generic.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/crypto/ecc.ko.xz
+kernel/net/rxrpc/rxrpc.ko.xz:
+kernel/net/kcm/kcm.ko.xz:
+kernel/net/atm/atm.ko.xz:
+kernel/net/atm/br2684.ko.xz: kernel/net/atm/atm.ko.xz
+kernel/net/atm/pppoatm.ko.xz: kernel/net/atm/atm.ko.xz kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/net/l2tp/l2tp_core.ko.xz:
+kernel/net/l2tp/l2tp_ppp.ko.xz: kernel/net/l2tp/l2tp_netlink.ko.xz kernel/net/l2tp/l2tp_core.ko.xz kernel/drivers/net/ppp/pppox.ko.xz kernel/drivers/net/ppp/ppp_generic.ko.xz kernel/drivers/net/slip/slhc.ko.xz
+kernel/net/l2tp/l2tp_ip.ko.xz: kernel/net/l2tp/l2tp_core.ko.xz
+kernel/net/l2tp/l2tp_netlink.ko.xz: kernel/net/l2tp/l2tp_core.ko.xz
+kernel/net/l2tp/l2tp_eth.ko.xz: kernel/net/l2tp/l2tp_netlink.ko.xz kernel/net/l2tp/l2tp_core.ko.xz
+kernel/net/l2tp/l2tp_debugfs.ko.xz: kernel/net/l2tp/l2tp_core.ko.xz
+kernel/net/l2tp/l2tp_ip6.ko.xz: kernel/net/l2tp/l2tp_ip.ko.xz kernel/net/l2tp/l2tp_core.ko.xz
+kernel/net/phonet/phonet.ko.xz:
+kernel/net/phonet/pn_pep.ko.xz: kernel/net/phonet/phonet.ko.xz
+kernel/net/sctp/sctp.ko.xz:
+kernel/net/sctp/sctp_diag.ko.xz: kernel/net/sctp/sctp.ko.xz kernel/net/ipv4/inet_diag.ko.xz
+kernel/net/rds/rds.ko.xz:
+kernel/net/rds/rds_tcp.ko.xz: kernel/net/rds/rds.ko.xz
+kernel/net/mac80211/mac80211.ko.xz: kernel/net/wireless/cfg80211.ko.xz kernel/net/rfkill/rfkill.ko.xz kernel/lib/crypto/libarc4.ko.xz
+kernel/net/tipc/tipc.ko.xz:
+kernel/net/tipc/tipc_diag.ko.xz: kernel/net/tipc/tipc.ko.xz
+kernel/net/rfkill/rfkill.ko.xz:
+kernel/net/6lowpan/6lowpan.ko.xz:
+kernel/net/6lowpan/nhc_dest.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_fragment.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_hop.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ipv6.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_mobility.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_routing.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_udp.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ghc_ext_hop.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ghc_udp.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ghc_icmpv6.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ghc_ext_dest.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ghc_ext_frag.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/6lowpan/nhc_ghc_ext_route.ko.xz: kernel/net/6lowpan/6lowpan.ko.xz
+kernel/net/ieee802154/ieee802154.ko.xz:
+kernel/net/ieee802154/ieee802154_socket.ko.xz: kernel/net/ieee802154/ieee802154.ko.xz
+kernel/net/ceph/libceph.ko.xz:
+kernel/net/batman-adv/batman-adv.ko.xz:
+kernel/net/psample/psample.ko.xz:
+kernel/net/ife/ife.ko.xz:
+kernel/net/nsh/nsh.ko.xz:
+kernel/net/qrtr/qrtr.ko.xz:
+kernel/net/qrtr/qrtr-mhi.ko.xz: kernel/drivers/bus/mhi/host/mhi.ko.xz kernel/net/qrtr/qrtr.ko.xz
+kernel/virt/lib/irqbypass.ko.xz:
