@@ -6,11 +6,17 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 FW_KEY="EMCNTGSOHO"
 ARCHIVE=""
 
+# Parse arguments: support optional archive and --key in any order
 while test $# -gt 0; do
     case "$1" in
         --key)
             FW_KEY="$2"
             shift 2
+            ;;
+        -*)
+            echo "Unknown option: $1" >&2
+            echo "Usage: $0 [archive.tgz] [--key PASS]" >&2
+            exit 1
             ;;
         *)
             ARCHIVE="$1"
@@ -19,15 +25,27 @@ while test $# -gt 0; do
     esac
 done
 
+# Auto-detect if no archive specified
 if test -z "$ARCHIVE" || test ! -f "$ARCHIVE"; then
-    echo "Usage: $0 [--key PASS] <archive.tgz>" >&2
+    for f in "$SCRIPT_DIR/out"/*.tgz "$SCRIPT_DIR/work"/*.tgz "$SCRIPT_DIR"/*.tgz; do
+        if test -f "$f"; then
+            ARCHIVE="$f"
+            break
+        fi
+    done
+fi
+
+if test -z "$ARCHIVE" || test ! -f "$ARCHIVE"; then
+    echo "Error: No encrypted .tgz firmware found to validate." >&2
+    echo "Usage: $0 [archive.tgz] [--key PASS]" >&2
     exit 1
 fi
 
 TEMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEMP_DIR"' EXIT
 
-echo "==> Decrypting and unpacking $ARCHIVE for validation..."
+echo "==> Firmware archive: $(basename "$ARCHIVE")"
+echo "==> Decrypting and unpacking for validation..."
 if ! openssl enc -d -md md5 -aes-128-cbc -in "$ARCHIVE" -k "$FW_KEY" 2>/dev/null \
     | tar -xzf - -C "$TEMP_DIR"; then
     echo "FAIL: Decryption or extraction failed" >&2
@@ -64,7 +82,7 @@ for md5_file in "$TEMP_DIR"/*.md5; do
     if test ! -f "$TEMP_DIR/$target_name"; then
         check 0 "$base_name references missing $target_name"
         continue
-    }
+    fi
     expected="$(awk '{print tolower($1)}' "$md5_file")"
     actual="$(md5sum "$TEMP_DIR/$target_name" | awk '{print tolower($1)}')"
     if test "$expected" = "$actual"; then
@@ -129,7 +147,6 @@ fi
 # 4. Container magic headers
 if test -f "$TEMP_DIR/initrd"; then
     initrd_magic="$(od -An -N4 -tx1 "$TEMP_DIR/initrd" | tr -d ' \n')"
-    # U-Boot legacy header magic: 27051956
     if test "$initrd_magic" = "27051956"; then
         check 1 "initrd U-Boot legacy header"
     else
@@ -139,7 +156,6 @@ fi
 
 if test -f "$TEMP_DIR/oem"; then
     oem_magic="$(od -An -N4 -t a "$TEMP_DIR/oem" | tr -d ' \n')"
-    # Squashfs 4.0 magic: hsqs
     if test "$oem_magic" = "hsqs"; then
         check 1 "oem Squashfs 4.0 magic"
     else
@@ -148,7 +164,6 @@ if test -f "$TEMP_DIR/oem"; then
 fi
 
 if test -f "$TEMP_DIR/apps"; then
-    # ext2 superblock magic at offset 1080 (2 bytes: 53 ef -> little endian ef53)
     apps_magic="$(od -An -j1080 -N2 -tx1 "$TEMP_DIR/apps" | tr -d ' \n')"
     if test "$apps_magic" = "53ef"; then
         check 1 "apps ext2 superblock magic"
