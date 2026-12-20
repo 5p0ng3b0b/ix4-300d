@@ -4,16 +4,7 @@ Userspace tools for decrypting, unpacking, modifying, and repacking stock Lenovo
 
 ## Firmware Archive Structure
 
-Stock `.tgz` firmware updates are gzipped tar archives encrypted with OpenSSL AES-128-CBC (`-md md5`, passphrase `EMCNTGSOHO`). Inside the outer archive:
-
-| File | Format | Description |
-| :--- | :--- | :--- |
-| `zImage` | U-Boot legacy `uImage` (`Linux-3.2.40`) | Stock Marvell MV78230 ARM kernel (`Load Address: 0x00008000`) |
-| `initrd` | U-Boot legacy `uImage` (`bzip2` + `ext2` rev 1) | Early userspace ramdisk (`linuxrc`, `mount_images.sh`, recovery imager scripts) |
-| `apps` | `ext2` rev 0 filesystem (`1024`-byte blocks) | Main LifeLine OS root/application filesystem (`/usr/local/cfg/Firmware.xml`, `config.gz`, web UI, services) |
-| `oem` | Squashfs 4.0 (`gzip`, `131072`-byte blocks) | OEM branding and model-specific overrides |
-| `upgrade.xml` | XML manifest | Image sizes, MD5 checksums, RSA signatures (`upg_private.key`), and upgrade phase hooks |
-| `*.md5` | ASCII MD5 digest | Companion checksums (`zImage.md5`, `initrd.md5`, `apps.md5`, `oem.md5`) checked by the USB recovery imager |
+Stock `.tgz` firmware updates are gzipped tar archives encrypted with OpenSSL AES-128-CBC (`-md md5`, passphrase `EMCNTGSOHO`).
 
 ## Required Host Packages
 
