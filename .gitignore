@@ -2,6 +2,11 @@ out/
 src/
 work/
 tmp/
+stock/*.tgz
+stock/*.tar.gz
+stock/*.zip
+stock/extracted/
+stock/out/
 *.swp
 *.bak
 *.tmp
