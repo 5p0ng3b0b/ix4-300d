@@ -56,6 +56,22 @@ After modifying files under `stock/extracted/apps/`, `stock/extracted/oem/`, `st
 
 This outputs `stock/out/h4c-4.1.414.34909-custom.tgz` with updated `.md5` companion files and `upgrade.xml` MD5/size fields.
 
+## Validating Firmware (`validate_fw.sh`)
+
+Validate any stock or repacked LifeLine firmware archive:
+
+```sh
+./stock/validate_fw.sh
+```
+
+Or pass an explicit archive:
+
+```sh
+./stock/validate_fw.sh stock/out/h4c-4.1.414.34909-custom.tgz
+```
+
+`validate_fw.sh` verifies decryption, core component presence, `.md5` sidecar checksums, `upgrade.xml` image hashes and sizes, and U-Boot/Squashfs/ext2 magic headers.
+
 ### Building a FAT32 USB Recovery Image
 
 To also generate a bootable USB recovery zip (`stock/out/h4c-4.1.414.34909-usb-recovery.zip`) compatible with the stock U-Boot USB recovery mode:
