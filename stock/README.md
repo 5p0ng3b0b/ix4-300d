@@ -25,6 +25,8 @@ sudo apt update && sudo apt install -y openssl e2fsprogs squashfs-tools u-boot-t
 
 ## Extracting Firmware (`extract.sh`)
 
+> **Download Stock Firmware:** You can download the original `h4c-4.1.414.34909.tgz` archive and its `.sha256` checksum from the **Releases** section of this repository (tag `stock-4.1.414.34909`).
+
 Place the encrypted `.tgz` archive (e.g., `h4c-4.1.414.34909.tgz`) in `stock/` and run:
 
 ```sh

@@ -10,4 +10,6 @@ stock/out/
 *.swp
 *.bak
 *.tmp
-
+GEMINI.md
+.geminiignore
+.gemini/
