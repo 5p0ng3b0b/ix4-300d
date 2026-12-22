@@ -2,7 +2,7 @@
 
 Tools, kernel configurations, and custom hardware daemons for building and installing **Debian 13 (`trixie`, `armhf`)** onto the **Lenovo Iomega ix4-300d** 4-bay NAS (`Marvell Armada XP MV78230`), supporting both **HDD / SSD** and **NAND flash** installations.
 
-### Please note that this is still a work in progress.
+### Please note that this is still a work in progress and any documentation might be outdated!
 
 This repo is actively being modified. Whilst the kernel, u-boot, and debian build scripts work, you should study the code/build processes. Original stock firmware and related files are available in releases.
 
